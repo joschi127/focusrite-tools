@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Changed the post-installation initial hardware switch from `standalone` to `computer` in `install.py`. The
+  computer is running during installation, so switching to the computer profile immediately after deployment is
+  the correct initial state. The standalone profile will be applied automatically on the next shutdown via the
+  shutdown task, or manually via the new desktop shortcut.
+
+### Added
+- Added two Start Menu and Desktop shortcuts for manual profile switching: "Focusrite - Switch to Computer Mode"
+  and "Focusrite - Switch to Standalone Mode". Both shortcuts point to `focusrite_switcher_noconsole.exe` with
+  the respective profile argument (`computer` / `standalone`). Created automatically by `install.py` in the
+  all-users Start Menu (`%ProgramData%\Microsoft\Windows\Start Menu\Programs\Focusrite Switcher`) and on the
+  current user's Desktop.
+- Added a Windows shutdown task (`Focusrite_Switcher_Shutdown`) to `install.py`. The task is registered via
+  Task Scheduler with an Event Log trigger on System Event ID 1074 (shutdown/restart initiated by user or OS),
+  which fires as early as possible when the computer is being shut down — before most services stop. It runs
+  `focusrite_switcher_noconsole.exe standalone` as the SYSTEM account so it is not blocked by UAC or the
+  interactive session ending first. This task is best-effort: the Focusrite Control Server may already be
+  stopping at that point. Users can also switch manually using the new desktop shortcut before shutdown.
+
 ### Removed
 - Removed the `<client_command type="flash_hardware"/>` line from `config.default.yml` (standalone
   profile). This command does not exist in the Focusrite Control API for Scarlett (2nd/3rd Gen) devices. The

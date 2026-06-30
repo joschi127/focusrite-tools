@@ -71,6 +71,15 @@ Open a standard Command Prompt window and execute the following command to manua
 
         schtasks /run /tn "Focusrite_Switcher_Startup"
 
+The installer also creates:
+
+- **Desktop & Start Menu shortcuts** — "Focusrite - Switch to Computer Mode" and
+  "Focusrite - Switch to Standalone Mode" for quick manual profile switching at any time.
+- **Shutdown task** (`Focusrite_Switcher_Shutdown`) — automatically switches to the standalone profile
+  when Windows shuts down or restarts (triggered by System Event 1074). This task is best-effort: if the
+  Focusrite Control Server stops before the task completes, use the desktop shortcut to switch manually
+  before shutting down.
+
 ---
 
 ## ?? Development and Testing
