@@ -178,6 +178,7 @@ components are installed or updated, unchecked ones uninstalled. It asks for adm
 | `switcher-autostart` | logon task: profile `computer` (waits for Focusrite Control 2) |
 | `switcher-shutdown` | task on shutdown (System event 1074, as SYSTEM): profile `standalone`, best effort |
 | `switcher-shortcuts` | shortcuts "Focusrite - Switch to Computer Mode / Standalone Mode" |
+| `notifier-off` | optional: removes the autostart of the Focusrite Notifier (tray icon of the driver package, not needed for audio); uninstall restores it from a backup |
 
 Command line (for scripts and remote use, `--yes` skips the final "Press Enter"):
 

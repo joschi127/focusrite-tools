@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Installer component `notifier-off` (optional): disables the autostart of the Focusrite Notifier (tray icon of the
+  Focusrite driver package) and stops it; uninstalling the component restores the autostart entry from a backup
+  (`focusrite_notifier_autostart.txt`). Not tested on Windows yet. The notifier opens no network port, so it cannot
+  replace Focusrite Control 2 for the client (checked with driver 4.150).
 - FC2 client and switcher: direct connection by IP or host name without mDNS (`find_server()`, `fc2.host`,
   `--host`). Ports and public key of FC2 are stored in the identity file after pairing or any mDNS discovery;
   falls back to mDNS if the stored port is closed. Verified: direct connection by IP in 0.03 s.

@@ -13,6 +13,8 @@ Components:
     switcher-autostart   logon task: switch to profile "computer"
     switcher-shutdown    shutdown task (System event 1074, runs as SYSTEM): switch to profile "standalone"
     switcher-shortcuts   Start Menu + Desktop shortcuts "Focusrite - Switch to Computer / Standalone Mode"
+    notifier-off         disable the autostart of the Focusrite Notifier (tray icon of the Focusrite driver package;
+                         not needed for audio, its menu only knows the legacy Focusrite Control); uninstall restores it
 
 Command line:
     installer_windows.py                                  open the window
@@ -72,6 +74,11 @@ SWITCHER_SHORTCUTS = [
     ("Focusrite - Switch to Standalone Mode", SWITCHER_EXE_NOCONSOLE, "standalone",
      "Switch the Focusrite Scarlett to the 'standalone' profile."),
 ]
+
+NOTIFIER_RUN_KEY = r"SOFTWARE\Microsoft\Windows\CurrentVersion\Run"
+NOTIFIER_RUN_VALUE = "Focusrite Notifier"
+NOTIFIER_EXE = os.path.join(PROGRAM_FILES, "Focusrite", "Drivers", "Focusrite Notifier.exe")
+NOTIFIER_BACKUP = os.path.join(TARGET_DIR, "focusrite_notifier_autostart.txt")  # original Run value
 
 SHUTDOWN_EVENT_QUERY = (
     "<QueryList><Query Id='0' Path='System'><Select Path='System'>"
@@ -310,6 +317,56 @@ def install_switcher_shutdown():
                   time_limit="PT1M")
 
 
+def _notifier_run_value():
+    import winreg
+    try:
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, NOTIFIER_RUN_KEY, 0,
+                            winreg.KEY_READ | winreg.KEY_WOW64_64KEY) as key:
+            return winreg.QueryValueEx(key, NOTIFIER_RUN_VALUE)[0]
+    except OSError:
+        return None
+
+
+def notifier_off_installed():
+    return os.path.exists(NOTIFIER_BACKUP) and _notifier_run_value() is None
+
+
+def install_notifier_off():
+    import winreg
+    value = _notifier_run_value()
+    if value is None:
+        log(" -> no autostart entry '{}' found (already disabled?)".format(NOTIFIER_RUN_VALUE))
+        value = '"{}"'.format(NOTIFIER_EXE)
+    os.makedirs(TARGET_DIR, exist_ok=True)
+    if not os.path.exists(NOTIFIER_BACKUP):
+        with open(NOTIFIER_BACKUP, "w", encoding="utf-8") as f:
+            f.write(value)
+        log(" -> backup of the autostart entry: {}".format(NOTIFIER_BACKUP))
+    try:
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, NOTIFIER_RUN_KEY, 0,
+                            winreg.KEY_SET_VALUE | winreg.KEY_WOW64_64KEY) as key:
+            winreg.DeleteValue(key, NOTIFIER_RUN_VALUE)
+        log(" -> autostart entry '{}' removed".format(NOTIFIER_RUN_VALUE))
+    except FileNotFoundError:
+        pass
+    subprocess.run(["taskkill", "/F", "/IM", os.path.basename(NOTIFIER_EXE)], capture_output=True)
+    log(" -> Focusrite Notifier stopped (start it by hand if needed: {})".format(NOTIFIER_EXE))
+
+
+def uninstall_notifier_off():
+    import winreg
+    value = '"{}"'.format(NOTIFIER_EXE)
+    if os.path.exists(NOTIFIER_BACKUP):
+        with open(NOTIFIER_BACKUP, "r", encoding="utf-8") as f:
+            value = f.read().strip() or value
+    with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, NOTIFIER_RUN_KEY, 0,
+                        winreg.KEY_SET_VALUE | winreg.KEY_WOW64_64KEY) as key:
+        winreg.SetValueEx(key, NOTIFIER_RUN_VALUE, 0, winreg.REG_SZ, value)
+    log(" -> autostart entry '{}' restored (starts at the next logon)".format(NOTIFIER_RUN_VALUE))
+    if os.path.exists(NOTIFIER_BACKUP):
+        os.remove(NOTIFIER_BACKUP)
+
+
 COMPONENTS = {
     # name: (label, base component, is_installed, install, uninstall)
     "launcher": ("FC2 headless launcher", None,
@@ -331,6 +388,8 @@ COMPONENTS = {
     "switcher-shortcuts": ("  shortcuts: computer / standalone profile", "switcher",
                            lambda: shortcuts_exist(SWITCHER_SHORTCUTS), lambda: create_shortcuts(SWITCHER_SHORTCUTS),
                            lambda: remove_shortcuts([s[0] for s in SWITCHER_SHORTCUTS])),
+    "notifier-off": ("Disable Focusrite Notifier autostart (driver tray icon)", None,
+                     notifier_off_installed, install_notifier_off, uninstall_notifier_off),
 }
 
 
