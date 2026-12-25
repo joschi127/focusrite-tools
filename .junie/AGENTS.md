@@ -5,8 +5,9 @@
   notifications via Windows MessageBoxes for critical failures.
 - **Minimal Resource Impact:** Scripts should be lightweight, using direct TCP communication and efficient port scanning
   with short timeouts.
-- **Hardware Safety:** Ensure that hardware NVRAM flashing (`flash_hardware`) is only performed when explicitly
-  requested (e.g., during standalone mode switching) to preserve hardware longevity.
+- **Hardware Safety:** There is no separate flash/save step: the Focusrite Control Server persists every `<set>` to
+  the hardware itself (see API documentation, pitfall "There is no `flash_hardware` command"). Send only the `<set>`
+  commands a profile really needs.
 - **Clean Deployment:** Use automated installation via `install.py` to handle EXE compilation (PyInstaller) and Windows
   Task Scheduler registration systematically.
 
@@ -31,9 +32,12 @@
 - **Build:** Compiled to a windowless executable using PyInstaller (`--onefile --noconsole`).
 - **Target OS:** Windows (utilizes `win32gui`, `win32con`, and Windows Task Scheduler).
 - **Network Communication:**
-    - Host: `127.0.0.1` (local Focusrite Control Server).
-    - Port Range: `49152` to `50000` (dynamic port detection).
-    - Protocol: TCP with custom length-prefixed XML framing (`Length=XXXXXX <xml_command/>\n`).
+    - Server: Focusrite Control Server of the **legacy Focusrite Control 3.x**; Focusrite Control 2 is not supported
+      (see "Compatibility" in `README.md`).
+    - Host: `127.0.0.1` by default (the server also listens on the local network).
+    - Port Range: `49670` to `50000` (dynamic port detection).
+    - Protocol: TCP with length-prefixed XML framing (`Length=XXXXXX <xml_command/>`, 6 hex digits, no trailing
+      newline).
 - **References:**
     - [Focusrite Control API Documentation](docs/focusrite_control_api/focusrite_control_api.md) (Local - **Must be consulted for all implementation changes related to server communication**)
     - [Focusrite-Midi-Control](https://github.com/raduvarga/Focusrite-Midi-Control)

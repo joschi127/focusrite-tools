@@ -1,5 +1,8 @@
 # Focusrite Control API
 
+> **Applies to the legacy Focusrite Control 3.x only** (Focusrite Control Server). Focusrite Control 2 (1.x) does not
+> offer this API, see "Compatibility" in the [README](../../README.md#compatibility).
+
 ## Dumped files
 
 In the files
@@ -91,7 +94,9 @@ error.
 Common pitfalls and behaviors:
 1. **Incorrect Protocol Framing:** Commands MUST be **prefixed** (not suffixed) with `Length=XXXXXX ` where `XXXXXX`
     is the byte length of the XML payload encoded as a **6-digit, zero-padded, UPPERCASE HEXADECIMAL** number,
-    followed by a single space and then the XML payload. There is **no trailing `\n`** character. For example a
+    followed by a single space and then the XML payload. There is **no trailing `\n`** character. The server itself
+    frames its replies with **lowercase** hex digits (e.g. `Length=005f81 <device-arrival>…`), so parse the length
+    case-insensitively. For example a
     42-byte payload is framed as `Length=00002A <device-subscribe devid="1" subscribe="true"/>`.
 2. **Missing / incomplete Device Subscription:** Before the server accepts and applies any `<set>` command for a
     device, the client MUST first subscribe to that device. The subscribe element **requires the
@@ -111,18 +116,23 @@ Common pitfalls and behaviors:
     by the user inside the Focusrite Control desktop application** (the new remote client shows up there and must be
     allowed). The approval is bound to the `client-key` you send in `<client-details .. client-key="..."/>`, so keep
     that key stable -  you only need to approve once; changing the key forces a re-approval. Once `authorised="true"`,
-    the very same `<set>` commands take effect immediately. (Verified live against a real Scarlett 18i8 server: framing,
+    the very same `<set>` commands take effect immediately. A client the server has not seen before gets
+    `type="request"` (e.g. `<approval hostname="…" id="…" type="request" authorised="false"/>`), which raises the
+    approval request in the desktop application. (Verified live against a real Scarlett 18i8 server: framing,
     the `subscribe="true"` subscription and the `<set>`/`<item>` syntax were all already correct - the values only
     stayed unchanged because the response reported `authorised="false"`.)
-5. **Higher delay/timeout** might be required for loading one of the built-in routing presets.
-6. **There is no `<client_command type="flash_hardware"/>` command** (for Scarlett 2nd/3rd Gen): the Focusrite
+5. **Control characters in values:** Some items carry raw control characters in their `value` attribute (seen:
+    `<item id="818" value="\x01\x01\x01"/>` on a Scarlett 18i8 2nd Gen), which makes strict XML parsers fail.
+    Strip `\x00`–`\x1f` (except tab, LF, CR) before parsing.
+6. **Higher delay/timeout** might be required for loading one of the built-in routing presets.
+7. **There is no `<client_command type="flash_hardware"/>` command** (for Scarlett 2nd/3rd Gen): the Focusrite
     Control Server **automatically persists every `<set>` change to the hardware at all times**. The official
     Focusrite Control user guides confirm this: *"Once the Scarlett's internal mixer has been configured by
     Focusrite Control, that configuration is retained by the hardware at all times."* A separate "flash" or
     "save to hardware" step does not exist in the API and is not needed. (This command may have originated from
     speculation or from older/different Clarett hardware; it is absent from all known reverse-engineered
     implementations and API captures.)
-7. **Device id (`devid`) is dynamic — always read it from `device-arrival`:** The `devid` attribute used in
+8. **Device id (`devid`) is dynamic — always read it from `device-arrival`:** The `devid` attribute used in
     `<device-subscribe devid="N" subscribe="true"/>` and every `<set devid="N">` command is **not** a fixed
     constant.  Although `id="1"` is common, the server can assign a different value (e.g. `id="2"`) after a USB
     re-enumeration or a service restart. Using a hard-coded `devid="1"` in that situation causes all `<set>`

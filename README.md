@@ -17,6 +17,32 @@ seamlessly handle transitions between active PC usage and standalone operations.
 All profile changes are automatically persisted to the hardware at all times by the Focusrite Control Server —
 there is no separate "save to hardware" step required.
 
+## Compatibility
+
+The tools talk to the **Focusrite Control Server** (Windows service `Focusrite Control Server`, `ControlServer.exe`)
+of the **legacy "Focusrite Control" 3.x** software (last version 3.27.0, offered on focusrite.com as "Legacy Focusrite
+Control" download). They do **not** work with the successor **Focusrite Control 2** (versions 1.x):
+
+- Focusrite Control 2 has no Control Server service and no XML API. Only the app itself listens (TCP 58322/58323,
+  only while it is open) and speaks an authenticated AES70/OCA protocol over WebSocket (discovered via Bonjour
+  `_ocaws._tcp`, pairing with key exchange and a QR code), used by the Focusrite Control 2 mobile app. The
+  `<client-details>` handshake gets no response there.
+- None of the projects using the old API (e.g. Focusrite-Midi-Control, the Companion modules) mention Focusrite
+  Control 2; they require the Control Server as well. Unofficial projects for Focusrite Control 2 (AES70 or direct
+  USB) exist, e.g.
+  [alexanderdalesio/focusrite-control-2-api](https://github.com/alexanderdalesio/focusrite-control-2-api) and
+  [brendlij/focusrite-control-service](https://github.com/brendlij/focusrite-control-service) (REST/MQTT), both
+  tested with 4th Gen devices only. Focusrite Control 2 also offers built-in MIDI control (fixed CC/NRPN numbers).
+- Focusrite supports the Scarlett 2nd Gen (6i6, 18i8, 18i20) in Focusrite Control 2 (initially as beta) and still
+  offers "Legacy Focusrite Control" 3.27.0 on the device download pages. Both must not be installed at the same time.
+- Do not start Focusrite Control 2 while the legacy software is in use: on start it offers to uninstall Focusrite
+  Control and to reset the interface to default settings ("Let's get your device ready for Focusrite Control 2").
+- Verified on 2026-12-25 with a Scarlett 18i8 (2nd Gen) on Windows 11: Focusrite Control 2 1.1250 → no response;
+  after installing Focusrite Control 3.27.0 the server listened on TCP 49670 again and handshake, subscription and
+  state dump worked unchanged.
+- The server listens on all interfaces (`0.0.0.0`), so clients on the local network work too, if the Windows firewall
+  rule "Focusrite Control" (created by the installer, profiles Domain and Private) covers the network profile.
+
 ---
 
 ## Project Structure

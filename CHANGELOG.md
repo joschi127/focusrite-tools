@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Documentation
+- Added a "Compatibility" section to `README.md`: the tools require the legacy Focusrite Control 3.x (Focusrite
+  Control Server); Focusrite Control 2 (1.x) has no Control Server and no XML API. Verified on 2026-12-25 with a
+  Scarlett 18i8 (2nd Gen): no response from Focusrite Control 2 1.1250, everything working again after installing
+  Focusrite Control 3.27.0 (server on TCP 49670, also reachable from the local network).
+  Notes on the Focusrite Control 2 protocol (AES70/OCA) and links to unofficial projects for it.
+- API documentation: note that it applies to Focusrite Control 3.x only, the server replies with lowercase hex
+  length prefixes, new clients get `<approval … type="request" authorised="false"/>`, and some values contain raw
+  control characters that must be stripped before XML parsing (new pitfall point 5).
+- `.junie/AGENTS.md`: removed the outdated `flash_hardware` guidance, corrected the port range (49670–50000) and the
+  framing (no trailing newline), added the Focusrite Control 2 note.
+
 ### Changed
 - Changed the post-installation initial hardware switch from `standalone` to `computer` in `install.py`. The
   computer is running during installation, so switching to the computer profile immediately after deployment is
