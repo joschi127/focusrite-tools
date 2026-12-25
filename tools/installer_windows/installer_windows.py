@@ -274,7 +274,16 @@ def cleanup_old_switcher():
     """Remove what the version-1 installer created (other folder, task and shortcut names)."""
     for name in OLD_TASKS:
         delete_task(name)
-    remove_shortcuts(OLD_SHORTCUTS, [OLD_START_MENU_DIR] + shortcut_folders()[1:])
+    remove_shortcuts(OLD_SHORTCUTS, [OLD_START_MENU_DIR])
+    # The desktop shortcuts have the same names as the new ones: only remove those pointing to the old folder.
+    import win32com.client
+    shell = win32com.client.Dispatch("WScript.Shell")
+    for folder in shortcut_folders()[1:]:
+        for name in OLD_SHORTCUTS:
+            path = os.path.join(folder, name + ".lnk")
+            if os.path.exists(path) and shell.CreateShortcut(path).TargetPath.lower().startswith(OLD_SWITCHER_DIR.lower()):
+                os.remove(path)
+                log(" -> removed old {}".format(path))
     remove_empty_dir(OLD_START_MENU_DIR)
     if os.path.isdir(OLD_SWITCHER_DIR):
         for name in ("config.yml",):
