@@ -25,9 +25,10 @@ top (switcher, installer, config, client identity, docs) are shared.
   are not sufficient, stay with version 1 and document the result. Result (2026-12-25): sufficient, mixes, routing
   (`None` / `Mix A–E`) and input pad/instrument are writable; no presets. See `docs/focusrite_control_2_api/`.
 - [x] Python `tools/lib/fc2_client.py` and `tools/inspect/fc2_inspect.py` (2026-12-25).
-- [ ] Move `focusrite_client.py` and the client identity helpers to `tools/lib/` (shared by switcher and tools).
-- [ ] Switcher with selectable backend (`legacy` / `fc2`), profiles as named values instead of item ids; for FC2
-  start the app at logon and hide its window (no service, no tray mode in FC2).
+- [x] Move `focusrite_client.py` and the client identity helpers to `tools/lib/` (shared by switcher and tools).
+- [x] Switcher with selectable backend (`legacy` / `fc2`), profiles as named values instead of item ids, pairing
+  command, identity next to the exe (2026-12-25, dry run verified; writing, pairing and Windows parts untested).
+- [ ] For FC2 start the app at logon and hide its window (no service, no tray mode in FC2).
 - [ ] Release `2.0.0` (config format change).
 
 ## Future Enhancements

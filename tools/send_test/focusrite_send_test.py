@@ -33,7 +33,8 @@ import re
 #    Open Focusrite Control -> the new remote client appears and must be allowed/trusted; then re-run this script
 #    and authorised will become "true" and the value changes will take effect.
 #
-# Client identity (same rule as `tools/switcher/focusrite_client.py`, kept standalone here):
+# Client identity (same rule as the shared module `tools/lib/client_identity.py`, kept standalone here so this
+# script runs on its own; keep both in sync):
 # - Name shown in Focusrite Control: `focusrite-tools-<computer name>` (lowercase, [a-z0-9], max. 15 characters).
 # - Key: environment variable FOCUSRITE_CLIENT_KEY if set, otherwise a random 8-digit key that is generated once
 #   and stored in `client_key.txt` next to this script (ignored by git).

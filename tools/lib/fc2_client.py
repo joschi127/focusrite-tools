@@ -20,7 +20,6 @@ Requirements: PyNaCl (libsodium), websockets, zeroconf (only for discover()).
 import json
 import os
 import re
-import socket
 import struct
 import threading
 import time
@@ -29,24 +28,15 @@ from dataclasses import dataclass
 import nacl.bindings as sodium
 from websockets.sync.client import connect as ws_connect
 
+from client_identity import default_client_name  # noqa: F401 (re-exported)
+
 #
 # Client identity
 #
-# Same naming rule as the legacy client (tools/switcher/focusrite_client.py): the name shown in FC2 is
+# Same naming rule as the legacy client (see client_identity.py): the name shown in FC2 is
 # `focusrite-tools-<computer name>`. Instead of the legacy 8-digit key, FC2 identifies a client by its X25519
 # public key; the key pair is generated once and stored (default: per user, see default_identity_path()).
 #
-
-CLIENT_NAME_PREFIX = "focusrite-tools"
-CLIENT_NAME_MAX_HOST_LENGTH = 15
-
-
-def default_client_name(computer_name=None):
-    """Return ``focusrite-tools-<computer name>`` (lowercase, only a-z0-9, computer name max. 15 characters)."""
-    if computer_name is None:
-        computer_name = socket.gethostname()
-    short_name = re.sub(r"[^a-z0-9]", "", computer_name.split(".")[0].lower())[:CLIENT_NAME_MAX_HOST_LENGTH]
-    return "{}-{}".format(CLIENT_NAME_PREFIX, short_name or "unknown")
 
 
 def default_identity_path():
@@ -67,12 +57,22 @@ class Fc2Identity:
         return self.public_key.hex()
 
     @classmethod
+    def load(cls, path):
+        """Load the key pair from ``path`` (JSON). Raises FileNotFoundError if the file does not exist."""
+        with open(path, "r", encoding="utf-8") as f:
+            record = json.load(f)
+        return cls(bytes.fromhex(record["publicKeyHex"]), bytes.fromhex(record["privateKeyHex"]))
+
+    @classmethod
     def load_or_create(cls, path):
         """Load the key pair from ``path`` (JSON) or create and store a new one (file mode 600)."""
         if os.path.exists(path):
-            with open(path, "r", encoding="utf-8") as f:
-                record = json.load(f)
-            return cls(bytes.fromhex(record["publicKeyHex"]), bytes.fromhex(record["privateKeyHex"]))
+            return cls.load(path)
+        return cls.create(path)
+
+    @classmethod
+    def create(cls, path):
+        """Create a new key pair and store it in ``path`` (file mode 600). Fails if the file already exists."""
         public_key, private_key = sodium.crypto_kx_keypair()
         os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
         fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
@@ -143,6 +143,10 @@ def discover(timeout=5.0, host=None):
 
 class Fc2Error(Exception):
     """Raised for protocol, transport and device errors."""
+
+
+class Fc2NotPairedError(Fc2Error):
+    """Raised when FC2 rejects the secure connection with HTTP 404: the client's public key is not paired."""
 
 
 PDU_COMMAND_RRQ = 1
@@ -491,7 +495,7 @@ class Fc2Client:
             ws = ws_connect(url, origin="capacitor://localhost", open_timeout=self.timeout, max_size=None)
         except Exception as e:
             if "404" in str(e):
-                raise Fc2Error("Focusrite Control 2 does not know this client; pair it first.") from e
+                raise Fc2NotPairedError("Focusrite Control 2 does not know this client; pair it first.") from e
             raise Fc2Error("Could not connect to Focusrite Control 2 at {}: {}".format(url, e)) from e
         # FC2 uses the client receive key (sharedRx) for both directions.
         self.conn = _Ocp1Connection(_SecureTransport(ws, rx_key, self.timeout))

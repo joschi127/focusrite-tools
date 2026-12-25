@@ -1,7 +1,8 @@
-import random
 import re
 import socket
 import time
+
+from client_identity import default_client_name, generate_client_key  # noqa: F401 (re-exported)
 
 #
 # Reusable client for talking to the Focusrite Control Server.
@@ -24,41 +25,12 @@ import time
 #    will apply ANY `<set>`. Until then the handshake response reports `authorised="false"` and every `<set>`
 #    is silently ignored. The approval is bound to the `client-key`, so keep it stable.
 #
-# Client identity (applies to all focusrite-tools clients):
-#
-# - Name (`hostname` attribute, shown in the Focusrite Control app): `focusrite-tools-<computer name>`, see
-#   `default_client_name()`. The computer name is lowercased, reduced to [a-z0-9] and cut to 15 characters.
-# - Key (`client-key` attribute, the approval is bound to it): random 8 digits from `generate_client_key()`,
-#   generated once and persisted by the tool (e.g. the switcher's `config.yml`). Never derive it from the
-#   name: anyone on the network could compute it and pose as an approved client.
+# Client identity (applies to all focusrite-tools clients): see `client_identity.py` in this folder. Name
+# (`hostname` attribute) `focusrite-tools-<computer name>` from `default_client_name()`, key (`client-key`
+# attribute, the approval is bound to it) random 8 digits from `generate_client_key()`, persisted by the tool.
 #
 
-CLIENT_NAME_PREFIX = "focusrite-tools"
-CLIENT_NAME_MAX_HOST_LENGTH = 15
-CLIENT_KEY_LENGTH = 8
 DEVICE_ID_FALLBACK = "1"
-
-
-def default_client_name(computer_name=None):
-    """Build the client name shown in the Focusrite Control app: ``focusrite-tools-<computer name>``.
-
-    The computer name (default: this machine's host name) is lowercased, the domain part is dropped and
-    everything except ``a-z`` and ``0-9`` is removed (spaces, hyphens, other characters). It is cut to
-    15 characters (the Windows computer name limit). Falls back to ``unknown`` if nothing is left.
-
-    Examples: ``AUDIOBOY`` -> ``focusrite-tools-audioboy``, ``Dev-NAS i.local`` -> ``focusrite-tools-devnasi``.
-    """
-    if computer_name is None:
-        computer_name = socket.gethostname()
-    short_name = computer_name.split(".")[0].lower()
-    short_name = re.sub(r"[^a-z0-9]", "", short_name)[:CLIENT_NAME_MAX_HOST_LENGTH]
-    return "{}-{}".format(CLIENT_NAME_PREFIX, short_name or "unknown")
-
-
-def generate_client_key():
-    """Generate a new random client key (8 digits). Persist it - the approval is bound to it."""
-    rng = random.SystemRandom()
-    return "".join(str(rng.randint(0, 9)) for _ in range(CLIENT_KEY_LENGTH))
 
 
 def parse_device_id(response):

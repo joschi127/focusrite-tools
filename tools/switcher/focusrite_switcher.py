@@ -1,3 +1,19 @@
+"""Focusrite Switcher: switch a Scarlett between the profiles `computer` and `standalone` (or any configured one).
+
+Backends (config.yml `backend`):
+    legacy  Focusrite Control 3.x (Focusrite Control Server, XML API), profiles in section `profiles`
+    fc2     Focusrite Control 2 (AES70), profiles in section `profiles_fc2`, pair once with `pair`
+
+Usage:
+    focusrite_switcher.py [profile] [--dry-run]     CHANGES the device (default profile: computer)
+    focusrite_switcher.py pair [--qr <hex>]         fc2 only: pair with Focusrite Control 2 (creates the identity file)
+
+Options: --config <config.yml>, --backend legacy|fc2, --identity <file>, --host <ipv4>. `--dry-run` (or environment
+variable DRY_RUN=1) prints what would be set and changes nothing (fc2: connects, validates all paths and reads the
+current values; legacy: only lists the commands).
+"""
+
+import argparse
 import re
 import sys
 import os
@@ -5,8 +21,14 @@ import time
 
 import yaml
 
-from focusrite_client import (FocusriteClient, FocusriteClientError, default_client_name, find_active_server_port,
-                              generate_client_key, parse_device_id)
+# Shared modules (focusrite_client, client_identity, fc2_client) live in tools/lib. When frozen by PyInstaller they are
+# bundled into the exe (install.py passes --paths ../lib), so the path insert only matters when run as a script.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
+
+from focusrite_client import (FocusriteClient, FocusriteClientError, default_client_name,  # noqa: E402
+                              find_active_server_port, generate_client_key, parse_device_id)
+from switcher_config import (ConfigError, fc2_profile, fc2_settings, get_backend, legacy_profile,  # noqa: E402
+                             load_config)
 
 try:
     import win32gui
@@ -23,6 +45,15 @@ DEFAULT_CONFIG_FILE_PATH = os.path.join(APP_DIR, "config.default.yml")
 LOG_FILE_PATH = os.path.join(APP_DIR, "error.log")
 
 
+def write_log(level, message):
+    timestamp = time.strftime("%Y-%m-%d %H:%M:%S")
+    try:
+        with open(LOG_FILE_PATH, "a", encoding="utf-8") as f:
+            f.write(f"[{timestamp}] {level}: {message}\n")
+    except Exception:
+        pass
+
+
 def show_warning(message):
     """Logs a warning to the console and shows a message box if on Windows."""
     print(f" -> WARNING: {message}")
@@ -31,13 +62,7 @@ def show_warning(message):
 
 
 def log_error_and_exit(message):
-    timestamp = time.strftime("%Y-%m-%d %H:%M:%S")
-    formatted_msg = f"[{timestamp}] ERROR: {message}\n"
-    try:
-        with open(LOG_FILE_PATH, "a", encoding="utf-8") as f:
-            f.write(formatted_msg)
-    except Exception:
-        pass
+    write_log("ERROR", message)
     if HAS_WIN32:
         win32gui.MessageBox(0, message, "Focusrite Switcher Error", win32con.MB_ICONERROR | win32con.MB_OK)
     else:
@@ -45,75 +70,16 @@ def log_error_and_exit(message):
     sys.exit(1)
 
 
-def save_config(config):
+def save_config(config, config_path):
     """Saves the current configuration to the YAML file."""
     try:
-        with open(CONFIG_FILE_PATH, "w", encoding="utf-8") as f:
+        with open(config_path, "w", encoding="utf-8") as f:
             yaml.dump(config, f, default_flow_style=False, sort_keys=False)
     except Exception:
         pass
 
-def load_yaml(file_path, required=False):
-    """Loads a YAML file and returns its content as a dictionary."""
-    if not os.path.exists(file_path):
-        message = f"Configuration file not found: {file_path}"
-        if required:
-            log_error_and_exit(message)
-        else:
-            print(f" -> WARNING: {message}")
-        return {}
-    try:
-        with open(file_path, "r", encoding="utf-8") as f:
-            return yaml.safe_load(f) or {}
-    except Exception as e:
-        message = f"Reading configuration file failed: {file_path}. Error: {e}"
-        if required:
-            log_error_and_exit(message)
-        else:
-            print(f" -> WARNING: {message}")
-    return {}
 
-def load_config():
-    """Loads config from YAML and merges with defaults from config.default.yml."""
-    default_config = load_yaml(DEFAULT_CONFIG_FILE_PATH, required=True)
-    loaded_config = load_yaml(CONFIG_FILE_PATH)
-
-    config = {}
-
-    # Deep merge and handle '~' (None)
-    for section, values in default_config.items():
-        if section not in config:
-            config[section] = {}
-        loaded_section = loaded_config.get(section, {})
-
-        for key, default_val in values.items():
-            loaded_val = loaded_section.get(key)
-            # If key is missing or explicitly set to None (~)
-            if key not in loaded_section or loaded_val is None:
-                config[section][key] = default_val
-            else:
-                config[section][key] = loaded_val
-
-    # Ensure any extra top-level sections or keys in config.yml are preserved
-    for section, values in loaded_config.items():
-        if section not in config:
-            config[section] = values
-        elif isinstance(values, dict):
-            for key, val in values.items():
-                if key not in config[section]:
-                    config[section][key] = val
-        elif section in config and not isinstance(config[section], dict):
-             # If it's a top level key that's not a dict, it's already handled or should be preserved
-             pass
-
-    # Ensure mandatory sections exist in config to avoid KeyError during initialization
-    for section in ["network", "profiles"]:
-        if section not in config:
-            config[section] = default_config.get(section, {})
-
-    return config, loaded_config
-
-def ensure_client_key(config, loaded_config):
+def ensure_client_key(config, loaded_config, config_path):
     """Return a stable client key, generating and persisting a random 8-digit one if not set yet.
 
     The client key identifies this client to the Focusrite Control Server and the user's approval is
@@ -128,40 +94,39 @@ def ensure_client_key(config, loaded_config):
     config["network"]["client_key"] = client_key
 
     # Persist into config.yml without filling in the other defaults.
-    if "network" not in loaded_config:
+    if not isinstance(loaded_config.get("network"), dict):
         loaded_config["network"] = {}
     loaded_config["network"]["client_key"] = client_key
-    save_config(loaded_config)
+    save_config(loaded_config, config_path)
 
     return client_key
 
-# Load active configuration
-CONFIG, LOADED_CONFIG = load_config()
 
-# Helper accessors for clarity
-HOST = CONFIG["network"]["host"]
-PORT_START, PORT_END = CONFIG["network"]["port_range"]
-TIMEOUT = CONFIG["network"]["timeout"]
-CLIENT_KEY = ensure_client_key(CONFIG, LOADED_CONFIG)
-# Name shown in the Focusrite Control app; null (~) in config means "focusrite-tools-<computer name>".
-CLIENT_NAME = CONFIG["network"].get("client_name") or default_client_name()
+def client_name(config):
+    """Name shown in Focusrite Control / FC2; null (~) in config means "focusrite-tools-<computer name>"."""
+    return config["network"].get("client_name") or default_client_name()
 
-def execute_commands(port, command_list):
+
+#
+# Legacy backend (Focusrite Control 3.x)
+#
+
+def execute_commands(host, port, command_list, client_key, name):
     """Opens a single connection and runs the full protocol: handshake, device-subscribe, then the commands.
 
     All low-level server communication (correct length-prefix framing, handshake with `client-key`, the
     mandatory `<device-subscribe .. subscribe="true"/>` step and the receive loop) is handled by
-    `FocusriteClient` in `focusrite_client.py`.
+    `FocusriteClient` in `tools/lib/focusrite_client.py`.
     """
     try:
-        with FocusriteClient(HOST, port, client_key=CLIENT_KEY, timeout=5.0, hostname=CLIENT_NAME) as client:
+        with FocusriteClient(host, port, client_key=client_key, timeout=5.0, hostname=name) as client:
             # 1. Handshake. The response carries the approval state; while authorised="false" the server
             #    silently ignores every <set> until the client is trusted in the Focusrite Control app.
             #    It also carries the device-arrival element with the actual device id.
             handshake_response = client.handshake()
             if b'authorised="false"' in handshake_response:
                 show_warning(
-                    f"This client ({CLIENT_NAME}) is not approved yet (authorised=\"false\"). The Focusrite Control "
+                    f"This client ({name}) is not approved yet (authorised=\"false\"). The Focusrite Control "
                     "Server will ignore all commands until you approve this client in the Focusrite Control "
                     "desktop application.")
                 sys.exit(1)
@@ -204,36 +169,158 @@ def execute_commands(port, command_list):
         log_error_and_exit(f"Failed to transmit data to server on port {port}. Error: {str(e)}")
 
 
-def switch_to_profile(profile_name):
-    port = find_active_server_port(
-        HOST, PORT_START, PORT_END, TIMEOUT, CONFIG["network"].get("last_successful_port"))
+def switch_to_profile_legacy(config, loaded_config, config_path, profile_name, dry_run=False):
+    try:
+        commands = legacy_profile(config, profile_name)
+    except ConfigError as e:
+        log_error_and_exit(str(e))
+    if dry_run:
+        print(f"DRY RUN (legacy): profile '{profile_name}' would send:")
+        for cmd in commands:
+            print(f"    {cmd}")
+        return 0
+
+    network = config["network"]
+    host = network["host"]
+    port_start, port_end = network["port_range"]
+    client_key = ensure_client_key(config, loaded_config, config_path)
+
+    port = find_active_server_port(host, port_start, port_end, network["timeout"], network.get("last_successful_port"))
     if not port:
         log_error_and_exit("Could not detect an active Focusrite Control Server instance.")
 
     # Save port to config if it's new
-    if port != CONFIG["network"].get("last_successful_port"):
-        CONFIG["network"]["last_successful_port"] = port
+    if port != network.get("last_successful_port"):
+        network["last_successful_port"] = port
 
-        # Also update LOADED_CONFIG to persist it without filling in defaults
-        if "network" not in LOADED_CONFIG:
-            LOADED_CONFIG["network"] = {}
-        LOADED_CONFIG["network"]["last_successful_port"] = port
-        save_config(LOADED_CONFIG)
-
-    commands = CONFIG["profiles"].get(profile_name)
-    if not commands:
-        log_error_and_exit(f"Profile '{profile_name}' not found in configuration.")
+        # Also update loaded_config to persist it without filling in defaults
+        if not isinstance(loaded_config.get("network"), dict):
+            loaded_config["network"] = {}
+        loaded_config["network"]["last_successful_port"] = port
+        save_config(loaded_config, config_path)
 
     print(f"Switching to profile: {profile_name}...")
-    execute_commands(port, commands)
+    execute_commands(host, port, commands, client_key, client_name(config))
+    return 0
+
+
+#
+# Focusrite Control 2 backend (imported lazily, so the legacy backend works without PyNaCl, websockets, zeroconf)
+#
+
+def fc2_not_paired(message):
+    """Clear message that pairing is needed (message box on Windows), logged to error.log; exit code 1."""
+    write_log("WARNING", message)
+    show_warning(message)
+    sys.exit(1)
+
+
+def switch_to_profile_fc2(config, config_dir, profile_name, dry_run=False, identity_override=None,
+                          host_override=None):
+    try:
+        profile = fc2_profile(config, profile_name)
+        identity_path, host, wait_seconds = fc2_settings(config, config_dir, identity_override, host_override)
+    except ConfigError as e:
+        log_error_and_exit(str(e))
+
+    import fc2_backend
+    from fc2_client import Fc2Error
+
+    try:
+        identity = fc2_backend.load_identity(identity_path)
+        print(f"Connecting to Focusrite Control 2 (host: {host or 'any, mDNS'}, waiting up to {wait_seconds:g} s)...")
+        client = fc2_backend.connect(identity, host, wait_seconds, identity_path=identity_path)  # already connected
+        try:
+            if dry_run:
+                entries = fc2_backend.plan(client, profile)
+                changes = sum(1 for e in entries if not e["matches"])
+                print(f"DRY RUN (fc2): profile '{profile_name}', {len(entries)} values, {changes} would change "
+                      "(current -> profile):")
+                print("\n".join(fc2_backend.describe_plan(entries)))
+                return 0
+            print(f"Switching to profile: {profile_name}...")
+            mismatches = fc2_backend.apply_profile(client, profile)
+        finally:
+            client.close()
+    except fc2_backend.PairingRequired as e:
+        fc2_not_paired(str(e))
+    except Fc2Error as e:
+        log_error_and_exit(f"Focusrite Switcher (fc2): {e}")
+
+    if mismatches:
+        message = f"Profile '{profile_name}': {len(mismatches)} values differ after setting: " + "; ".join(mismatches)
+        print(f" -> WARNING: {message}")
+        write_log("WARNING", message)
+        return 2
+    print(f" -> Profile '{profile_name}' set and verified.")
+    return 0
+
+
+def pair_fc2(config, config_dir, qr_hex=None, identity_override=None, host_override=None):
+    try:
+        identity_path, host, wait_seconds = fc2_settings(config, config_dir, identity_override, host_override)
+    except ConfigError as e:
+        print(f"ERROR: {e}")
+        return 1
+
+    import fc2_pairing
+    from fc2_client import Fc2Error
+
+    try:
+        fc2_pairing.pair(identity_path, client_name(config), host, wait_seconds, qr_hex=qr_hex)
+    except (Fc2Error, OSError, EOFError) as e:
+        print(f"ERROR: Pairing failed: {e}")
+        write_log("ERROR", f"Pairing failed: {e}")
+        return 1
+    return 0
+
+
+#
+# Command line
+#
+
+def env_flag(name):
+    return os.environ.get(name, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def parse_args(argv):
+    parser = argparse.ArgumentParser(description="Switch Focusrite Scarlett routing profiles.")
+    parser.add_argument("profile", nargs="?", default="computer",
+                        help="profile name (default: computer), or 'pair' to pair with Focusrite Control 2")
+    parser.add_argument("--dry-run", action="store_true", default=env_flag("DRY_RUN"),
+                        help="print what would be set, change nothing (also: DRY_RUN=1)")
+    parser.add_argument("--config", default=CONFIG_FILE_PATH, help="config.yml (default: next to the script/exe)")
+    parser.add_argument("--backend", help="override the configured backend (legacy or fc2)")
+    parser.add_argument("--identity", help="fc2: identity file (default: fc2.identity_file or fc2_identity.json "
+                                           "next to config.yml)")
+    parser.add_argument("--host", help="fc2: IPv4 address of the computer running Focusrite Control 2")
+    parser.add_argument("--qr", help="pair: hex content of the QR code shown by Focusrite Control 2")
+    return parser.parse_args(argv)
+
+
+def main(argv=None):
+    args = parse_args(sys.argv[1:] if argv is None else argv)
+    config_path = os.path.abspath(args.config)
+    config_dir = os.path.dirname(config_path)
+    try:
+        config, loaded_config = load_config(DEFAULT_CONFIG_FILE_PATH, config_path)
+        backend = get_backend(config, args.backend)
+    except ConfigError as e:
+        log_error_and_exit(str(e))
+
+    if args.profile == "pair":
+        if backend != "fc2":
+            print("Note: pairing is only needed for the fc2 backend (config.yml: backend: fc2).")
+        return pair_fc2(config, config_dir, args.qr, args.identity, args.host)
+    if backend == "fc2":
+        return switch_to_profile_fc2(config, config_dir, args.profile, args.dry_run, args.identity, args.host)
+    return switch_to_profile_legacy(config, loaded_config, config_path, args.profile, args.dry_run)
 
 
 if __name__ == "__main__":
-    mode = "computer"
-    if len(sys.argv) >= 2:
-        mode = sys.argv[1]
-
     try:
-        switch_to_profile(mode)
+        sys.exit(main())
+    except SystemExit:
+        raise
     except Exception as e:
         log_error_and_exit(f"An unexpected runtime exception occurred:\n{str(e)}")
