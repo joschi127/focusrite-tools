@@ -53,6 +53,10 @@ successful mDNS discovery they are stored in the identity file (`server`). With 
 if the stored secure port is closed (FC2 picked other ports after a restart) it falls back to mDNS. Using
 `127.0.0.1` locally also avoids the Windows firewall prompt caused by the mDNS socket.
 
+Writes are forced by default (`apply_profile(force=True)`): each value is first set to a nearby value, then to
+the target. Focusrite Control 2 does not read the mixer of a Scarlett 2nd Gen back from the hardware and only sends
+changes against the state it believes, which can be stale (e.g. after a switch while FC2 was quitting at logoff).
+
 #### Pairing with Focusrite Control 2
 
 With `backend: fc2` the switcher has to be paired once, with Focusrite Control 2 open:
@@ -172,7 +176,7 @@ components are installed or updated, unchecked ones uninstalled. It asks for adm
 | Component | What it sets up |
 |---|---|
 | `launcher` | `fc2_headless_launcher.exe` in `%ProgramFiles%\Focusrite Tools` |
-| `launcher-autostart` | logon task: start Focusrite Control 2 without a visible window |
+| `launcher-autostart` | logon task (no time limit): start Focusrite Control 2 hidden, then stay as shutdown helper (switches to `standalone` at logoff/shutdown, before FC2 quits) |
 | `launcher-shortcuts` | shortcuts "Focusrite Control 2 - Show Window / Hide Window" |
 | `switcher` | `focusrite_switcher.exe`, `focusrite_switcher_noconsole.exe`, `config.default.yml` |
 | `switcher-autostart` | logon task: profile `computer` (waits for Focusrite Control 2) |
