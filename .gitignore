@@ -4,3 +4,4 @@
 /tools/*/config.yml
 *.log
 __pycache__/
+/tools/*/client_key.txt

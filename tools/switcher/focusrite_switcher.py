@@ -2,11 +2,11 @@ import re
 import sys
 import os
 import time
-import random
 
 import yaml
 
-from focusrite_client import FocusriteClient, FocusriteClientError, find_active_server_port, parse_device_id
+from focusrite_client import (FocusriteClient, FocusriteClientError, default_client_name, find_active_server_port,
+                              generate_client_key, parse_device_id)
 
 try:
     import win32gui
@@ -122,9 +122,9 @@ def ensure_client_key(config, loaded_config):
     """
     client_key = config["network"].get("client_key")
     if client_key:
-        return client_key
+        return str(client_key)
 
-    client_key = "".join(str(random.randint(0, 9)) for _ in range(8))
+    client_key = generate_client_key()
     config["network"]["client_key"] = client_key
 
     # Persist into config.yml without filling in the other defaults.
@@ -143,6 +143,8 @@ HOST = CONFIG["network"]["host"]
 PORT_START, PORT_END = CONFIG["network"]["port_range"]
 TIMEOUT = CONFIG["network"]["timeout"]
 CLIENT_KEY = ensure_client_key(CONFIG, LOADED_CONFIG)
+# Name shown in the Focusrite Control app; null (~) in config means "focusrite-tools-<computer name>".
+CLIENT_NAME = CONFIG["network"].get("client_name") or default_client_name()
 
 def execute_commands(port, command_list):
     """Opens a single connection and runs the full protocol: handshake, device-subscribe, then the commands.
@@ -152,15 +154,15 @@ def execute_commands(port, command_list):
     `FocusriteClient` in `focusrite_client.py`.
     """
     try:
-        with FocusriteClient(HOST, port, timeout=5.0, client_key=CLIENT_KEY) as client:
+        with FocusriteClient(HOST, port, client_key=CLIENT_KEY, timeout=5.0, hostname=CLIENT_NAME) as client:
             # 1. Handshake. The response carries the approval state; while authorised="false" the server
             #    silently ignores every <set> until the client is trusted in the Focusrite Control app.
             #    It also carries the device-arrival element with the actual device id.
             handshake_response = client.handshake()
             if b'authorised="false"' in handshake_response:
                 show_warning(
-                    "This client is not approved yet (authorised=\"false\"). The Focusrite Control Server "
-                    "will ignore all commands until you approve this client in the Focusrite Control "
+                    f"This client ({CLIENT_NAME}) is not approved yet (authorised=\"false\"). The Focusrite Control "
+                    "Server will ignore all commands until you approve this client in the Focusrite Control "
                     "desktop application.")
                 sys.exit(1)
 

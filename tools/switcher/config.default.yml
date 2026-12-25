@@ -6,6 +6,7 @@ network:
     timeout: 0.2
     last_successful_port: null
     client_key: null
+    client_name: null
 profiles:
     computer:
         - '<set devid="{{devid}}"><item id="6" value="System Playback"/></set>'

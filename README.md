@@ -43,6 +43,20 @@ Control" download). They do **not** work with the successor **Focusrite Control 
 - The server listens on all interfaces (`0.0.0.0`), so clients on the local network work too, if the Windows firewall
   rule "Focusrite Control" (created by the installer, profiles Domain and Private) covers the network profile.
 
+## Client Identity (Approval)
+
+Every client has to be approved once in the Focusrite Control desktop application. All tools in this repository
+identify themselves the same way:
+
+- **Name** (shown in Focusrite Control): `focusrite-tools-<computer name>`, e.g. `focusrite-tools-audioboy`. The
+  computer name is lowercased, reduced to `a-z` and `0-9` (no spaces, hyphens or other characters) and cut to 15
+  characters. The switcher accepts an override in `config.yml` (`network.client_name`).
+- **Key** (`client-key`, the approval is bound to it): random 8 digits, generated on first use and stored by the
+  tool. The switcher stores it in `config.yml` (`network.client_key`), `send_test` uses the environment variable
+  `FOCUSRITE_CLIENT_KEY` or `tools/send_test/client_key.txt`. The key is never derived from the name, as anyone on
+  the network could compute it and pose as an approved client. If the stored key is lost, a new one is generated
+  and the client has to be approved again.
+
 ---
 
 ## Project Structure

@@ -1,3 +1,4 @@
+import random
 import re
 import socket
 import time
@@ -23,10 +24,41 @@ import time
 #    will apply ANY `<set>`. Until then the handshake response reports `authorised="false"` and every `<set>`
 #    is silently ignored. The approval is bound to the `client-key`, so keep it stable.
 #
+# Client identity (applies to all focusrite-tools clients):
+#
+# - Name (`hostname` attribute, shown in the Focusrite Control app): `focusrite-tools-<computer name>`, see
+#   `default_client_name()`. The computer name is lowercased, reduced to [a-z0-9] and cut to 15 characters.
+# - Key (`client-key` attribute, the approval is bound to it): random 8 digits from `generate_client_key()`,
+#   generated once and persisted by the tool (e.g. the switcher's `config.yml`). Never derive it from the
+#   name: anyone on the network could compute it and pose as an approved client.
+#
 
-DEFAULT_HANDSHAKE_HOSTNAME = "focusrite-tools"
-DEFAULT_CLIENT_KEY = "12345678"
+CLIENT_NAME_PREFIX = "focusrite-tools"
+CLIENT_NAME_MAX_HOST_LENGTH = 15
+CLIENT_KEY_LENGTH = 8
 DEVICE_ID_FALLBACK = "1"
+
+
+def default_client_name(computer_name=None):
+    """Build the client name shown in the Focusrite Control app: ``focusrite-tools-<computer name>``.
+
+    The computer name (default: this machine's host name) is lowercased, the domain part is dropped and
+    everything except ``a-z`` and ``0-9`` is removed (spaces, hyphens, other characters). It is cut to
+    15 characters (the Windows computer name limit). Falls back to ``unknown`` if nothing is left.
+
+    Examples: ``AUDIOBOY`` -> ``focusrite-tools-audioboy``, ``Dev-NAS i.local`` -> ``focusrite-tools-devnasi``.
+    """
+    if computer_name is None:
+        computer_name = socket.gethostname()
+    short_name = computer_name.split(".")[0].lower()
+    short_name = re.sub(r"[^a-z0-9]", "", short_name)[:CLIENT_NAME_MAX_HOST_LENGTH]
+    return "{}-{}".format(CLIENT_NAME_PREFIX, short_name or "unknown")
+
+
+def generate_client_key():
+    """Generate a new random client key (8 digits). Persist it - the approval is bound to it."""
+    rng = random.SystemRandom()
+    return "".join(str(rng.randint(0, 9)) for _ in range(CLIENT_KEY_LENGTH))
 
 
 def parse_device_id(response):
@@ -83,7 +115,7 @@ class FocusriteClient:
 
     Typical usage::
 
-        client = FocusriteClient(host, port)
+        client = FocusriteClient(host, port, client_key=stored_client_key)
         client.connect()
         client.handshake()
         client.subscribe(devid="1")
@@ -93,12 +125,16 @@ class FocusriteClient:
     or simply use it as a context manager.
     """
 
-    def __init__(self, host, port, timeout=5.0,
-                 hostname=DEFAULT_HANDSHAKE_HOSTNAME, client_key=DEFAULT_CLIENT_KEY):
+    def __init__(self, host, port, client_key, timeout=5.0, hostname=None):
+        """``client_key`` is required and must be stable (see module comment "Client identity").
+        ``hostname`` is the client name shown in Focusrite Control; default: :func:`default_client_name`.
+        """
+        if not client_key:
+            raise ValueError("client_key is required; generate one with generate_client_key() and persist it.")
         self.host = host
         self.port = port
         self.timeout = timeout
-        self.hostname = hostname
+        self.hostname = hostname or default_client_name()
         self.client_key = client_key
         self._socket = None
 

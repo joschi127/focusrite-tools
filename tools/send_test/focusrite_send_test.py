@@ -1,4 +1,7 @@
+import os
+import random
 import socket
+import sys
 import time
 import re
 
@@ -26,10 +29,47 @@ import re
 #    Focusrite Control desktop application before the server will apply ANY <set>. After the handshake the server
 #    replies with <approval ... authorised="false"/> until the user approves this client in Focusrite Control.
 #    While authorised="false", reads/handshake/subscribe all still work, but every <set> is silently ignored.
-#    The approval is bound to the client-key (here "12345678"); keep it stable so you only have to approve once.
+#    The approval is bound to the client-key; keep it stable so you only have to approve once (see below).
 #    Open Focusrite Control -> the new remote client appears and must be allowed/trusted; then re-run this script
 #    and authorised will become "true" and the value changes will take effect.
 #
+# Client identity (same rule as `tools/switcher/focusrite_client.py`, kept standalone here):
+# - Name shown in Focusrite Control: `focusrite-tools-<computer name>` (lowercase, [a-z0-9], max. 15 characters).
+# - Key: environment variable FOCUSRITE_CLIENT_KEY if set, otherwise a random 8-digit key that is generated once
+#   and stored in `client_key.txt` next to this script (ignored by git).
+#
+# WARNING: this script SENDS <set> commands (preset, input mode, mix gain) and changes the device state.
+#
+# Usage: python focusrite_send_test.py [host] [port]
+#
+
+CLIENT_KEY_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "client_key.txt")
+
+
+def default_client_name(computer_name=None):
+    """Return `focusrite-tools-<computer name>` (lowercase, only a-z0-9, computer name max. 15 characters)."""
+    if computer_name is None:
+        computer_name = socket.gethostname()
+    short_name = re.sub(r"[^a-z0-9]", "", computer_name.split(".")[0].lower())[:15]
+    return f"focusrite-tools-{short_name or 'unknown'}"
+
+
+def load_client_key():
+    """Return FOCUSRITE_CLIENT_KEY, or the key stored in client_key.txt (generated and stored on first use)."""
+    client_key = os.environ.get("FOCUSRITE_CLIENT_KEY")
+    if client_key:
+        return client_key
+    if os.path.exists(CLIENT_KEY_FILE):
+        with open(CLIENT_KEY_FILE, "r", encoding="utf-8") as f:
+            client_key = f.read().strip()
+        if client_key:
+            return client_key
+    rng = random.SystemRandom()
+    client_key = "".join(str(rng.randint(0, 9)) for _ in range(8))
+    with open(CLIENT_KEY_FILE, "w", encoding="utf-8") as f:
+        f.write(client_key + "\n")
+    print(f"Generated new client key, stored in {CLIENT_KEY_FILE}")
+    return client_key
 
 
 def frame(xml: str) -> str:
@@ -44,13 +84,14 @@ def frame(xml: str) -> str:
 
 def send_test(host="192.168.5.27", port=49673):
     # 1. Build the core XML command strings
-    xml_handshake = '<client-details hostname="focusrite-tools" client-key="12345678"/>'
+    client_name = default_client_name()
+    xml_handshake = f'<client-details hostname="{client_name}" client-key="{load_client_key()}"/>'
     xml_keepalive = '<keep-alive/>'
 
     payload_handshake = frame(xml_handshake)
     payload_keepalive = frame(xml_keepalive)
 
-    print(f"Connecting to Focusrite Control Server on {host}:{port}...")
+    print(f"Connecting to Focusrite Control Server on {host}:{port} as {client_name}...")
     try:
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
             s.settimeout(10.0)
@@ -187,5 +228,10 @@ def send_test(host="192.168.5.27", port=49673):
     except Exception as e:
         print(f"Socket Communication Error: {e}")
 
-# Test with your explicit path
-send_test()
+if __name__ == "__main__":
+    if len(sys.argv) > 2:
+        send_test(sys.argv[1], int(sys.argv[2]))
+    elif len(sys.argv) > 1:
+        send_test(sys.argv[1])
+    else:
+        send_test()

@@ -118,7 +118,8 @@ Common pitfalls and behaviors:
     that key stable -  you only need to approve once; changing the key forces a re-approval. Once `authorised="true"`,
     the very same `<set>` commands take effect immediately. A client the server has not seen before gets
     `type="request"` (e.g. `<approval hostname="…" id="…" type="request" authorised="false"/>`), which raises the
-    approval request in the desktop application. (Verified live against a real Scarlett 18i8 server: framing,
+    approval request in the desktop application. The `hostname` attribute is the name shown there; this project uses
+    `focusrite-tools-<computer name>` and a random, persisted key (see "Client Identity" in the README). (Verified live against a real Scarlett 18i8 server: framing,
     the `subscribe="true"` subscription and the `<set>`/`<item>` syntax were all already correct - the values only
     stayed unchanged because the response reported `authorised="false"`.)
 5. **Control characters in values:** Some items carry raw control characters in their `value` attribute (seen:

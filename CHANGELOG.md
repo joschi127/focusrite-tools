@@ -20,6 +20,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   framing (no trailing newline), added the Focusrite Control 2 note.
 
 ### Changed
+- Client identity for all tools: the name shown in Focusrite Control is now `focusrite-tools-<computer name>`
+  (lowercase, `a-z0-9` only, computer name cut to 15 characters) instead of the fixed `focusrite-tools`; new helpers
+  `default_client_name()` and `generate_client_key()` in `focusrite_client.py`. `FocusriteClient` now requires a
+  `client_key` (the fixed default `12345678` was removed). The switcher supports `network.client_name` in
+  `config.yml` (null = derived name). `send_test` no longer uses the hard-coded key `12345678`: it reads
+  `FOCUSRITE_CLIENT_KEY` or generates and stores a random key in `tools/send_test/client_key.txt` (git-ignored), and
+  accepts host and port as arguments. Clients have to be approved once more under the new name.
 - Changed the post-installation initial hardware switch from `standalone` to `computer` in `install.py`. The
   computer is running during installation, so switching to the computer profile immediately after deployment is
   the correct initial state. The standalone profile will be applied automatically on the next shutdown via the
