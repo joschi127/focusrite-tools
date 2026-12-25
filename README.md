@@ -80,9 +80,9 @@ without creating a key pair.
 the current values and prints `current -> profile` per value; with `legacy` it only lists the commands.
 
 Tested on Linux against Focusrite Control 2 1.1250 (Scarlett 18i8 2nd Gen, FC2 on another computer): dry run of both
-default profiles, error paths (missing identity file, FC2 not reachable, unknown position, read-only object). **Not
-tested yet:** writing a profile with the switcher, pairing with the switcher, QR code reading from the screen, the
-exe build with the FC2 dependencies, the scheduled tasks and message boxes with the `fc2` backend (Windows).
+default profiles, error paths (missing identity file, FC2 not reachable, unknown position, read-only object).
+Verified on Windows (2026-12-25): writing profiles, pairing, the exe build, the scheduled tasks incl. a reboot test.
+Not tested: reading the QR code from the screen (optional Pillow/zxing-cpp).
 
 ## Compatibility
 

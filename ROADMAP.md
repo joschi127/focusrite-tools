@@ -11,7 +11,7 @@
 - [x] Provide an automated installer for Windows deployment.
 - [x] Document development principles and technical specifications.
 - [x] Provide a fully working CLI interface for managing routing profiles. (Yay!)
-- [ ] Finalize installer for Windows deployment.
+- [x] Finalize installer for Windows deployment (`tools/installer_windows/`, version 2.0.0).
 
 ## Version 2: Focusrite Control 2 support (planned)
 
@@ -27,9 +27,9 @@ top (switcher, installer, config, client identity, docs) are shared.
 - [x] Python `tools/lib/fc2_client.py` and `tools/inspect/fc2_inspect.py` (2026-12-25).
 - [x] Move `focusrite_client.py` and the client identity helpers to `tools/lib/` (shared by switcher and tools).
 - [x] Switcher with selectable backend (`legacy` / `fc2`), profiles as named values instead of item ids, pairing
-  command, identity next to the exe (2026-12-25, dry run verified; writing, pairing and Windows parts untested).
-- [ ] For FC2 start the app at logon and hide its window (no service, no tray mode in FC2).
-- [ ] Release `2.0.0` (config format change).
+  command, identity next to the exe (2026-12-25, verified on Windows incl. pairing and a reboot test).
+- [x] For FC2 start the app at logon and hide its window (FC2 headless launcher).
+- [x] Release `2.0.0` (2026-12-25).
 
 ## Future Enhancements
 - Add more tools (e.g., gain control, monitor control) to the `tools/` suite.
