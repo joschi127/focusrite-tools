@@ -245,7 +245,9 @@ def copy_to_target(source, name=None):
 
 def install_launcher():
     script = os.path.join(TOOLS_DIR, "fc2_launcher", "fc2_headless_launcher.py")
-    copy_to_target(build_exe(script, "fc2_headless_launcher", noconsole=True))
+    # The launcher switches to 'standalone' at logoff in-process, so it bundles the switcher modules as well.
+    copy_to_target(build_exe(script, "fc2_headless_launcher", True, [LIB_DIR, os.path.join(TOOLS_DIR, "switcher")],
+                             SWITCHER_HIDDEN_IMPORTS, SWITCHER_COLLECT, SWITCHER_COLLECT_ALL))
 
 
 def uninstall_launcher():

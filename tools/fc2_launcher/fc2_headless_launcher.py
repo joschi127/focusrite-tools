@@ -185,7 +185,8 @@ MUTEX_NAME = "Local\\FocusriteTools_FC2_Launcher"
 DEFAULT_SHUTDOWN_COMMAND = [os.path.join(APP_DIR, "focusrite_switcher_noconsole.exe"), "standalone"]
 
 LRESULT = ctypes.c_ssize_t
-WNDPROC = ctypes.WINFUNCTYPE(LRESULT, wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM)
+WNDPROC = getattr(ctypes, "WINFUNCTYPE", ctypes.CFUNCTYPE)(  # CFUNCTYPE only to allow importing on Linux
+    LRESULT, wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM)
 
 
 class WNDCLASSW(ctypes.Structure):
@@ -195,8 +196,64 @@ class WNDCLASSW(ctypes.Structure):
                 ("lpszClassName", wintypes.LPCWSTR)]
 
 
-def run_shutdown_helper(command):
-    """Stay invisible in the session; on logoff/shutdown run ``command`` before FC2 quits. Blocks until logoff."""
+ACTIVITY_LOG = os.path.join(os.environ.get("ProgramData", APP_DIR), "focusrite-tools", "switcher.log")
+
+
+def write_activity(message):
+    """Same activity log as the switcher (created writable for users by the installer)."""
+    line = "[{}] INFO ({}): {}\n".format(time.strftime("%Y-%m-%d %H:%M:%S"), os.environ.get("USERNAME", "?"), message)
+    try:
+        with open(ACTIVITY_LOG, "a", encoding="utf-8") as f:
+            f.write(line)
+    except OSError:
+        pass
+
+
+def make_inprocess_switch(app_dir, profile_name="standalone"):
+    """Prepare switching ``profile_name`` inside this process, or return None (no fc2 config, not paired, ...).
+
+    Needed because Windows refuses to start new processes while the session logs off (0xC000026B,
+    STATUS_DLL_INIT_FAILED_LOGOFF, seen on audioboy 2026-12-25). Config, profile and identity are loaded now; at
+    logoff only the connection to FC2 (direct, host from config, normally 127.0.0.1) and one batch of writes remain.
+    """
+    if not getattr(sys, "frozen", False):  # running as script: use the repository modules
+        tools = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        sys.path[:0] = [os.path.join(tools, "lib"), os.path.join(tools, "switcher")]
+    try:
+        import fc2_backend
+        from switcher_config import fc2_profile, fc2_settings, get_backend, load_config
+        config, _loaded = load_config(os.path.join(app_dir, "config.default.yml"), os.path.join(app_dir, "config.yml"))
+        if get_backend(config) != "fc2":
+            log("In-process switch not used: switcher backend is not fc2.")
+            return None
+        profile = fc2_profile(config, profile_name)
+        identity_path, host, _wait = fc2_settings(config, app_dir)
+        identity = fc2_backend.load_identity(identity_path)
+    except Exception as e:
+        log("In-process switch not available: {}".format(e))
+        return None
+
+    def switch():
+        started = time.monotonic()
+        client = fc2_backend.connect(identity, host or "127.0.0.1", 3, log=log)
+        try:
+            mismatches = fc2_backend.apply_profile(client, profile, log=log)
+        finally:
+            client.close()
+        result = "set and verified" if not mismatches else "set with {} mismatches".format(len(mismatches))
+        message = "Profile '{}' {} (fc2, launcher at logoff, {} values, {:.1f} s).".format(
+            profile_name, result, len(profile), time.monotonic() - started)
+        write_activity(message)
+        log(message)
+
+    log("In-process switch ready: profile '{}', {} values, host {}.".format(profile_name, len(profile),
+                                                                          host or "127.0.0.1"))
+    return switch
+
+
+def run_shutdown_helper(command, inprocess_switch=None):
+    """Stay invisible in the session; on logoff/shutdown switch to standalone before FC2 quits (in this process if
+    ``inprocess_switch`` is given, else by running ``command``). Blocks until logoff."""
     user32, kernel32 = ctypes.windll.user32, ctypes.windll.kernel32
     user32.DefWindowProcW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
     user32.DefWindowProcW.restype = LRESULT
@@ -210,8 +267,17 @@ def run_shutdown_helper(command):
         if state["done"]:
             return
         state["done"] = True
-        log("Session ends: running {}".format(subprocess.list2cmdline(command)))
         user32.ShutdownBlockReasonCreate(hwnd, "Switching the Focusrite interface to standalone ...")
+        if inprocess_switch:
+            log("Session ends: switching in-process.")
+            try:
+                inprocess_switch()
+            except Exception as e:  # never keep Windows from shutting down
+                log("ERROR: in-process switch failed: {}".format(e))
+            finally:
+                user32.ShutdownBlockReasonDestroy(hwnd)
+            return
+        log("Session ends: running {}".format(subprocess.list2cmdline(command)))
         started = time.monotonic()
         try:
             result = subprocess.run(command, cwd=os.path.dirname(command[0]) or None, env=clean_child_environment(),
@@ -272,6 +338,9 @@ def start(exe, timeout):
         launch_detached([exe] + FC2_ARGUMENTS, os.path.dirname(exe))
     else:
         log("Focusrite Control 2 already running (PID {}), hiding its window.".format(", ".join(map(str, pids))))
+        if not top_level_windows(pids, visible_only=True):
+            log("No visible window (already hidden).")
+            return 0
 
     deadline = time.monotonic() + timeout
     first_hidden = None
@@ -308,8 +377,8 @@ def main(argv=None):
         import shlex
         command = shlex.split(args.on_shutdown, posix=False) if args.on_shutdown else DEFAULT_SHUTDOWN_COMMAND
         command = [c.strip('"') for c in command]
-        if not os.path.exists(command[0]):
-            log("No shutdown helper: {} not found.".format(command[0]))
+        if not os.path.exists(command[0]) and not os.path.exists(os.path.join(APP_DIR, "config.yml")):
+            log("No shutdown helper: neither {} nor a switcher config found.".format(command[0]))
             return status
         kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
         mutex = kernel32.CreateMutexW(None, False, MUTEX_NAME)
@@ -318,8 +387,9 @@ def main(argv=None):
             return status
         if getattr(sys, "_MEIPASS", None):
             ctypes.windll.kernel32.SetDllDirectoryW(None)  # children must not load DLLs from our _MEI folder
+        inprocess = make_inprocess_switch(APP_DIR) if not args.on_shutdown else None
         try:
-            return run_shutdown_helper(command)
+            return run_shutdown_helper(command, inprocess)
         finally:
             ctypes.windll.kernel32.CloseHandle(mutex)
     pids = fc2_process_ids()
