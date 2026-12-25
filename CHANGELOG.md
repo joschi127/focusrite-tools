@@ -102,6 +102,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   flash or save step exists or is needed.
 
 ### Fixed
+- FC2 headless launcher: start Focusrite Control 2 detached, without the one-file bootloader's DLL directory and
+  environment; before, FC2 locked the launcher's temporary `_MEI` folder and the launcher hung on a "Failed to
+  remove temporary directory" warning. Verified on audioboy, including a reboot: shutdown task (profile
+  `standalone`) ran 1 s after event 1074 with result 0, at logon FC2 started hidden and profile `computer` was set.
 - Windows installer: bundle `_cffi_backend` (needed by PyNaCl, the switcher exe failed to start without it), quieter
   PyInstaller output, and keep the new desktop shortcuts when cleaning up the version-1 installation.
 - Fixed `focusrite_switcher.py` failing with `[Errno 32] Broken pipe` on the second `<set>` command whenever
