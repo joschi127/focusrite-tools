@@ -141,6 +141,25 @@ def show_windows(pids):
     return len(windows)
 
 
+def launch_detached(command, cwd):
+    """Start a program independent of this (PyInstaller one-file) process.
+
+    The one-file bootloader extracts to a temporary _MEI folder and sets the DLL search directory to it. A child
+    started normally inherits that and loads runtime DLLs from the folder, so the bootloader cannot delete it on exit
+    ("Failed to remove temporary directory" warning that blocks until OK is clicked, seen on audioboy 2026-12-25).
+    Therefore reset the DLL directory and remove the bootloader's environment entries before starting FC2.
+    """
+    env = dict(os.environ)
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass:
+        ctypes.windll.kernel32.SetDllDirectoryW(None)
+        env = {k: v for k, v in env.items() if not k.upper().startswith(("_MEI", "_PYI"))}
+        env["PATH"] = os.pathsep.join(p for p in env.get("PATH", "").split(os.pathsep)
+                                      if p and not os.path.normcase(p).startswith(os.path.normcase(meipass)))
+    flags = getattr(subprocess, "DETACHED_PROCESS", 0x8) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0x200)
+    subprocess.Popen(command, cwd=cwd, env=env, close_fds=True, creationflags=flags)
+
+
 def start(exe, timeout):
     pids = fc2_process_ids()
     if not pids:
@@ -149,7 +168,7 @@ def start(exe, timeout):
             log("ERROR: Focusrite Control 2 not found (no uninstall entry, no known folder). Use --exe.")
             return 1
         log("Starting {} {}".format(exe, " ".join(FC2_ARGUMENTS)))
-        subprocess.Popen([exe] + FC2_ARGUMENTS, cwd=os.path.dirname(exe))
+        launch_detached([exe] + FC2_ARGUMENTS, os.path.dirname(exe))
     else:
         log("Focusrite Control 2 already running (PID {}), hiding its window.".format(", ".join(map(str, pids))))
 
