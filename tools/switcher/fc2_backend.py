@@ -148,11 +148,38 @@ def describe_plan(entries):
     return lines
 
 
-def apply_profile(client, profile, log=print):
-    """Validate, set all values in one round trip, read them back. Returns the list of mismatch descriptions."""
+def nudge_value(entry):
+    """A value close to the target but different from it (see apply_profile ``force``)."""
+    target, class_name = entry["target"], entry["class_name"]
+    if class_name == "OcaSwitch":
+        names = entry["position_names"] or []
+        index = names.index(target) if isinstance(target, str) and target in names else int(target)
+        return 1 if index == 0 else 0
+    if isinstance(target, bool):
+        return not target
+    if isinstance(target, (int, float)):
+        if class_name == "OcaPanBalance":
+            return float(target) - 0.1 if float(target) > 0 else float(target) + 0.1
+        return float(target) - 1.0 if float(target) > -127 else float(target) + 1.0
+    return None
+
+
+def apply_profile(client, profile, log=print, force=True):
+    """Validate, set all values, read them back. Returns the list of mismatch descriptions.
+
+    ``force``: first write a value close to the target, then the target. FC2 only sends values to the interface that
+    differ from the state it believes the device has; with the Scarlett 2nd Gen that state can be stale (it does not
+    read the mixer back from the hardware), e.g. after a switch while FC2 was quitting at logoff. Then a plain write of
+    the "unchanged" target does nothing (seen on audioboy 2026-12-25: FC2 reported 'computer', the interface still
+    passed the inputs through). The intermediate value lasts only one round trip (some milliseconds).
+    """
     entries = plan(client, profile)
     changes = sum(1 for e in entries if not e["matches"])
-    log(" -> {} values, {} differ from the profile. Setting all of them ...".format(len(entries), changes))
+    log(" -> {} values, {} differ from the profile. Setting all of them{} ...".format(
+        len(entries), changes, " (forced)" if force else ""))
+    if force:
+        nudges = {e["path"]: nudge_value(e) for e in entries}
+        client.set_many({path: value for path, value in nudges.items() if value is not None})
     client.set_many(profile)
     after = client.get_many(list(profile))
     mismatches = []

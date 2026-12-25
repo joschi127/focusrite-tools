@@ -84,8 +84,18 @@ class ProfileTest(unittest.TestCase):
     def test_apply_sets_all_values_in_one_batch_and_verifies(self):
         client = FakeClient({"Outputs/1/RoutedSource": 0, "Mixes/0/Channels/0/Gain": 0.0,
                              "Mixes/0/Channels/0/Mute": True})
-        self.assertEqual(backend.apply_profile(client, self.profile, log=lambda *_: None), [])
+        self.assertEqual(backend.apply_profile(client, self.profile, log=lambda *_: None, force=False), [])
         self.assertEqual(client.sets, [self.profile])
+
+    def test_apply_forced_writes_a_nearby_value_first(self):
+        client = FakeClient({"Outputs/1/RoutedSource": 1, "Mixes/0/Channels/0/Gain": -128.0,
+                             "Mixes/0/Channels/0/Mute": False})
+        self.assertEqual(backend.apply_profile(client, self.profile, log=lambda *_: None), [])
+        self.assertEqual(len(client.sets), 2)
+        nudge, final = client.sets
+        self.assertEqual(final, self.profile)
+        for path, value in nudge.items():
+            self.assertNotEqual(value, self.profile[path] if path != "Outputs/1/RoutedSource" else 1, path)
 
     def test_apply_reports_mismatches(self):
         client = FakeClient({"Outputs/1/RoutedSource": 0, "Mixes/0/Channels/0/Gain": 0.0,
