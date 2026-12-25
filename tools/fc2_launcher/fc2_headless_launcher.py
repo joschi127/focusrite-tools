@@ -8,7 +8,7 @@ described in brendlij/focusrite-control-service (`docs/FC2-BEHAVIOR.md`, MIT Lic
 
 Usage (install with tools/installer_windows/installer_windows.py, component "launcher"):
     fc2_headless_launcher.exe [start]   start FC2 if needed, then hide its window (default; used at logon)
-    fc2_headless_launcher.exe show      show and focus the FC2 window
+    fc2_headless_launcher.exe show      show and focus the FC2 window (starts FC2 if it is not running)
     fc2_headless_launcher.exe hide      hide the FC2 window
 Options:
     --exe <path>       path to "Focusrite Control 2.exe" (default: from the uninstall registry entry)
@@ -393,6 +393,16 @@ def main(argv=None):
         finally:
             ctypes.windll.kernel32.CloseHandle(mutex)
     pids = fc2_process_ids()
+    if not pids and args.command == "show":
+        # Not running (e.g. closed with X): start it visibly. The logon task cannot be started again while the
+        # resident shutdown helper keeps it running.
+        exe = args.exe or find_fc2_exe()
+        if not exe:
+            log("ERROR: Focusrite Control 2 not found. Use --exe.")
+            return 1
+        log("show: Focusrite Control 2 is not running, starting {}".format(exe))
+        launch_detached([exe] + FC2_ARGUMENTS, os.path.dirname(exe))
+        return 0
     if not pids:
         log("Focusrite Control 2 is not running.")
         return 1
