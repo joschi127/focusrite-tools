@@ -20,6 +20,7 @@ Requirements: PyNaCl (libsodium), websockets, zeroconf (only for discover()).
 import json
 import os
 import re
+import socket
 import struct
 import threading
 import time
@@ -48,9 +49,13 @@ def default_identity_path():
 class Fc2Identity:
     """X25519 key pair of this client (libsodium crypto_kx). The public key is registered in FC2 by pairing."""
 
-    def __init__(self, public_key, private_key):
+    def __init__(self, public_key, private_key, path=None, server=None):
         self.public_key = public_key
         self.private_key = private_key
+        self.path = path
+        # Last known FC2 server (host, ports, public key), see find_server(): allows direct connections by IP or
+        # host name without mDNS.
+        self.server = server or {}
 
     @property
     def public_key_hex(self):
@@ -61,7 +66,8 @@ class Fc2Identity:
         """Load the key pair from ``path`` (JSON). Raises FileNotFoundError if the file does not exist."""
         with open(path, "r", encoding="utf-8") as f:
             record = json.load(f)
-        return cls(bytes.fromhex(record["publicKeyHex"]), bytes.fromhex(record["privateKeyHex"]))
+        return cls(bytes.fromhex(record["publicKeyHex"]), bytes.fromhex(record["privateKeyHex"]), path,
+                   record.get("server"))
 
     @classmethod
     def load_or_create(cls, path):
@@ -78,7 +84,30 @@ class Fc2Identity:
         fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
         with os.fdopen(fd, "w", encoding="utf-8") as f:
             json.dump({"publicKeyHex": public_key.hex(), "privateKeyHex": private_key.hex()}, f)
-        return cls(public_key, private_key)
+        return cls(public_key, private_key, path)
+
+    def remember_server(self, server):
+        """Store host, ports and public key of ``server`` in the identity file (for find_server()).
+
+        Returns False if nothing changed or the file is not writable (e.g. %ProgramFiles% for a normal user).
+        """
+        record = {"host": server.host, "onboardingPort": server.onboarding_port, "securePort": server.secure_port,
+                  "publicKeyHex": server.public_key_hex}
+        if record == self.server or not self.path:
+            return False
+        try:
+            with open(self.path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            data["server"] = record
+            temp = self.path + ".tmp"
+            fd = os.open(temp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                json.dump(data, f)
+            os.replace(temp, self.path)
+        except (OSError, ValueError):
+            return False
+        self.server = record
+        return True
 
 
 #
@@ -97,12 +126,55 @@ class Fc2Server:
     name: str = ""
 
 
+DEFAULT_SECURE_PORT = 58322
+DEFAULT_ONBOARDING_PORT = 58323
+
+
+def resolve_host(host):
+    """IPv4 address of ``host`` (IP or host name)."""
+    try:
+        return socket.getaddrinfo(host, None, socket.AF_INET)[0][4][0]
+    except OSError as e:
+        raise Fc2Error("Cannot resolve host '{}': {}".format(host, e)) from e
+
+
+def _port_open(host, port, timeout=1.0):
+    try:
+        with socket.create_connection((host, int(port)), timeout=timeout):
+            return True
+    except OSError:
+        return False
+
+
+def find_server(host=None, identity=None, timeout=5.0):
+    """Find FC2, preferring a direct connection to ``host`` (IP or host name) without mDNS.
+
+    FC2 announces its ports and public key only via mDNS and does not answer unicast queries. Once the server is
+    known (from an earlier discovery, stored by ``identity.remember_server``), ``host`` is used directly with the
+    stored public key and ports. Otherwise (or if the stored secure port is closed) mDNS is used, filtered by
+    ``host``, and the result is stored in the identity file for the next time.
+    """
+    known = identity.server if identity else {}
+    if host and known.get("publicKeyHex") and known.get("securePort"):
+        address = resolve_host(host)
+        if _port_open(address, known["securePort"]):
+            return Fc2Server(address, int(known.get("onboardingPort") or DEFAULT_ONBOARDING_PORT),
+                             int(known["securePort"]), known["publicKeyHex"], "direct")
+    server = discover(timeout, host)
+    if identity:
+        identity.remember_server(server)
+    return server
+
+
 def discover(timeout=5.0, host=None):
-    """Find FC2 via mDNS (``_ocaws._tcp``). With ``host``, return the server with that IPv4 address.
+    """Find FC2 via mDNS (``_ocaws._tcp``). With ``host`` (IP or host name), return the server with that address.
 
     Raises Fc2Error if nothing is found within ``timeout`` seconds.
     """
     from zeroconf import ServiceBrowser, ServiceListener, Zeroconf  # imported lazily, optional dependency
+
+    if host:
+        host = resolve_host(host)
 
     found = []
     event = threading.Event()

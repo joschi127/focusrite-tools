@@ -36,7 +36,7 @@ Example `config.yml` for Focusrite Control 2:
     backend: fc2
     fc2:
         identity_file: null   # null = fc2_identity.json next to config.yml (the folder of the exe)
-        host: null            # null = any FC2 found via mDNS; an IPv4 address picks that computer (e.g. 127.0.0.1)
+        host: null            # null = mDNS; IP or host name = direct (e.g. 127.0.0.1), see below
         wait_seconds: 60      # retry discovery and connection this long (FC2 may still be starting at logon)
     profiles_fc2:
         computer:             # replaces the default profile "computer" completely
@@ -45,8 +45,13 @@ Example `config.yml` for Focusrite Control 2:
             Mixes/0/Channels/8/Mute: false      # true = muted
 
 Object paths: `docs/focusrite_control_2_api/scarlett-18i8-2nd-gen-tree.txt`, or list them with
-`tools/inspect/fc2_inspect.py tree`. FC2 only runs while its app is open in the user session (no service); `host`
-only filters the servers found via mDNS, which also carries the ports and FC2's public key.
+`tools/inspect/fc2_inspect.py tree`. FC2 only runs while its app is open in the user session (no service).
+
+FC2 announces its ports and public key only via mDNS (it does not answer unicast queries). After pairing or any
+successful mDNS discovery they are stored in the identity file (`server`). With `host` set (IP or host name, e.g.
+`127.0.0.1` on the same computer or a fixed IP for remote use) the switcher then connects directly without mDNS;
+if the stored secure port is closed (FC2 picked other ports after a restart) it falls back to mDNS. Using
+`127.0.0.1` locally also avoids the Windows firewall prompt caused by the mDNS socket.
 
 #### Pairing with Focusrite Control 2
 

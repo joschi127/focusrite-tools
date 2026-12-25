@@ -8,7 +8,8 @@ Commands (read-only unless noted):
     get <path> [<path> ...]      read values, e.g. Mixes/0/Channels/0/Gain
     set <path> <value> [...]     CHANGES the device: set values (switch: position number or name, mute/bool: true/false)
 
-Options: --host <ip> (skip mDNS / pick a server), --identity <file> (key pair, default per user, see
+Options: --host <ip or host name> (direct connection without mDNS once the server is known from an earlier
+discovery, stored in the identity file; else picks the server found via mDNS), --identity <file> (key pair, default per user, see
 fc2_client.default_identity_path()), --name <client name> (default focusrite-tools-<computer name>).
 
 Example:
@@ -23,7 +24,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
 
 from fc2_client import (Fc2Client, Fc2Error, Fc2Identity, VALUE_METHODS, default_client_name,  # noqa: E402
-                        default_identity_path, discover, onboarding_state, request_approval, send_qr_data)
+                        default_identity_path, discover, find_server, onboarding_state, request_approval, send_qr_data)
 
 
 def parse_value(text):
@@ -63,13 +64,14 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     try:
-        server = discover(host=args.host)
         if args.command == "discover":
+            server = discover(host=args.host)
             print("host={} onboarding_port={} secure_port={} public_key={}".format(
                 server.host, server.onboarding_port, server.secure_port, server.public_key_hex))
             return 0
 
         identity = Fc2Identity.load_or_create(args.identity)
+        server = find_server(args.host, identity)  # direct by --host if the server is known, else mDNS
 
         if args.command == "pair":
             if args.qr:

@@ -7,7 +7,7 @@ Pairing: `fc2_pairing.py`.
 import os
 import time
 
-from fc2_client import Fc2Client, Fc2Error, Fc2Identity, Fc2NotPairedError, VALUE_METHODS, discover
+from fc2_client import Fc2Client, Fc2Error, Fc2Identity, Fc2NotPairedError, VALUE_METHODS, find_server
 
 RETRY_INTERVAL_SECONDS = 3.0
 DISCOVERY_TIMEOUT_SECONDS = 5.0
@@ -34,18 +34,27 @@ def load_identity(identity_path):
         raise Fc2Error("Reading the identity file {} failed: {}".format(identity_path, e))
 
 
-def wait_for_server(host, wait_seconds, log=print, discover_fn=discover, sleep=time.sleep, clock=time.monotonic):
-    """Discover FC2 (mDNS, optionally filtered by ``host``), retrying until ``wait_seconds`` elapse."""
+def _finder(identity):
+    """Default discovery: direct by host with the server data stored in the identity file, else mDNS."""
+    return lambda timeout, host: find_server(host, identity, timeout)
+
+
+def wait_for_server(host, wait_seconds, log=print, discover_fn=None, sleep=time.sleep, clock=time.monotonic,
+                    identity=None):
+    """Find FC2 (directly by ``host`` if known, else mDNS), retrying until ``wait_seconds`` elapse."""
+    discover_fn = discover_fn or _finder(identity)
     return _retry(lambda: discover_fn(timeout=DISCOVERY_TIMEOUT_SECONDS, host=host), wait_seconds, log, sleep, clock)
 
 
-def connect(identity, host, wait_seconds, log=print, discover_fn=discover, client_factory=Fc2Client,
+def connect(identity, host, wait_seconds, log=print, discover_fn=None, client_factory=Fc2Client,
             sleep=time.sleep, clock=time.monotonic, identity_path=""):
     """Discover FC2 and open a secure session, retrying until ``wait_seconds`` elapse.
 
     FC2 only runs while its app is open in the user session; at logon it may still be starting. HTTP 404 (client not
     paired) is not retried but raised as PairingRequired.
     """
+    discover_fn = discover_fn or _finder(identity)
+
     def attempt():
         server = discover_fn(timeout=DISCOVERY_TIMEOUT_SECONDS, host=host)
         client = client_factory(server, identity)

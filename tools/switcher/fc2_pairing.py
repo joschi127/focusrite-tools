@@ -56,8 +56,6 @@ def pair(identity_path, client_name, host, wait_seconds, qr_hex=None, log=print,
 
     With ``qr_hex`` only the second step (send the QR code content) is done.
     """
-    server = wait_for_server(host, wait_seconds, log)
-    log(" -> Focusrite Control 2 at {}".format(server.host))
     if os.path.exists(identity_path):
         identity = load_identity(identity_path)
         log(" -> Using the existing identity file {}".format(identity_path))
@@ -66,6 +64,8 @@ def pair(identity_path, client_name, host, wait_seconds, qr_hex=None, log=print,
     else:
         identity = Fc2Identity.create(identity_path)
         log(" -> Created a new identity file {}".format(identity_path))
+    server = wait_for_server(host, wait_seconds, log, identity=identity)  # stores the server data in the identity
+    log(" -> Focusrite Control 2 at {}".format(server.host))
 
     if not qr_hex:
         state = onboarding_state(server)

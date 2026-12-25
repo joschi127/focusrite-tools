@@ -24,7 +24,9 @@ fc2:
     # Key pair of the switcher; null = fc2_identity.json next to config.yml (the folder of the exe). Shared by the
     # logon task (runs as the user) and the shutdown task (runs as SYSTEM), so it is not stored per user.
     identity_file: null
-    # null = find Focusrite Control 2 via mDNS; an IPv4 address picks the computer running it (normally 127.0.0.1)
+    # null = find Focusrite Control 2 via mDNS. IP or host name (e.g. 127.0.0.1 on the same computer): connects
+    # directly without mDNS once the server is known (ports and public key are stored in the identity file after
+    # pairing or any mDNS discovery); falls back to mDNS if that fails.
     host: null
     # Retry discovery and connection this long (at logon Focusrite Control 2 may still be starting)
     wait_seconds: 60

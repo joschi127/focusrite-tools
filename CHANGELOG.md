@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- FC2 client and switcher: direct connection by IP or host name without mDNS (`find_server()`, `fc2.host`,
+  `--host`). Ports and public key of FC2 are stored in the identity file after pairing or any mDNS discovery;
+  falls back to mDNS if the stored port is closed. Verified: direct connection by IP in 0.03 s.
 - Windows installer for all components (`tools/installer_windows/installer_windows.py`): FC2 headless launcher and
   switcher with their logon/shutdown tasks and shortcuts as separate components; install, update and uninstall
   single components or all; small window with checkboxes or command line (`--list`, `--install`, `--uninstall`,
@@ -99,6 +102,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   flash or save step exists or is needed.
 
 ### Fixed
+- Windows installer: bundle `_cffi_backend` (needed by PyNaCl, the switcher exe failed to start without it), quieter
+  PyInstaller output, and keep the new desktop shortcuts when cleaning up the version-1 installation.
 - Fixed `focusrite_switcher.py` failing with `[Errno 32] Broken pipe` on the second `<set>` command whenever
   the first command triggers a routing-profile change (e.g. `<item id="6" value="8 Channel Analogue"/>`).
   Root cause: `FocusriteClient.subscribe()` called `_drain()` after sending `<device-subscribe>`, which read the

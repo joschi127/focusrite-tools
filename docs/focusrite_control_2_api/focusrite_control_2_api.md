@@ -120,7 +120,9 @@ addressed by role path and loaded lazily along the path; reads and writes of sev
 Values: gain and pan as numbers, mute `true` = muted, switches as position number or name. The key pair is stored per
 user in `%APPDATA%\focusrite-tools\fc2_identity.json` or `~/.config/focusrite-tools/fc2_identity.json`
 (override with `--identity` or `FOCUSRITE_FC2_IDENTITY`); the JSON format is the same as the prototype's
-`identity.json`.
+`identity.json`, plus `server` (host, ports, public key of FC2) after the first discovery. With `--host` (IP or host
+name) `find_server()` then connects directly without mDNS. Unicast DNS-SD queries to FC2 (port 5353) get no answer
+(tested 2026-12-25), so the very first discovery needs mDNS in the same network.
 
 
 ## Prototype
