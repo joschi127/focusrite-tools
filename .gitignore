@@ -9,3 +9,4 @@ __pycache__/
 /tools/fc2_prototype/identity.json
 /tools/fc2_prototype/tree.txt
 /tools/fc2_prototype/package-lock.json
+/tools/installer_windows/build/

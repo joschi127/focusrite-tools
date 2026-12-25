@@ -6,7 +6,7 @@ the app, minimising keeps it running but leaves it in the taskbar. This launcher
 (`ShowWindow(SW_HIDE)`), which keeps the app and its AES70 server running without a taskbar entry. The approach is
 described in brendlij/focusrite-control-service (`docs/FC2-BEHAVIOR.md`, MIT License).
 
-Usage:
+Usage (install with tools/installer_windows/installer_windows.py, component "launcher"):
     fc2_headless_launcher.exe [start]   start FC2 if needed, then hide its window (default; used at logon)
     fc2_headless_launcher.exe show      show and focus the FC2 window
     fc2_headless_launcher.exe hide      hide the FC2 window
