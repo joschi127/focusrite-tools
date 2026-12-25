@@ -47,6 +47,7 @@ BUILD_DIR = os.path.join(TOOLS_DIR, "installer_windows", "build")
 PROGRAM_FILES = os.environ.get("ProgramFiles", r"C:\Program Files")
 PROGRAM_DATA = os.environ.get("ProgramData", r"C:\ProgramData")
 TARGET_DIR = os.path.join(PROGRAM_FILES, "Focusrite Tools")
+LOG_DIR = os.path.join(PROGRAM_DATA, "focusrite-tools")  # switcher.log (kept on uninstall)
 START_MENU_DIR = os.path.join(PROGRAM_DATA, "Microsoft", "Windows", "Start Menu", "Programs", "Focusrite Tools")
 
 LAUNCHER_EXE = os.path.join(TARGET_DIR, "fc2_headless_launcher.exe")
@@ -264,7 +265,16 @@ def install_switcher():
         copy_to_target(build_exe(script, name, noconsole, [LIB_DIR, os.path.dirname(script)],
                                 SWITCHER_HIDDEN_IMPORTS, SWITCHER_COLLECT, SWITCHER_COLLECT_ALL))
     copy_to_target(os.path.join(TOOLS_DIR, "switcher", "config.default.yml"))
+    create_log_dir()
     cleanup_old_switcher()
+
+
+def create_log_dir():
+    """%ProgramData%\\focusrite-tools for switcher.log, writable for users (logon task as user, shutdown as SYSTEM)."""
+    os.makedirs(LOG_DIR, exist_ok=True)
+    # S-1-5-32-545 = Users (language independent); (OI)(CI)M = modify for this folder, subfolders and files
+    subprocess.run(["icacls", LOG_DIR, "/grant", "*S-1-5-32-545:(OI)(CI)M"], check=True, stdout=subprocess.DEVNULL)
+    log(" -> log folder {} (writable for users)".format(LOG_DIR))
 
 
 def uninstall_switcher():

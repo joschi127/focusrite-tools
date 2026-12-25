@@ -43,9 +43,32 @@ if getattr(sys, 'frozen', False):
 CONFIG_FILE_PATH = os.path.join(APP_DIR, "config.yml")
 DEFAULT_CONFIG_FILE_PATH = os.path.join(APP_DIR, "config.default.yml")
 LOG_FILE_PATH = os.path.join(APP_DIR, "error.log")
+# Activity log (every switch, success or failure). On Windows in %ProgramData%\focusrite-tools, which the installer
+# creates writable for users: the logon task runs as the user, the shutdown task as SYSTEM, and the program folder is
+# not writable for users. Elsewhere (or if that folder does not exist) next to the script.
+ACTIVITY_LOG_DIR = os.path.join(os.environ.get("ProgramData", ""), "focusrite-tools")
+if not (os.name == "nt" and os.path.isdir(ACTIVITY_LOG_DIR)):
+    ACTIVITY_LOG_DIR = APP_DIR
+ACTIVITY_LOG_PATH = os.path.join(ACTIVITY_LOG_DIR, "switcher.log")
+ACTIVITY_LOG_MAX_BYTES = 512 * 1024
+
+
+def write_activity(level, message):
+    """Append one line to switcher.log (rotated to switcher.log.1 at 512 KB). Never raises."""
+    timestamp = time.strftime("%Y-%m-%d %H:%M:%S")
+    user = os.environ.get("USERNAME") or os.environ.get("USER") or "?"
+    try:
+        if os.path.exists(ACTIVITY_LOG_PATH) and os.path.getsize(ACTIVITY_LOG_PATH) > ACTIVITY_LOG_MAX_BYTES:
+            os.replace(ACTIVITY_LOG_PATH, ACTIVITY_LOG_PATH + ".1")
+        with open(ACTIVITY_LOG_PATH, "a", encoding="utf-8") as f:
+            f.write(f"[{timestamp}] {level} ({user}): {message}\n")
+    except Exception:
+        pass
 
 
 def write_log(level, message):
+    """Errors and warnings: error.log next to the program and the activity log."""
+    write_activity(level, message)
     timestamp = time.strftime("%Y-%m-%d %H:%M:%S")
     try:
         with open(LOG_FILE_PATH, "a", encoding="utf-8") as f:
@@ -201,6 +224,7 @@ def switch_to_profile_legacy(config, loaded_config, config_path, profile_name, d
 
     print(f"Switching to profile: {profile_name}...")
     execute_commands(host, port, commands, client_key, client_name(config))
+    write_activity("INFO", f"Profile '{profile_name}' sent (legacy, port {port}).")
     return 0
 
 
@@ -225,6 +249,8 @@ def switch_to_profile_fc2(config, config_dir, profile_name, dry_run=False, ident
 
     import fc2_backend
     from fc2_client import Fc2Error
+
+    started = time.monotonic()
 
     try:
         identity = fc2_backend.load_identity(identity_path)
@@ -253,6 +279,8 @@ def switch_to_profile_fc2(config, config_dir, profile_name, dry_run=False, ident
         write_log("WARNING", message)
         return 2
     print(f" -> Profile '{profile_name}' set and verified.")
+    write_activity("INFO", f"Profile '{profile_name}' set and verified (fc2, {len(profile)} values, "
+                           f"{time.monotonic() - started:.1f} s).")
     return 0
 
 
