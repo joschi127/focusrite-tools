@@ -1,3 +1,4 @@
+import importlib.util
 import os
 import sys
 import shutil
@@ -13,6 +14,8 @@ except ImportError:
 # ==============================================================================
 SCRIPT_NAME = "focusrite_switcher.py"
 SCRIPT_PATH = SCRIPT_NAME
+# Shared modules (focusrite_client, client_identity, fc2_client), passed to PyInstaller via --paths
+LIB_DIR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
 EXE_NAME = "focusrite_switcher.exe"
 EXE_NAME_NOCONSOLE = "focusrite_switcher_noconsole.exe"
 # Target folder name featuring a space and custom spelling
@@ -36,6 +39,27 @@ def check_requirements():
         input()
         sys.exit(1)
 
+def pyinstaller_command(name, noconsole):
+    """PyInstaller command line for one executable.
+
+    `--paths` makes PyInstaller find the shared modules in tools/lib. The Focusrite Control 2 dependencies (PyNaCl
+    with its libsodium binary, websockets, zeroconf) import parts of themselves lazily, so they are collected
+    explicitly - but only if installed, so a build for the legacy backend still works without them.
+    """
+    cmd = [sys.executable, "-m", "PyInstaller", "--onefile"]
+    if noconsole:
+        cmd.append("--noconsole")
+    cmd += ["--name", name, "--distpath", "dist", "--workpath", "build", "--specpath", ".", "--paths", LIB_DIR]
+    for package, option in (("nacl", "--collect-all"), ("websockets", "--collect-submodules"),
+                            ("zeroconf", "--collect-submodules")):
+        if importlib.util.find_spec(package) is not None:
+            cmd += [option, package]
+        else:
+            print(f" -> Note: '{package}' is not installed; the Focusrite Control 2 backend will not work in the exe.")
+    cmd.append(SCRIPT_PATH)
+    return cmd
+
+
 def compile_exe():
     """Compiles the python script into two executables: one with console and one without."""
     print(f"Step 1: Compiling {SCRIPT_NAME} using PyInstaller...")
@@ -46,27 +70,8 @@ def compile_exe():
         print("PyInstaller not detected. Installing via pip...")
         subprocess.check_call([sys.executable, "-m", "pip", "install", "pyinstaller"])
 
-    # Build 1: with console
-    cmd1 = [
-        sys.executable, "-m", "PyInstaller",
-        "--onefile",
-        "--name", "focusrite_switcher",
-        "--distpath", "dist",
-        "--workpath", "build",
-        "--specpath", ".",
-        SCRIPT_PATH
-    ]
-    # Build 2: no console
-    cmd2 = [
-        sys.executable, "-m", "PyInstaller",
-        "--onefile",
-        "--noconsole",
-        "--name", "focusrite_switcher_noconsole",
-        "--distpath", "dist",
-        "--workpath", "build",
-        "--specpath", ".",
-        SCRIPT_PATH
-    ]
+    cmd1 = pyinstaller_command("focusrite_switcher", noconsole=False)  # Build 1: with console
+    cmd2 = pyinstaller_command("focusrite_switcher_noconsole", noconsole=True)  # Build 2: no console
 
     try:
         print(" -> Compiling console version...")

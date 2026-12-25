@@ -5,8 +5,12 @@ import time
 
 import yaml
 
+# Shared modules (focusrite_client, client_identity, fc2_client) live in tools/lib. When frozen by PyInstaller they are
+# bundled into the exe (install.py passes --paths ../lib), so the path insert only matters when run as a script.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib"))
+
 from focusrite_client import (FocusriteClient, FocusriteClientError, default_client_name, find_active_server_port,
-                              generate_client_key, parse_device_id)
+                              generate_client_key, parse_device_id)  # noqa: E402
 
 try:
     import win32gui
