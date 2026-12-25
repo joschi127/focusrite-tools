@@ -79,7 +79,7 @@ SHUTDOWN_EVENT_QUERY = (
 
 # PyInstaller options for the switcher (imports from tools/lib; FC2 backend needs websockets, zeroconf, nacl).
 SWITCHER_HIDDEN_IMPORTS = ["fc2_client", "focusrite_client", "client_identity", "switcher_config", "fc2_backend",
-                           "fc2_pairing"]
+                           "fc2_pairing", "_cffi_backend"]  # _cffi_backend: needed by PyNaCl, not found automatically
 SWITCHER_COLLECT = ["websockets", "zeroconf"]
 SWITCHER_COLLECT_ALL = ["nacl"]  # includes the libsodium binary
 
@@ -206,7 +206,7 @@ def remove_empty_dir(path):
 
 def build_exe(script, name, noconsole, paths=(), hidden_imports=(), collect=(), collect_all=()):
     """Build a one-file executable with PyInstaller into BUILD_DIR/dist and return its path."""
-    cmd = [sys.executable, "-m", "PyInstaller", "--onefile", "--noconfirm", "--name", name,
+    cmd = [sys.executable, "-m", "PyInstaller", "--onefile", "--noconfirm", "--log-level", "WARN", "--name", name,
            "--distpath", os.path.join(BUILD_DIR, "dist"), "--workpath", os.path.join(BUILD_DIR, "work"),
            "--specpath", BUILD_DIR]
     if noconsole:
