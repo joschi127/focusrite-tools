@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Focusrite Control 2 prototype (`tools/fc2_prototype/`, Node.js): mDNS discovery, pairing (approval + QR code),
+  encrypted AES70 session, object tree dump and write test. Verified with FC2 1.1250 and a Scarlett 18i8 (2nd Gen):
+  mixes (gain, pan, mute, solo), output routing (`None` / `Mix A–E`), input pad and instrument are readable and
+  writable. Documented in `docs/focusrite_control_2_api/` incl. the full object tree.
+
 ## [1.0.0] - 2026-12-25
 
 ### Documentation

@@ -1,0 +1,1246 @@
+DeviceInfo  [OcaBlock ono=5782] Enabled=true
+DeviceInfo/ProductName  [OcaStringSensor ono=5783] String="Scarlett 18i8 2nd Gen" Reading="Scarlett 18i8 2nd Gen" Enabled=true
+DeviceInfo/ProductId  [OcaUint32Sensor ono=5784] Reading={"values":[33284,0,4294967295]} Enabled=true
+DeviceInfo/SerialNumber  [OcaStringSensor ono=5785] String="47574" Reading="47574" Enabled=true
+DeviceInfo/FirmwareVersion  [OcaStringSensor ono=5786] String="0.0.1583" Reading="0.0.1583" Enabled=true
+Inputs  [OcaBlock ono=5787] Enabled=true
+Inputs/1  [OcaBlock ono=5798] Enabled=true
+Inputs/1/Name  [OcaStringSensor ono=5799] String="Analogue 1" Reading="Analogue 1" Enabled=true
+Inputs/1/CustomName  [OcaStringActuator ono=5800] Setting="" Enabled=false
+Inputs/1/Type  [OcaStringSensor ono=5801] String="preamp" Reading="preamp" Enabled=true
+Inputs/1/Level  [OcaLevelSensor ono=5802] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/1/Peak  [OcaLevelSensor ono=5803] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/1/Clipping  [OcaBooleanSensor ono=5804] Reading=true Enabled=true
+Inputs/1/LinkMode  [OcaSwitch ono=5805] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=false
+Inputs/1/Pad  [OcaBooleanActuator ono=5806] Setting=false Enabled=true
+Inputs/1/Instrument  [OcaBooleanActuator ono=5807] Setting=false Enabled=true
+Inputs/2  [OcaBlock ono=5808] Enabled=true
+Inputs/2/Name  [OcaStringSensor ono=5809] String="Analogue 2" Reading="Analogue 2" Enabled=true
+Inputs/2/CustomName  [OcaStringActuator ono=5810] Setting="" Enabled=false
+Inputs/2/Type  [OcaStringSensor ono=5811] String="preamp" Reading="preamp" Enabled=true
+Inputs/2/Level  [OcaLevelSensor ono=5812] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/2/Peak  [OcaLevelSensor ono=5813] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/2/Clipping  [OcaBooleanSensor ono=5814] Reading=true Enabled=true
+Inputs/2/LinkMode  [OcaSwitch ono=5815] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=false
+Inputs/2/Pad  [OcaBooleanActuator ono=5816] Setting=false Enabled=true
+Inputs/2/Instrument  [OcaBooleanActuator ono=5817] Setting=false Enabled=true
+Inputs/3  [OcaBlock ono=5818] Enabled=true
+Inputs/3/Name  [OcaStringSensor ono=5819] String="Analogue 3" Reading="Analogue 3" Enabled=true
+Inputs/3/CustomName  [OcaStringActuator ono=5820] Setting="" Enabled=false
+Inputs/3/Type  [OcaStringSensor ono=5821] String="preamp" Reading="preamp" Enabled=true
+Inputs/3/Level  [OcaLevelSensor ono=5822] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/3/Peak  [OcaLevelSensor ono=5823] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/3/Clipping  [OcaBooleanSensor ono=5824] Reading=true Enabled=true
+Inputs/3/LinkMode  [OcaSwitch ono=5825] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=false
+Inputs/3/Pad  [OcaBooleanActuator ono=5826] Setting=false Enabled=true
+Inputs/4  [OcaBlock ono=5827] Enabled=true
+Inputs/4/Name  [OcaStringSensor ono=5828] String="Analogue 4" Reading="Analogue 4" Enabled=true
+Inputs/4/CustomName  [OcaStringActuator ono=5829] Setting="" Enabled=false
+Inputs/4/Type  [OcaStringSensor ono=5830] String="preamp" Reading="preamp" Enabled=true
+Inputs/4/Level  [OcaLevelSensor ono=5831] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/4/Peak  [OcaLevelSensor ono=5832] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/4/Clipping  [OcaBooleanSensor ono=5833] Reading=false Enabled=true
+Inputs/4/LinkMode  [OcaSwitch ono=5834] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=false
+Inputs/4/Pad  [OcaBooleanActuator ono=5835] Setting=false Enabled=true
+Inputs/5  [OcaBlock ono=5836] Enabled=true
+Inputs/5/Name  [OcaStringSensor ono=5837] String="Analogue 5" Reading="Analogue 5" Enabled=true
+Inputs/5/CustomName  [OcaStringActuator ono=5838] Setting="" Enabled=false
+Inputs/5/Type  [OcaStringSensor ono=5839] String="preamp" Reading="preamp" Enabled=true
+Inputs/5/Level  [OcaLevelSensor ono=5840] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/5/Peak  [OcaLevelSensor ono=5841] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/5/Clipping  [OcaBooleanSensor ono=5842] Reading=false Enabled=true
+Inputs/5/LinkMode  [OcaSwitch ono=5843] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=false
+Inputs/6  [OcaBlock ono=5844] Enabled=true
+Inputs/6/Name  [OcaStringSensor ono=5845] String="Analogue 6" Reading="Analogue 6" Enabled=true
+Inputs/6/CustomName  [OcaStringActuator ono=5846] Setting="" Enabled=false
+Inputs/6/Type  [OcaStringSensor ono=5847] String="preamp" Reading="preamp" Enabled=true
+Inputs/6/Level  [OcaLevelSensor ono=5848] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/6/Peak  [OcaLevelSensor ono=5849] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/6/Clipping  [OcaBooleanSensor ono=5850] Reading=true Enabled=true
+Inputs/6/LinkMode  [OcaSwitch ono=5851] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=false
+Inputs/7  [OcaBlock ono=5852] Enabled=true
+Inputs/7/Name  [OcaStringSensor ono=5853] String="Analogue 7" Reading="Analogue 7" Enabled=true
+Inputs/7/CustomName  [OcaStringActuator ono=5854] Setting="" Enabled=false
+Inputs/7/Type  [OcaStringSensor ono=5855] String="preamp" Reading="preamp" Enabled=true
+Inputs/7/Level  [OcaLevelSensor ono=5856] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/7/Peak  [OcaLevelSensor ono=5857] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/7/Clipping  [OcaBooleanSensor ono=5858] Reading=true Enabled=true
+Inputs/7/LinkMode  [OcaSwitch ono=5859] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=false
+Inputs/8  [OcaBlock ono=5860] Enabled=true
+Inputs/8/Name  [OcaStringSensor ono=5861] String="Analogue 8" Reading="Analogue 8" Enabled=true
+Inputs/8/CustomName  [OcaStringActuator ono=5862] Setting="" Enabled=false
+Inputs/8/Type  [OcaStringSensor ono=5863] String="preamp" Reading="preamp" Enabled=true
+Inputs/8/Level  [OcaLevelSensor ono=5864] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/8/Peak  [OcaLevelSensor ono=5865] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/8/Clipping  [OcaBooleanSensor ono=5866] Reading=false Enabled=true
+Inputs/8/LinkMode  [OcaSwitch ono=5867] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=false
+Inputs/9  [OcaBlock ono=5868] Enabled=true
+Inputs/9/Name  [OcaStringSensor ono=5869] String="S/PDIF 1" Reading="S/PDIF 1" Enabled=true
+Inputs/9/CustomName  [OcaStringActuator ono=5870] Setting="" Enabled=false
+Inputs/9/Type  [OcaStringSensor ono=5871] String="spdif" Reading="spdif" Enabled=true
+Inputs/9/Level  [OcaLevelSensor ono=5872] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/9/Peak  [OcaLevelSensor ono=5873] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/9/Clipping  [OcaBooleanSensor ono=5874] Reading=false Enabled=true
+Inputs/9/LinkMode  [OcaSwitch ono=5875] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=false
+Inputs/10  [OcaBlock ono=5876] Enabled=true
+Inputs/10/Name  [OcaStringSensor ono=5877] String="S/PDIF 2" Reading="S/PDIF 2" Enabled=true
+Inputs/10/CustomName  [OcaStringActuator ono=5878] Setting="" Enabled=false
+Inputs/10/Type  [OcaStringSensor ono=5879] String="spdif" Reading="spdif" Enabled=true
+Inputs/10/Level  [OcaLevelSensor ono=5880] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/10/Peak  [OcaLevelSensor ono=5881] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/10/Clipping  [OcaBooleanSensor ono=5882] Reading=false Enabled=true
+Inputs/10/LinkMode  [OcaSwitch ono=5883] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=false
+Inputs/11  [OcaBlock ono=5884] Enabled=true
+Inputs/11/Name  [OcaStringSensor ono=5885] String="ADAT 1" Reading="ADAT 1" Enabled=true
+Inputs/11/CustomName  [OcaStringActuator ono=5886] Setting="" Enabled=false
+Inputs/11/Type  [OcaStringSensor ono=5887] String="adat" Reading="adat" Enabled=true
+Inputs/11/Level  [OcaLevelSensor ono=5888] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/11/Peak  [OcaLevelSensor ono=5889] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/11/Clipping  [OcaBooleanSensor ono=5890] Reading=true Enabled=true
+Inputs/11/LinkMode  [OcaSwitch ono=5891] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=false
+Inputs/12  [OcaBlock ono=5892] Enabled=true
+Inputs/12/Name  [OcaStringSensor ono=5893] String="ADAT 2" Reading="ADAT 2" Enabled=true
+Inputs/12/CustomName  [OcaStringActuator ono=5894] Setting="" Enabled=false
+Inputs/12/Type  [OcaStringSensor ono=5895] String="adat" Reading="adat" Enabled=true
+Inputs/12/Level  [OcaLevelSensor ono=5896] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/12/Peak  [OcaLevelSensor ono=5897] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/12/Clipping  [OcaBooleanSensor ono=5898] Reading=false Enabled=true
+Inputs/12/LinkMode  [OcaSwitch ono=5899] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=false
+Inputs/13  [OcaBlock ono=5900] Enabled=true
+Inputs/13/Name  [OcaStringSensor ono=5901] String="ADAT 3" Reading="ADAT 3" Enabled=true
+Inputs/13/CustomName  [OcaStringActuator ono=5902] Setting="" Enabled=false
+Inputs/13/Type  [OcaStringSensor ono=5903] String="adat" Reading="adat" Enabled=true
+Inputs/13/Level  [OcaLevelSensor ono=5904] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/13/Peak  [OcaLevelSensor ono=5905] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/13/Clipping  [OcaBooleanSensor ono=5906] Reading=false Enabled=true
+Inputs/13/LinkMode  [OcaSwitch ono=5907] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=false
+Inputs/14  [OcaBlock ono=5908] Enabled=true
+Inputs/14/Name  [OcaStringSensor ono=5909] String="ADAT 4" Reading="ADAT 4" Enabled=true
+Inputs/14/CustomName  [OcaStringActuator ono=5910] Setting="" Enabled=false
+Inputs/14/Type  [OcaStringSensor ono=5911] String="adat" Reading="adat" Enabled=true
+Inputs/14/Level  [OcaLevelSensor ono=5912] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/14/Peak  [OcaLevelSensor ono=5913] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/14/Clipping  [OcaBooleanSensor ono=5914] Reading=false Enabled=true
+Inputs/14/LinkMode  [OcaSwitch ono=5915] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=false
+Inputs/15  [OcaBlock ono=5916] Enabled=true
+Inputs/15/Name  [OcaStringSensor ono=5917] String="ADAT 5" Reading="ADAT 5" Enabled=true
+Inputs/15/CustomName  [OcaStringActuator ono=5918] Setting="" Enabled=false
+Inputs/15/Type  [OcaStringSensor ono=5919] String="adat" Reading="adat" Enabled=true
+Inputs/15/Level  [OcaLevelSensor ono=5920] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/15/Peak  [OcaLevelSensor ono=5921] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/15/Clipping  [OcaBooleanSensor ono=5922] Reading=false Enabled=true
+Inputs/15/LinkMode  [OcaSwitch ono=5923] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=false
+Inputs/16  [OcaBlock ono=5924] Enabled=true
+Inputs/16/Name  [OcaStringSensor ono=5925] String="ADAT 6" Reading="ADAT 6" Enabled=true
+Inputs/16/CustomName  [OcaStringActuator ono=5926] Setting="" Enabled=false
+Inputs/16/Type  [OcaStringSensor ono=5927] String="adat" Reading="adat" Enabled=true
+Inputs/16/Level  [OcaLevelSensor ono=5928] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/16/Peak  [OcaLevelSensor ono=5929] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/16/Clipping  [OcaBooleanSensor ono=5930] Reading=false Enabled=true
+Inputs/16/LinkMode  [OcaSwitch ono=5931] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=false
+Inputs/17  [OcaBlock ono=5932] Enabled=true
+Inputs/17/Name  [OcaStringSensor ono=5933] String="ADAT 7" Reading="ADAT 7" Enabled=true
+Inputs/17/CustomName  [OcaStringActuator ono=5934] Setting="" Enabled=false
+Inputs/17/Type  [OcaStringSensor ono=5935] String="adat" Reading="adat" Enabled=true
+Inputs/17/Level  [OcaLevelSensor ono=5936] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/17/Peak  [OcaLevelSensor ono=5937] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/17/Clipping  [OcaBooleanSensor ono=5938] Reading=false Enabled=true
+Inputs/17/LinkMode  [OcaSwitch ono=5939] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=false
+Inputs/18  [OcaBlock ono=5940] Enabled=true
+Inputs/18/Name  [OcaStringSensor ono=5941] String="ADAT 8" Reading="ADAT 8" Enabled=true
+Inputs/18/CustomName  [OcaStringActuator ono=5942] Setting="" Enabled=false
+Inputs/18/Type  [OcaStringSensor ono=5943] String="adat" Reading="adat" Enabled=true
+Inputs/18/Level  [OcaLevelSensor ono=5944] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/18/Peak  [OcaLevelSensor ono=5945] Reading={"values":[-63,-63,0]} Enabled=true
+Inputs/18/Clipping  [OcaBooleanSensor ono=5946] Reading=false Enabled=true
+Inputs/18/LinkMode  [OcaSwitch ono=5947] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=false
+Outputs  [OcaBlock ono=5788] Enabled=true
+Outputs/1  [OcaBlock ono=5948] Enabled=true
+Outputs/1/Name  [OcaStringSensor ono=5949] String="Output 1 - 2" Reading="Output 1 - 2" Enabled=true
+Outputs/1/Type  [OcaStringSensor ono=5950] String="line" Reading="line" Enabled=true
+Outputs/1/SplitToMono  [OcaBooleanSensor ono=5951] Reading=false Enabled=true
+Outputs/1/Level  [OcaLevelSensor ono=5952] Reading={"values":[-63,-63,0]} Enabled=true
+Outputs/1/RoutedSource  [OcaSwitch ono=5953] PositionNames=["None","Mix A","Mix B","Mix C","Mix D","Mix E"] Position={"values":[1,0,5]} Enabled=true
+Outputs/1/Gain  [OcaGain ono=5954] Gain={"values":[0,-127,0]} Enabled=true
+Outputs/2  [OcaBlock ono=5955] Enabled=false
+Outputs/2/Name  [OcaStringSensor ono=5956] String="Output 1 - 2" Reading="Output 1 - 2" Enabled=true
+Outputs/2/Type  [OcaStringSensor ono=5957] String="line" Reading="line" Enabled=true
+Outputs/2/SplitToMono  [OcaBooleanSensor ono=5958] Reading=false Enabled=true
+Outputs/2/Level  [OcaLevelSensor ono=5959] Reading={"values":[-63,-63,0]} Enabled=true
+Outputs/2/RoutedSource  [OcaSwitch ono=5960] PositionNames=["None","Mix A","Mix B","Mix C","Mix D","Mix E"] Position={"values":[1,0,5]} Enabled=true
+Outputs/2/Gain  [OcaGain ono=5961] Gain={"values":[0,-127,0]} Enabled=true
+Outputs/3  [OcaBlock ono=5962] Enabled=true
+Outputs/3/Name  [OcaStringSensor ono=5963] String="Headphones 1" Reading="Headphones 1" Enabled=true
+Outputs/3/Type  [OcaStringSensor ono=5964] String="headphones" Reading="headphones" Enabled=true
+Outputs/3/SplitToMono  [OcaBooleanSensor ono=5965] Reading=false Enabled=true
+Outputs/3/Level  [OcaLevelSensor ono=5966] Reading={"values":[-63,-63,0]} Enabled=true
+Outputs/3/RoutedSource  [OcaSwitch ono=5967] PositionNames=["None","Mix A","Mix B","Mix C","Mix D","Mix E"] Position={"values":[1,0,5]} Enabled=true
+Outputs/4  [OcaBlock ono=5968] Enabled=false
+Outputs/4/Name  [OcaStringSensor ono=5969] String="Headphones 1" Reading="Headphones 1" Enabled=true
+Outputs/4/Type  [OcaStringSensor ono=5970] String="headphones" Reading="headphones" Enabled=true
+Outputs/4/SplitToMono  [OcaBooleanSensor ono=5971] Reading=false Enabled=true
+Outputs/4/Level  [OcaLevelSensor ono=5972] Reading={"values":[-63,-63,0]} Enabled=true
+Outputs/4/RoutedSource  [OcaSwitch ono=5973] PositionNames=["None","Mix A","Mix B","Mix C","Mix D","Mix E"] Position={"values":[1,0,5]} Enabled=true
+Outputs/5  [OcaBlock ono=5974] Enabled=true
+Outputs/5/Name  [OcaStringSensor ono=5975] String="Headphones 2" Reading="Headphones 2" Enabled=true
+Outputs/5/Type  [OcaStringSensor ono=5976] String="headphones" Reading="headphones" Enabled=true
+Outputs/5/SplitToMono  [OcaBooleanSensor ono=5977] Reading=false Enabled=true
+Outputs/5/Level  [OcaLevelSensor ono=5978] Reading={"values":[-63,-63,0]} Enabled=true
+Outputs/5/RoutedSource  [OcaSwitch ono=5979] PositionNames=["None","Mix A","Mix B","Mix C","Mix D","Mix E"] Position={"values":[1,0,5]} Enabled=true
+Outputs/6  [OcaBlock ono=5980] Enabled=false
+Outputs/6/Name  [OcaStringSensor ono=5981] String="Headphones 2" Reading="Headphones 2" Enabled=true
+Outputs/6/Type  [OcaStringSensor ono=5982] String="headphones" Reading="headphones" Enabled=true
+Outputs/6/SplitToMono  [OcaBooleanSensor ono=5983] Reading=false Enabled=true
+Outputs/6/Level  [OcaLevelSensor ono=5984] Reading={"values":[-63,-63,0]} Enabled=true
+Outputs/6/RoutedSource  [OcaSwitch ono=5985] PositionNames=["None","Mix A","Mix B","Mix C","Mix D","Mix E"] Position={"values":[1,0,5]} Enabled=true
+Outputs/7  [OcaBlock ono=5986] Enabled=true
+Outputs/7/Name  [OcaStringSensor ono=5987] String="S/PDIF 1 - 2" Reading="S/PDIF 1 - 2" Enabled=true
+Outputs/7/Type  [OcaStringSensor ono=5988] String="spdif" Reading="spdif" Enabled=true
+Outputs/7/SplitToMono  [OcaBooleanSensor ono=5989] Reading=false Enabled=true
+Outputs/7/Level  [OcaLevelSensor ono=5990] Reading={"values":[-63,-63,0]} Enabled=true
+Outputs/7/RoutedSource  [OcaSwitch ono=5991] PositionNames=["None","Mix A","Mix B","Mix C","Mix D","Mix E"] Position={"values":[0,0,5]} Enabled=true
+Outputs/8  [OcaBlock ono=5992] Enabled=false
+Outputs/8/Name  [OcaStringSensor ono=5993] String="S/PDIF 1 - 2" Reading="S/PDIF 1 - 2" Enabled=true
+Outputs/8/Type  [OcaStringSensor ono=5994] String="spdif" Reading="spdif" Enabled=true
+Outputs/8/SplitToMono  [OcaBooleanSensor ono=5995] Reading=false Enabled=true
+Outputs/8/Level  [OcaLevelSensor ono=5996] Reading={"values":[-63,-63,0]} Enabled=true
+Outputs/8/RoutedSource  [OcaSwitch ono=5997] PositionNames=["None","Mix A","Mix B","Mix C","Mix D","Mix E"] Position={"values":[0,0,5]} Enabled=true
+Mixes  [OcaBlock ono=5789] Enabled=true
+Mixes/0  [OcaBlock ono=5998] Enabled=true
+Mixes/0/Name  [OcaStringSensor ono=5999] String="Mix A" Reading="Mix A" Enabled=true
+Mixes/0/CustomName  [OcaStringActuator ono=6000] Setting="" Enabled=false
+Mixes/0/LeftMeter  [OcaLevelSensor ono=6001] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/0/RightMeter  [OcaLevelSensor ono=6002] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/0/Gain  [OcaGain ono=6003] Gain={"values":[0,-128,6]} Enabled=true
+Mixes/0/Mute  [OcaMute ono=6004] State={"value":2} Enabled=true
+Mixes/0/Channels  [OcaBlock ono=6005] Enabled=true
+Mixes/0/Channels/0  [OcaBlock ono=6038] Enabled=true
+Mixes/0/Channels/0/Name  [OcaStringSensor ono=6039] String="Analogue 1" Reading="Analogue 1" Enabled=true
+Mixes/0/Channels/0/CustomName  [OcaStringActuator ono=6040] Setting="" Enabled=false
+Mixes/0/Channels/0/Group  [OcaStringSensor ono=6041] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/0/Channels/0/LinkMode  [OcaSwitch ono=6042] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/0/Channels/0/Level  [OcaLevelSensor ono=6043] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/0/Channels/0/Gain  [OcaGain ono=6044] Gain={"values":[0,-128,6]} Enabled=true
+Mixes/0/Channels/0/Pan  [OcaPanBalance ono=6045] Position={"values":[0,-1,1]} Enabled=true
+Mixes/0/Channels/0/Mute  [OcaMute ono=6046] State={"value":2} Enabled=true
+Mixes/0/Channels/0/Solo  [OcaBooleanActuator ono=6047] Setting=false Enabled=true
+Mixes/0/Channels/0/EffectiveMute  [OcaBooleanSensor ono=6048] Reading=false Enabled=true
+Mixes/0/Channels/1  [OcaBlock ono=6049] Enabled=true
+Mixes/0/Channels/1/Name  [OcaStringSensor ono=6050] String="Analogue 2" Reading="Analogue 2" Enabled=true
+Mixes/0/Channels/1/CustomName  [OcaStringActuator ono=6051] Setting="" Enabled=false
+Mixes/0/Channels/1/Group  [OcaStringSensor ono=6052] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/0/Channels/1/LinkMode  [OcaSwitch ono=6053] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/0/Channels/1/Level  [OcaLevelSensor ono=6054] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/0/Channels/1/Gain  [OcaGain ono=6055] Gain={"values":[0,-128,6]} Enabled=true
+Mixes/0/Channels/1/Pan  [OcaPanBalance ono=6056] Position={"values":[0,-1,1]} Enabled=true
+Mixes/0/Channels/1/Mute  [OcaMute ono=6057] State={"value":2} Enabled=true
+Mixes/0/Channels/1/Solo  [OcaBooleanActuator ono=6058] Setting=false Enabled=true
+Mixes/0/Channels/1/EffectiveMute  [OcaBooleanSensor ono=6059] Reading=false Enabled=true
+Mixes/0/Channels/2  [OcaBlock ono=6060] Enabled=true
+Mixes/0/Channels/2/Name  [OcaStringSensor ono=6061] String="Analogue 3" Reading="Analogue 3" Enabled=true
+Mixes/0/Channels/2/CustomName  [OcaStringActuator ono=6062] Setting="" Enabled=false
+Mixes/0/Channels/2/Group  [OcaStringSensor ono=6063] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/0/Channels/2/LinkMode  [OcaSwitch ono=6064] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/0/Channels/2/Level  [OcaLevelSensor ono=6065] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/0/Channels/2/Gain  [OcaGain ono=6066] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/0/Channels/2/Pan  [OcaPanBalance ono=6067] Position={"values":[0,-1,1]} Enabled=true
+Mixes/0/Channels/2/Mute  [OcaMute ono=6068] State={"value":2} Enabled=true
+Mixes/0/Channels/2/Solo  [OcaBooleanActuator ono=6069] Setting=false Enabled=true
+Mixes/0/Channels/2/EffectiveMute  [OcaBooleanSensor ono=6070] Reading=false Enabled=true
+Mixes/0/Channels/3  [OcaBlock ono=6071] Enabled=true
+Mixes/0/Channels/3/Name  [OcaStringSensor ono=6072] String="Analogue 4" Reading="Analogue 4" Enabled=true
+Mixes/0/Channels/3/CustomName  [OcaStringActuator ono=6073] Setting="" Enabled=false
+Mixes/0/Channels/3/Group  [OcaStringSensor ono=6074] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/0/Channels/3/LinkMode  [OcaSwitch ono=6075] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/0/Channels/3/Level  [OcaLevelSensor ono=6076] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/0/Channels/3/Gain  [OcaGain ono=6077] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/0/Channels/3/Pan  [OcaPanBalance ono=6078] Position={"values":[0,-1,1]} Enabled=true
+Mixes/0/Channels/3/Mute  [OcaMute ono=6079] State={"value":2} Enabled=true
+Mixes/0/Channels/3/Solo  [OcaBooleanActuator ono=6080] Setting=false Enabled=true
+Mixes/0/Channels/3/EffectiveMute  [OcaBooleanSensor ono=6081] Reading=false Enabled=true
+Mixes/0/Channels/4  [OcaBlock ono=6082] Enabled=true
+Mixes/0/Channels/4/Name  [OcaStringSensor ono=6083] String="Analogue 5" Reading="Analogue 5" Enabled=true
+Mixes/0/Channels/4/CustomName  [OcaStringActuator ono=6084] Setting="" Enabled=false
+Mixes/0/Channels/4/Group  [OcaStringSensor ono=6085] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/0/Channels/4/LinkMode  [OcaSwitch ono=6086] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/0/Channels/4/Level  [OcaLevelSensor ono=6087] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/0/Channels/4/Gain  [OcaGain ono=6088] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/0/Channels/4/Pan  [OcaPanBalance ono=6089] Position={"values":[0,-1,1]} Enabled=true
+Mixes/0/Channels/4/Mute  [OcaMute ono=6090] State={"value":2} Enabled=true
+Mixes/0/Channels/4/Solo  [OcaBooleanActuator ono=6091] Setting=false Enabled=true
+Mixes/0/Channels/4/EffectiveMute  [OcaBooleanSensor ono=6092] Reading=false Enabled=true
+Mixes/0/Channels/5  [OcaBlock ono=6093] Enabled=true
+Mixes/0/Channels/5/Name  [OcaStringSensor ono=6094] String="Analogue 6" Reading="Analogue 6" Enabled=true
+Mixes/0/Channels/5/CustomName  [OcaStringActuator ono=6095] Setting="" Enabled=false
+Mixes/0/Channels/5/Group  [OcaStringSensor ono=6096] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/0/Channels/5/LinkMode  [OcaSwitch ono=6097] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/0/Channels/5/Level  [OcaLevelSensor ono=6098] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/0/Channels/5/Gain  [OcaGain ono=6099] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/0/Channels/5/Pan  [OcaPanBalance ono=6100] Position={"values":[0,-1,1]} Enabled=true
+Mixes/0/Channels/5/Mute  [OcaMute ono=6101] State={"value":2} Enabled=true
+Mixes/0/Channels/5/Solo  [OcaBooleanActuator ono=6102] Setting=false Enabled=true
+Mixes/0/Channels/5/EffectiveMute  [OcaBooleanSensor ono=6103] Reading=false Enabled=true
+Mixes/0/Channels/6  [OcaBlock ono=6104] Enabled=true
+Mixes/0/Channels/6/Name  [OcaStringSensor ono=6105] String="Analogue 7" Reading="Analogue 7" Enabled=true
+Mixes/0/Channels/6/CustomName  [OcaStringActuator ono=6106] Setting="" Enabled=false
+Mixes/0/Channels/6/Group  [OcaStringSensor ono=6107] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/0/Channels/6/LinkMode  [OcaSwitch ono=6108] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/0/Channels/6/Level  [OcaLevelSensor ono=6109] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/0/Channels/6/Gain  [OcaGain ono=6110] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/0/Channels/6/Pan  [OcaPanBalance ono=6111] Position={"values":[0,-1,1]} Enabled=true
+Mixes/0/Channels/6/Mute  [OcaMute ono=6112] State={"value":2} Enabled=true
+Mixes/0/Channels/6/Solo  [OcaBooleanActuator ono=6113] Setting=false Enabled=true
+Mixes/0/Channels/6/EffectiveMute  [OcaBooleanSensor ono=6114] Reading=false Enabled=true
+Mixes/0/Channels/7  [OcaBlock ono=6115] Enabled=true
+Mixes/0/Channels/7/Name  [OcaStringSensor ono=6116] String="Analogue 8" Reading="Analogue 8" Enabled=true
+Mixes/0/Channels/7/CustomName  [OcaStringActuator ono=6117] Setting="" Enabled=false
+Mixes/0/Channels/7/Group  [OcaStringSensor ono=6118] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/0/Channels/7/LinkMode  [OcaSwitch ono=6119] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/0/Channels/7/Level  [OcaLevelSensor ono=6120] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/0/Channels/7/Gain  [OcaGain ono=6121] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/0/Channels/7/Pan  [OcaPanBalance ono=6122] Position={"values":[0,-1,1]} Enabled=true
+Mixes/0/Channels/7/Mute  [OcaMute ono=6123] State={"value":2} Enabled=true
+Mixes/0/Channels/7/Solo  [OcaBooleanActuator ono=6124] Setting=false Enabled=true
+Mixes/0/Channels/7/EffectiveMute  [OcaBooleanSensor ono=6125] Reading=false Enabled=true
+Mixes/0/Channels/8  [OcaBlock ono=6126] Enabled=true
+Mixes/0/Channels/8/Name  [OcaStringSensor ono=6127] String="Playback 1" Reading="Playback 1" Enabled=true
+Mixes/0/Channels/8/CustomName  [OcaStringActuator ono=6128] Setting="" Enabled=false
+Mixes/0/Channels/8/Group  [OcaStringSensor ono=6129] String="Playback" Reading="Playback" Enabled=true
+Mixes/0/Channels/8/LinkMode  [OcaSwitch ono=6130] PositionNames=["mono","stereo"] Position={"values":[1,0,1]} Enabled=true
+Mixes/0/Channels/8/Level  [OcaLevelSensor ono=6131] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/0/Channels/8/Gain  [OcaGain ono=6132] Gain={"values":[0,-128,6]} Enabled=true
+Mixes/0/Channels/8/Pan  [OcaPanBalance ono=6133] Position={"values":[0,-1,1]} Enabled=true
+Mixes/0/Channels/8/Mute  [OcaMute ono=6134] State={"value":2} Enabled=true
+Mixes/0/Channels/8/Solo  [OcaBooleanActuator ono=6135] Setting=false Enabled=true
+Mixes/0/Channels/8/EffectiveMute  [OcaBooleanSensor ono=6136] Reading=false Enabled=true
+Mixes/0/Channels/9  [OcaBlock ono=6137] Enabled=true
+Mixes/0/Channels/9/Name  [OcaStringSensor ono=6138] String="Playback 2" Reading="Playback 2" Enabled=true
+Mixes/0/Channels/9/CustomName  [OcaStringActuator ono=6139] Setting="" Enabled=false
+Mixes/0/Channels/9/Group  [OcaStringSensor ono=6140] String="Playback" Reading="Playback" Enabled=true
+Mixes/0/Channels/9/LinkMode  [OcaSwitch ono=6141] PositionNames=["mono","stereo"] Position={"values":[1,0,1]} Enabled=true
+Mixes/0/Channels/9/Level  [OcaLevelSensor ono=6142] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/0/Channels/9/Gain  [OcaGain ono=6143] Gain={"values":[0,-128,6]} Enabled=true
+Mixes/0/Channels/9/Pan  [OcaPanBalance ono=6144] Position={"values":[0,-1,1]} Enabled=true
+Mixes/0/Channels/9/Mute  [OcaMute ono=6145] State={"value":2} Enabled=true
+Mixes/0/Channels/9/Solo  [OcaBooleanActuator ono=6146] Setting=false Enabled=true
+Mixes/0/Channels/9/EffectiveMute  [OcaBooleanSensor ono=6147] Reading=false Enabled=true
+Mixes/0/Channels/18  [OcaBlock ono=6148] Enabled=true
+Mixes/0/Channels/18/Name  [OcaStringSensor ono=6149] String="ADAT 1" Reading="ADAT 1" Enabled=true
+Mixes/0/Channels/18/CustomName  [OcaStringActuator ono=6150] Setting="" Enabled=false
+Mixes/0/Channels/18/Group  [OcaStringSensor ono=6151] String="Digital" Reading="Digital" Enabled=true
+Mixes/0/Channels/18/LinkMode  [OcaSwitch ono=6152] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/0/Channels/18/Level  [OcaLevelSensor ono=6153] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/0/Channels/18/Gain  [OcaGain ono=6154] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/0/Channels/18/Pan  [OcaPanBalance ono=6155] Position={"values":[0,-1,1]} Enabled=true
+Mixes/0/Channels/18/Mute  [OcaMute ono=6156] State={"value":2} Enabled=true
+Mixes/0/Channels/18/Solo  [OcaBooleanActuator ono=6157] Setting=false Enabled=true
+Mixes/0/Channels/18/EffectiveMute  [OcaBooleanSensor ono=6158] Reading=false Enabled=true
+Mixes/0/Channels/19  [OcaBlock ono=6159] Enabled=true
+Mixes/0/Channels/19/Name  [OcaStringSensor ono=6160] String="ADAT 2" Reading="ADAT 2" Enabled=true
+Mixes/0/Channels/19/CustomName  [OcaStringActuator ono=6161] Setting="" Enabled=false
+Mixes/0/Channels/19/Group  [OcaStringSensor ono=6162] String="Digital" Reading="Digital" Enabled=true
+Mixes/0/Channels/19/LinkMode  [OcaSwitch ono=6163] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/0/Channels/19/Level  [OcaLevelSensor ono=6164] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/0/Channels/19/Gain  [OcaGain ono=6165] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/0/Channels/19/Pan  [OcaPanBalance ono=6166] Position={"values":[0,-1,1]} Enabled=true
+Mixes/0/Channels/19/Mute  [OcaMute ono=6167] State={"value":2} Enabled=true
+Mixes/0/Channels/19/Solo  [OcaBooleanActuator ono=6168] Setting=false Enabled=true
+Mixes/0/Channels/19/EffectiveMute  [OcaBooleanSensor ono=6169] Reading=false Enabled=true
+Mixes/0/Channels/20  [OcaBlock ono=6170] Enabled=true
+Mixes/0/Channels/20/Name  [OcaStringSensor ono=6171] String="ADAT 3" Reading="ADAT 3" Enabled=true
+Mixes/0/Channels/20/CustomName  [OcaStringActuator ono=6172] Setting="" Enabled=false
+Mixes/0/Channels/20/Group  [OcaStringSensor ono=6173] String="Digital" Reading="Digital" Enabled=true
+Mixes/0/Channels/20/LinkMode  [OcaSwitch ono=6174] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/0/Channels/20/Level  [OcaLevelSensor ono=6175] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/0/Channels/20/Gain  [OcaGain ono=6176] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/0/Channels/20/Pan  [OcaPanBalance ono=6177] Position={"values":[0,-1,1]} Enabled=true
+Mixes/0/Channels/20/Mute  [OcaMute ono=6178] State={"value":2} Enabled=true
+Mixes/0/Channels/20/Solo  [OcaBooleanActuator ono=6179] Setting=false Enabled=true
+Mixes/0/Channels/20/EffectiveMute  [OcaBooleanSensor ono=6180] Reading=false Enabled=true
+Mixes/0/Channels/21  [OcaBlock ono=6181] Enabled=true
+Mixes/0/Channels/21/Name  [OcaStringSensor ono=6182] String="ADAT 4" Reading="ADAT 4" Enabled=true
+Mixes/0/Channels/21/CustomName  [OcaStringActuator ono=6183] Setting="" Enabled=false
+Mixes/0/Channels/21/Group  [OcaStringSensor ono=6184] String="Digital" Reading="Digital" Enabled=true
+Mixes/0/Channels/21/LinkMode  [OcaSwitch ono=6185] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/0/Channels/21/Level  [OcaLevelSensor ono=6186] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/0/Channels/21/Gain  [OcaGain ono=6187] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/0/Channels/21/Pan  [OcaPanBalance ono=6188] Position={"values":[0,-1,1]} Enabled=true
+Mixes/0/Channels/21/Mute  [OcaMute ono=6189] State={"value":2} Enabled=true
+Mixes/0/Channels/21/Solo  [OcaBooleanActuator ono=6190] Setting=false Enabled=true
+Mixes/0/Channels/21/EffectiveMute  [OcaBooleanSensor ono=6191] Reading=false Enabled=true
+Mixes/0/Channels/22  [OcaBlock ono=6192] Enabled=true
+Mixes/0/Channels/22/Name  [OcaStringSensor ono=6193] String="ADAT 5" Reading="ADAT 5" Enabled=true
+Mixes/0/Channels/22/CustomName  [OcaStringActuator ono=6194] Setting="" Enabled=false
+Mixes/0/Channels/22/Group  [OcaStringSensor ono=6195] String="Digital" Reading="Digital" Enabled=true
+Mixes/0/Channels/22/LinkMode  [OcaSwitch ono=6196] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/0/Channels/22/Level  [OcaLevelSensor ono=6197] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/0/Channels/22/Gain  [OcaGain ono=6198] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/0/Channels/22/Pan  [OcaPanBalance ono=6199] Position={"values":[0,-1,1]} Enabled=true
+Mixes/0/Channels/22/Mute  [OcaMute ono=6200] State={"value":2} Enabled=true
+Mixes/0/Channels/22/Solo  [OcaBooleanActuator ono=6201] Setting=false Enabled=true
+Mixes/0/Channels/22/EffectiveMute  [OcaBooleanSensor ono=6202] Reading=false Enabled=true
+Mixes/0/Channels/23  [OcaBlock ono=6203] Enabled=true
+Mixes/0/Channels/23/Name  [OcaStringSensor ono=6204] String="ADAT 6" Reading="ADAT 6" Enabled=true
+Mixes/0/Channels/23/CustomName  [OcaStringActuator ono=6205] Setting="" Enabled=false
+Mixes/0/Channels/23/Group  [OcaStringSensor ono=6206] String="Digital" Reading="Digital" Enabled=true
+Mixes/0/Channels/23/LinkMode  [OcaSwitch ono=6207] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/0/Channels/23/Level  [OcaLevelSensor ono=6208] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/0/Channels/23/Gain  [OcaGain ono=6209] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/0/Channels/23/Pan  [OcaPanBalance ono=6210] Position={"values":[0,-1,1]} Enabled=true
+Mixes/0/Channels/23/Mute  [OcaMute ono=6211] State={"value":2} Enabled=true
+Mixes/0/Channels/23/Solo  [OcaBooleanActuator ono=6212] Setting=false Enabled=true
+Mixes/0/Channels/23/EffectiveMute  [OcaBooleanSensor ono=6213] Reading=false Enabled=true
+Mixes/0/Channels/24  [OcaBlock ono=6214] Enabled=true
+Mixes/0/Channels/24/Name  [OcaStringSensor ono=6215] String="ADAT 7" Reading="ADAT 7" Enabled=true
+Mixes/0/Channels/24/CustomName  [OcaStringActuator ono=6216] Setting="" Enabled=false
+Mixes/0/Channels/24/Group  [OcaStringSensor ono=6217] String="Digital" Reading="Digital" Enabled=true
+Mixes/0/Channels/24/LinkMode  [OcaSwitch ono=6218] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/0/Channels/24/Level  [OcaLevelSensor ono=6219] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/0/Channels/24/Gain  [OcaGain ono=6220] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/0/Channels/24/Pan  [OcaPanBalance ono=6221] Position={"values":[0,-1,1]} Enabled=true
+Mixes/0/Channels/24/Mute  [OcaMute ono=6222] State={"value":2} Enabled=true
+Mixes/0/Channels/24/Solo  [OcaBooleanActuator ono=6223] Setting=false Enabled=true
+Mixes/0/Channels/24/EffectiveMute  [OcaBooleanSensor ono=6224] Reading=false Enabled=true
+Mixes/0/Channels/25  [OcaBlock ono=6225] Enabled=true
+Mixes/0/Channels/25/Name  [OcaStringSensor ono=6226] String="ADAT 8" Reading="ADAT 8" Enabled=true
+Mixes/0/Channels/25/CustomName  [OcaStringActuator ono=6227] Setting="" Enabled=false
+Mixes/0/Channels/25/Group  [OcaStringSensor ono=6228] String="Digital" Reading="Digital" Enabled=true
+Mixes/0/Channels/25/LinkMode  [OcaSwitch ono=6229] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/0/Channels/25/Level  [OcaLevelSensor ono=6230] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/0/Channels/25/Gain  [OcaGain ono=6231] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/0/Channels/25/Pan  [OcaPanBalance ono=6232] Position={"values":[0,-1,1]} Enabled=true
+Mixes/0/Channels/25/Mute  [OcaMute ono=6233] State={"value":2} Enabled=true
+Mixes/0/Channels/25/Solo  [OcaBooleanActuator ono=6234] Setting=false Enabled=true
+Mixes/0/Channels/25/EffectiveMute  [OcaBooleanSensor ono=6235] Reading=false Enabled=true
+Mixes/1  [OcaBlock ono=6006] Enabled=true
+Mixes/1/Name  [OcaStringSensor ono=6007] String="Mix B" Reading="Mix B" Enabled=true
+Mixes/1/CustomName  [OcaStringActuator ono=6008] Setting="" Enabled=false
+Mixes/1/LeftMeter  [OcaLevelSensor ono=6009] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/1/RightMeter  [OcaLevelSensor ono=6010] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/1/Gain  [OcaGain ono=6011] Gain={"values":[0,-128,6]} Enabled=true
+Mixes/1/Mute  [OcaMute ono=6012] State={"value":2} Enabled=true
+Mixes/1/Channels  [OcaBlock ono=6013] Enabled=true
+Mixes/1/Channels/0  [OcaBlock ono=6236] Enabled=true
+Mixes/1/Channels/0/Name  [OcaStringSensor ono=6237] String="Analogue 1" Reading="Analogue 1" Enabled=true
+Mixes/1/Channels/0/CustomName  [OcaStringActuator ono=6238] Setting="" Enabled=false
+Mixes/1/Channels/0/Group  [OcaStringSensor ono=6239] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/1/Channels/0/LinkMode  [OcaSwitch ono=6240] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/1/Channels/0/Level  [OcaLevelSensor ono=6241] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/1/Channels/0/Gain  [OcaGain ono=6242] Gain={"values":[0,-128,6]} Enabled=true
+Mixes/1/Channels/0/Pan  [OcaPanBalance ono=6243] Position={"values":[0,-1,1]} Enabled=true
+Mixes/1/Channels/0/Mute  [OcaMute ono=6244] State={"value":2} Enabled=true
+Mixes/1/Channels/0/Solo  [OcaBooleanActuator ono=6245] Setting=false Enabled=true
+Mixes/1/Channels/0/EffectiveMute  [OcaBooleanSensor ono=6246] Reading=false Enabled=true
+Mixes/1/Channels/1  [OcaBlock ono=6247] Enabled=true
+Mixes/1/Channels/1/Name  [OcaStringSensor ono=6248] String="Analogue 2" Reading="Analogue 2" Enabled=true
+Mixes/1/Channels/1/CustomName  [OcaStringActuator ono=6249] Setting="" Enabled=false
+Mixes/1/Channels/1/Group  [OcaStringSensor ono=6250] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/1/Channels/1/LinkMode  [OcaSwitch ono=6251] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/1/Channels/1/Level  [OcaLevelSensor ono=6252] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/1/Channels/1/Gain  [OcaGain ono=6253] Gain={"values":[0,-128,6]} Enabled=true
+Mixes/1/Channels/1/Pan  [OcaPanBalance ono=6254] Position={"values":[0,-1,1]} Enabled=true
+Mixes/1/Channels/1/Mute  [OcaMute ono=6255] State={"value":2} Enabled=true
+Mixes/1/Channels/1/Solo  [OcaBooleanActuator ono=6256] Setting=false Enabled=true
+Mixes/1/Channels/1/EffectiveMute  [OcaBooleanSensor ono=6257] Reading=false Enabled=true
+Mixes/1/Channels/2  [OcaBlock ono=6258] Enabled=true
+Mixes/1/Channels/2/Name  [OcaStringSensor ono=6259] String="Analogue 3" Reading="Analogue 3" Enabled=true
+Mixes/1/Channels/2/CustomName  [OcaStringActuator ono=6260] Setting="" Enabled=false
+Mixes/1/Channels/2/Group  [OcaStringSensor ono=6261] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/1/Channels/2/LinkMode  [OcaSwitch ono=6262] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/1/Channels/2/Level  [OcaLevelSensor ono=6263] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/1/Channels/2/Gain  [OcaGain ono=6264] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/1/Channels/2/Pan  [OcaPanBalance ono=6265] Position={"values":[0,-1,1]} Enabled=true
+Mixes/1/Channels/2/Mute  [OcaMute ono=6266] State={"value":2} Enabled=true
+Mixes/1/Channels/2/Solo  [OcaBooleanActuator ono=6267] Setting=false Enabled=true
+Mixes/1/Channels/2/EffectiveMute  [OcaBooleanSensor ono=6268] Reading=false Enabled=true
+Mixes/1/Channels/3  [OcaBlock ono=6269] Enabled=true
+Mixes/1/Channels/3/Name  [OcaStringSensor ono=6270] String="Analogue 4" Reading="Analogue 4" Enabled=true
+Mixes/1/Channels/3/CustomName  [OcaStringActuator ono=6271] Setting="" Enabled=false
+Mixes/1/Channels/3/Group  [OcaStringSensor ono=6272] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/1/Channels/3/LinkMode  [OcaSwitch ono=6273] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/1/Channels/3/Level  [OcaLevelSensor ono=6274] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/1/Channels/3/Gain  [OcaGain ono=6275] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/1/Channels/3/Pan  [OcaPanBalance ono=6276] Position={"values":[0,-1,1]} Enabled=true
+Mixes/1/Channels/3/Mute  [OcaMute ono=6277] State={"value":2} Enabled=true
+Mixes/1/Channels/3/Solo  [OcaBooleanActuator ono=6278] Setting=false Enabled=true
+Mixes/1/Channels/3/EffectiveMute  [OcaBooleanSensor ono=6279] Reading=false Enabled=true
+Mixes/1/Channels/4  [OcaBlock ono=6280] Enabled=true
+Mixes/1/Channels/4/Name  [OcaStringSensor ono=6281] String="Analogue 5" Reading="Analogue 5" Enabled=true
+Mixes/1/Channels/4/CustomName  [OcaStringActuator ono=6282] Setting="" Enabled=false
+Mixes/1/Channels/4/Group  [OcaStringSensor ono=6283] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/1/Channels/4/LinkMode  [OcaSwitch ono=6284] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/1/Channels/4/Level  [OcaLevelSensor ono=6285] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/1/Channels/4/Gain  [OcaGain ono=6286] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/1/Channels/4/Pan  [OcaPanBalance ono=6287] Position={"values":[0,-1,1]} Enabled=true
+Mixes/1/Channels/4/Mute  [OcaMute ono=6288] State={"value":2} Enabled=true
+Mixes/1/Channels/4/Solo  [OcaBooleanActuator ono=6289] Setting=false Enabled=true
+Mixes/1/Channels/4/EffectiveMute  [OcaBooleanSensor ono=6290] Reading=false Enabled=true
+Mixes/1/Channels/5  [OcaBlock ono=6291] Enabled=true
+Mixes/1/Channels/5/Name  [OcaStringSensor ono=6292] String="Analogue 6" Reading="Analogue 6" Enabled=true
+Mixes/1/Channels/5/CustomName  [OcaStringActuator ono=6293] Setting="" Enabled=false
+Mixes/1/Channels/5/Group  [OcaStringSensor ono=6294] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/1/Channels/5/LinkMode  [OcaSwitch ono=6295] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/1/Channels/5/Level  [OcaLevelSensor ono=6296] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/1/Channels/5/Gain  [OcaGain ono=6297] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/1/Channels/5/Pan  [OcaPanBalance ono=6298] Position={"values":[0,-1,1]} Enabled=true
+Mixes/1/Channels/5/Mute  [OcaMute ono=6299] State={"value":2} Enabled=true
+Mixes/1/Channels/5/Solo  [OcaBooleanActuator ono=6300] Setting=false Enabled=true
+Mixes/1/Channels/5/EffectiveMute  [OcaBooleanSensor ono=6301] Reading=false Enabled=true
+Mixes/1/Channels/6  [OcaBlock ono=6302] Enabled=true
+Mixes/1/Channels/6/Name  [OcaStringSensor ono=6303] String="Analogue 7" Reading="Analogue 7" Enabled=true
+Mixes/1/Channels/6/CustomName  [OcaStringActuator ono=6304] Setting="" Enabled=false
+Mixes/1/Channels/6/Group  [OcaStringSensor ono=6305] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/1/Channels/6/LinkMode  [OcaSwitch ono=6306] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/1/Channels/6/Level  [OcaLevelSensor ono=6307] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/1/Channels/6/Gain  [OcaGain ono=6308] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/1/Channels/6/Pan  [OcaPanBalance ono=6309] Position={"values":[0,-1,1]} Enabled=true
+Mixes/1/Channels/6/Mute  [OcaMute ono=6310] State={"value":2} Enabled=true
+Mixes/1/Channels/6/Solo  [OcaBooleanActuator ono=6311] Setting=false Enabled=true
+Mixes/1/Channels/6/EffectiveMute  [OcaBooleanSensor ono=6312] Reading=false Enabled=true
+Mixes/1/Channels/7  [OcaBlock ono=6313] Enabled=true
+Mixes/1/Channels/7/Name  [OcaStringSensor ono=6314] String="Analogue 8" Reading="Analogue 8" Enabled=true
+Mixes/1/Channels/7/CustomName  [OcaStringActuator ono=6315] Setting="" Enabled=false
+Mixes/1/Channels/7/Group  [OcaStringSensor ono=6316] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/1/Channels/7/LinkMode  [OcaSwitch ono=6317] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/1/Channels/7/Level  [OcaLevelSensor ono=6318] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/1/Channels/7/Gain  [OcaGain ono=6319] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/1/Channels/7/Pan  [OcaPanBalance ono=6320] Position={"values":[0,-1,1]} Enabled=true
+Mixes/1/Channels/7/Mute  [OcaMute ono=6321] State={"value":2} Enabled=true
+Mixes/1/Channels/7/Solo  [OcaBooleanActuator ono=6322] Setting=false Enabled=true
+Mixes/1/Channels/7/EffectiveMute  [OcaBooleanSensor ono=6323] Reading=false Enabled=true
+Mixes/1/Channels/8  [OcaBlock ono=6324] Enabled=true
+Mixes/1/Channels/8/Name  [OcaStringSensor ono=6325] String="Playback 1" Reading="Playback 1" Enabled=true
+Mixes/1/Channels/8/CustomName  [OcaStringActuator ono=6326] Setting="" Enabled=false
+Mixes/1/Channels/8/Group  [OcaStringSensor ono=6327] String="Playback" Reading="Playback" Enabled=true
+Mixes/1/Channels/8/LinkMode  [OcaSwitch ono=6328] PositionNames=["mono","stereo"] Position={"values":[1,0,1]} Enabled=true
+Mixes/1/Channels/8/Level  [OcaLevelSensor ono=6329] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/1/Channels/8/Gain  [OcaGain ono=6330] Gain={"values":[0,-128,6]} Enabled=true
+Mixes/1/Channels/8/Pan  [OcaPanBalance ono=6331] Position={"values":[0,-1,1]} Enabled=true
+Mixes/1/Channels/8/Mute  [OcaMute ono=6332] State={"value":2} Enabled=true
+Mixes/1/Channels/8/Solo  [OcaBooleanActuator ono=6333] Setting=false Enabled=true
+Mixes/1/Channels/8/EffectiveMute  [OcaBooleanSensor ono=6334] Reading=false Enabled=true
+Mixes/1/Channels/9  [OcaBlock ono=6335] Enabled=true
+Mixes/1/Channels/9/Name  [OcaStringSensor ono=6336] String="Playback 2" Reading="Playback 2" Enabled=true
+Mixes/1/Channels/9/CustomName  [OcaStringActuator ono=6337] Setting="" Enabled=false
+Mixes/1/Channels/9/Group  [OcaStringSensor ono=6338] String="Playback" Reading="Playback" Enabled=true
+Mixes/1/Channels/9/LinkMode  [OcaSwitch ono=6339] PositionNames=["mono","stereo"] Position={"values":[1,0,1]} Enabled=true
+Mixes/1/Channels/9/Level  [OcaLevelSensor ono=6340] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/1/Channels/9/Gain  [OcaGain ono=6341] Gain={"values":[0,-128,6]} Enabled=true
+Mixes/1/Channels/9/Pan  [OcaPanBalance ono=6342] Position={"values":[0,-1,1]} Enabled=true
+Mixes/1/Channels/9/Mute  [OcaMute ono=6343] State={"value":2} Enabled=true
+Mixes/1/Channels/9/Solo  [OcaBooleanActuator ono=6344] Setting=false Enabled=true
+Mixes/1/Channels/9/EffectiveMute  [OcaBooleanSensor ono=6345] Reading=false Enabled=true
+Mixes/1/Channels/18  [OcaBlock ono=6346] Enabled=true
+Mixes/1/Channels/18/Name  [OcaStringSensor ono=6347] String="ADAT 1" Reading="ADAT 1" Enabled=true
+Mixes/1/Channels/18/CustomName  [OcaStringActuator ono=6348] Setting="" Enabled=false
+Mixes/1/Channels/18/Group  [OcaStringSensor ono=6349] String="Digital" Reading="Digital" Enabled=true
+Mixes/1/Channels/18/LinkMode  [OcaSwitch ono=6350] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/1/Channels/18/Level  [OcaLevelSensor ono=6351] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/1/Channels/18/Gain  [OcaGain ono=6352] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/1/Channels/18/Pan  [OcaPanBalance ono=6353] Position={"values":[0,-1,1]} Enabled=true
+Mixes/1/Channels/18/Mute  [OcaMute ono=6354] State={"value":2} Enabled=true
+Mixes/1/Channels/18/Solo  [OcaBooleanActuator ono=6355] Setting=false Enabled=true
+Mixes/1/Channels/18/EffectiveMute  [OcaBooleanSensor ono=6356] Reading=false Enabled=true
+Mixes/1/Channels/19  [OcaBlock ono=6357] Enabled=true
+Mixes/1/Channels/19/Name  [OcaStringSensor ono=6358] String="ADAT 2" Reading="ADAT 2" Enabled=true
+Mixes/1/Channels/19/CustomName  [OcaStringActuator ono=6359] Setting="" Enabled=false
+Mixes/1/Channels/19/Group  [OcaStringSensor ono=6360] String="Digital" Reading="Digital" Enabled=true
+Mixes/1/Channels/19/LinkMode  [OcaSwitch ono=6361] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/1/Channels/19/Level  [OcaLevelSensor ono=6362] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/1/Channels/19/Gain  [OcaGain ono=6363] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/1/Channels/19/Pan  [OcaPanBalance ono=6364] Position={"values":[0,-1,1]} Enabled=true
+Mixes/1/Channels/19/Mute  [OcaMute ono=6365] State={"value":2} Enabled=true
+Mixes/1/Channels/19/Solo  [OcaBooleanActuator ono=6366] Setting=false Enabled=true
+Mixes/1/Channels/19/EffectiveMute  [OcaBooleanSensor ono=6367] Reading=false Enabled=true
+Mixes/1/Channels/20  [OcaBlock ono=6368] Enabled=true
+Mixes/1/Channels/20/Name  [OcaStringSensor ono=6369] String="ADAT 3" Reading="ADAT 3" Enabled=true
+Mixes/1/Channels/20/CustomName  [OcaStringActuator ono=6370] Setting="" Enabled=false
+Mixes/1/Channels/20/Group  [OcaStringSensor ono=6371] String="Digital" Reading="Digital" Enabled=true
+Mixes/1/Channels/20/LinkMode  [OcaSwitch ono=6372] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/1/Channels/20/Level  [OcaLevelSensor ono=6373] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/1/Channels/20/Gain  [OcaGain ono=6374] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/1/Channels/20/Pan  [OcaPanBalance ono=6375] Position={"values":[0,-1,1]} Enabled=true
+Mixes/1/Channels/20/Mute  [OcaMute ono=6376] State={"value":2} Enabled=true
+Mixes/1/Channels/20/Solo  [OcaBooleanActuator ono=6377] Setting=false Enabled=true
+Mixes/1/Channels/20/EffectiveMute  [OcaBooleanSensor ono=6378] Reading=false Enabled=true
+Mixes/1/Channels/21  [OcaBlock ono=6379] Enabled=true
+Mixes/1/Channels/21/Name  [OcaStringSensor ono=6380] String="ADAT 4" Reading="ADAT 4" Enabled=true
+Mixes/1/Channels/21/CustomName  [OcaStringActuator ono=6381] Setting="" Enabled=false
+Mixes/1/Channels/21/Group  [OcaStringSensor ono=6382] String="Digital" Reading="Digital" Enabled=true
+Mixes/1/Channels/21/LinkMode  [OcaSwitch ono=6383] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/1/Channels/21/Level  [OcaLevelSensor ono=6384] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/1/Channels/21/Gain  [OcaGain ono=6385] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/1/Channels/21/Pan  [OcaPanBalance ono=6386] Position={"values":[0,-1,1]} Enabled=true
+Mixes/1/Channels/21/Mute  [OcaMute ono=6387] State={"value":2} Enabled=true
+Mixes/1/Channels/21/Solo  [OcaBooleanActuator ono=6388] Setting=false Enabled=true
+Mixes/1/Channels/21/EffectiveMute  [OcaBooleanSensor ono=6389] Reading=false Enabled=true
+Mixes/1/Channels/22  [OcaBlock ono=6390] Enabled=true
+Mixes/1/Channels/22/Name  [OcaStringSensor ono=6391] String="ADAT 5" Reading="ADAT 5" Enabled=true
+Mixes/1/Channels/22/CustomName  [OcaStringActuator ono=6392] Setting="" Enabled=false
+Mixes/1/Channels/22/Group  [OcaStringSensor ono=6393] String="Digital" Reading="Digital" Enabled=true
+Mixes/1/Channels/22/LinkMode  [OcaSwitch ono=6394] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/1/Channels/22/Level  [OcaLevelSensor ono=6395] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/1/Channels/22/Gain  [OcaGain ono=6396] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/1/Channels/22/Pan  [OcaPanBalance ono=6397] Position={"values":[0,-1,1]} Enabled=true
+Mixes/1/Channels/22/Mute  [OcaMute ono=6398] State={"value":2} Enabled=true
+Mixes/1/Channels/22/Solo  [OcaBooleanActuator ono=6399] Setting=false Enabled=true
+Mixes/1/Channels/22/EffectiveMute  [OcaBooleanSensor ono=6400] Reading=false Enabled=true
+Mixes/1/Channels/23  [OcaBlock ono=6401] Enabled=true
+Mixes/1/Channels/23/Name  [OcaStringSensor ono=6402] String="ADAT 6" Reading="ADAT 6" Enabled=true
+Mixes/1/Channels/23/CustomName  [OcaStringActuator ono=6403] Setting="" Enabled=false
+Mixes/1/Channels/23/Group  [OcaStringSensor ono=6404] String="Digital" Reading="Digital" Enabled=true
+Mixes/1/Channels/23/LinkMode  [OcaSwitch ono=6405] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/1/Channels/23/Level  [OcaLevelSensor ono=6406] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/1/Channels/23/Gain  [OcaGain ono=6407] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/1/Channels/23/Pan  [OcaPanBalance ono=6408] Position={"values":[0,-1,1]} Enabled=true
+Mixes/1/Channels/23/Mute  [OcaMute ono=6409] State={"value":2} Enabled=true
+Mixes/1/Channels/23/Solo  [OcaBooleanActuator ono=6410] Setting=false Enabled=true
+Mixes/1/Channels/23/EffectiveMute  [OcaBooleanSensor ono=6411] Reading=false Enabled=true
+Mixes/1/Channels/24  [OcaBlock ono=6412] Enabled=true
+Mixes/1/Channels/24/Name  [OcaStringSensor ono=6413] String="ADAT 7" Reading="ADAT 7" Enabled=true
+Mixes/1/Channels/24/CustomName  [OcaStringActuator ono=6414] Setting="" Enabled=false
+Mixes/1/Channels/24/Group  [OcaStringSensor ono=6415] String="Digital" Reading="Digital" Enabled=true
+Mixes/1/Channels/24/LinkMode  [OcaSwitch ono=6416] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/1/Channels/24/Level  [OcaLevelSensor ono=6417] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/1/Channels/24/Gain  [OcaGain ono=6418] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/1/Channels/24/Pan  [OcaPanBalance ono=6419] Position={"values":[0,-1,1]} Enabled=true
+Mixes/1/Channels/24/Mute  [OcaMute ono=6420] State={"value":2} Enabled=true
+Mixes/1/Channels/24/Solo  [OcaBooleanActuator ono=6421] Setting=false Enabled=true
+Mixes/1/Channels/24/EffectiveMute  [OcaBooleanSensor ono=6422] Reading=false Enabled=true
+Mixes/1/Channels/25  [OcaBlock ono=6423] Enabled=true
+Mixes/1/Channels/25/Name  [OcaStringSensor ono=6424] String="ADAT 8" Reading="ADAT 8" Enabled=true
+Mixes/1/Channels/25/CustomName  [OcaStringActuator ono=6425] Setting="" Enabled=false
+Mixes/1/Channels/25/Group  [OcaStringSensor ono=6426] String="Digital" Reading="Digital" Enabled=true
+Mixes/1/Channels/25/LinkMode  [OcaSwitch ono=6427] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/1/Channels/25/Level  [OcaLevelSensor ono=6428] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/1/Channels/25/Gain  [OcaGain ono=6429] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/1/Channels/25/Pan  [OcaPanBalance ono=6430] Position={"values":[0,-1,1]} Enabled=true
+Mixes/1/Channels/25/Mute  [OcaMute ono=6431] State={"value":2} Enabled=true
+Mixes/1/Channels/25/Solo  [OcaBooleanActuator ono=6432] Setting=false Enabled=true
+Mixes/1/Channels/25/EffectiveMute  [OcaBooleanSensor ono=6433] Reading=false Enabled=true
+Mixes/2  [OcaBlock ono=6014] Enabled=true
+Mixes/2/Name  [OcaStringSensor ono=6015] String="Mix C" Reading="Mix C" Enabled=true
+Mixes/2/CustomName  [OcaStringActuator ono=6016] Setting="" Enabled=false
+Mixes/2/LeftMeter  [OcaLevelSensor ono=6017] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/2/RightMeter  [OcaLevelSensor ono=6018] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/2/Gain  [OcaGain ono=6019] Gain={"values":[0,-128,6]} Enabled=true
+Mixes/2/Mute  [OcaMute ono=6020] State={"value":2} Enabled=true
+Mixes/2/Channels  [OcaBlock ono=6021] Enabled=true
+Mixes/2/Channels/0  [OcaBlock ono=6434] Enabled=true
+Mixes/2/Channels/0/Name  [OcaStringSensor ono=6435] String="Analogue 1" Reading="Analogue 1" Enabled=true
+Mixes/2/Channels/0/CustomName  [OcaStringActuator ono=6436] Setting="" Enabled=false
+Mixes/2/Channels/0/Group  [OcaStringSensor ono=6437] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/2/Channels/0/LinkMode  [OcaSwitch ono=6438] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/2/Channels/0/Level  [OcaLevelSensor ono=6439] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/2/Channels/0/Gain  [OcaGain ono=6440] Gain={"values":[0,-128,6]} Enabled=true
+Mixes/2/Channels/0/Pan  [OcaPanBalance ono=6441] Position={"values":[0,-1,1]} Enabled=true
+Mixes/2/Channels/0/Mute  [OcaMute ono=6442] State={"value":2} Enabled=true
+Mixes/2/Channels/0/Solo  [OcaBooleanActuator ono=6443] Setting=false Enabled=true
+Mixes/2/Channels/0/EffectiveMute  [OcaBooleanSensor ono=6444] Reading=false Enabled=true
+Mixes/2/Channels/1  [OcaBlock ono=6445] Enabled=true
+Mixes/2/Channels/1/Name  [OcaStringSensor ono=6446] String="Analogue 2" Reading="Analogue 2" Enabled=true
+Mixes/2/Channels/1/CustomName  [OcaStringActuator ono=6447] Setting="" Enabled=false
+Mixes/2/Channels/1/Group  [OcaStringSensor ono=6448] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/2/Channels/1/LinkMode  [OcaSwitch ono=6449] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/2/Channels/1/Level  [OcaLevelSensor ono=6450] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/2/Channels/1/Gain  [OcaGain ono=6451] Gain={"values":[0,-128,6]} Enabled=true
+Mixes/2/Channels/1/Pan  [OcaPanBalance ono=6452] Position={"values":[0,-1,1]} Enabled=true
+Mixes/2/Channels/1/Mute  [OcaMute ono=6453] State={"value":2} Enabled=true
+Mixes/2/Channels/1/Solo  [OcaBooleanActuator ono=6454] Setting=false Enabled=true
+Mixes/2/Channels/1/EffectiveMute  [OcaBooleanSensor ono=6455] Reading=false Enabled=true
+Mixes/2/Channels/2  [OcaBlock ono=6456] Enabled=true
+Mixes/2/Channels/2/Name  [OcaStringSensor ono=6457] String="Analogue 3" Reading="Analogue 3" Enabled=true
+Mixes/2/Channels/2/CustomName  [OcaStringActuator ono=6458] Setting="" Enabled=false
+Mixes/2/Channels/2/Group  [OcaStringSensor ono=6459] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/2/Channels/2/LinkMode  [OcaSwitch ono=6460] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/2/Channels/2/Level  [OcaLevelSensor ono=6461] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/2/Channels/2/Gain  [OcaGain ono=6462] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/2/Channels/2/Pan  [OcaPanBalance ono=6463] Position={"values":[0,-1,1]} Enabled=true
+Mixes/2/Channels/2/Mute  [OcaMute ono=6464] State={"value":2} Enabled=true
+Mixes/2/Channels/2/Solo  [OcaBooleanActuator ono=6465] Setting=false Enabled=true
+Mixes/2/Channels/2/EffectiveMute  [OcaBooleanSensor ono=6466] Reading=false Enabled=true
+Mixes/2/Channels/3  [OcaBlock ono=6467] Enabled=true
+Mixes/2/Channels/3/Name  [OcaStringSensor ono=6468] String="Analogue 4" Reading="Analogue 4" Enabled=true
+Mixes/2/Channels/3/CustomName  [OcaStringActuator ono=6469] Setting="" Enabled=false
+Mixes/2/Channels/3/Group  [OcaStringSensor ono=6470] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/2/Channels/3/LinkMode  [OcaSwitch ono=6471] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/2/Channels/3/Level  [OcaLevelSensor ono=6472] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/2/Channels/3/Gain  [OcaGain ono=6473] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/2/Channels/3/Pan  [OcaPanBalance ono=6474] Position={"values":[0,-1,1]} Enabled=true
+Mixes/2/Channels/3/Mute  [OcaMute ono=6475] State={"value":2} Enabled=true
+Mixes/2/Channels/3/Solo  [OcaBooleanActuator ono=6476] Setting=false Enabled=true
+Mixes/2/Channels/3/EffectiveMute  [OcaBooleanSensor ono=6477] Reading=false Enabled=true
+Mixes/2/Channels/4  [OcaBlock ono=6478] Enabled=true
+Mixes/2/Channels/4/Name  [OcaStringSensor ono=6479] String="Analogue 5" Reading="Analogue 5" Enabled=true
+Mixes/2/Channels/4/CustomName  [OcaStringActuator ono=6480] Setting="" Enabled=false
+Mixes/2/Channels/4/Group  [OcaStringSensor ono=6481] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/2/Channels/4/LinkMode  [OcaSwitch ono=6482] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/2/Channels/4/Level  [OcaLevelSensor ono=6483] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/2/Channels/4/Gain  [OcaGain ono=6484] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/2/Channels/4/Pan  [OcaPanBalance ono=6485] Position={"values":[0,-1,1]} Enabled=true
+Mixes/2/Channels/4/Mute  [OcaMute ono=6486] State={"value":2} Enabled=true
+Mixes/2/Channels/4/Solo  [OcaBooleanActuator ono=6487] Setting=false Enabled=true
+Mixes/2/Channels/4/EffectiveMute  [OcaBooleanSensor ono=6488] Reading=false Enabled=true
+Mixes/2/Channels/5  [OcaBlock ono=6489] Enabled=true
+Mixes/2/Channels/5/Name  [OcaStringSensor ono=6490] String="Analogue 6" Reading="Analogue 6" Enabled=true
+Mixes/2/Channels/5/CustomName  [OcaStringActuator ono=6491] Setting="" Enabled=false
+Mixes/2/Channels/5/Group  [OcaStringSensor ono=6492] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/2/Channels/5/LinkMode  [OcaSwitch ono=6493] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/2/Channels/5/Level  [OcaLevelSensor ono=6494] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/2/Channels/5/Gain  [OcaGain ono=6495] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/2/Channels/5/Pan  [OcaPanBalance ono=6496] Position={"values":[0,-1,1]} Enabled=true
+Mixes/2/Channels/5/Mute  [OcaMute ono=6497] State={"value":2} Enabled=true
+Mixes/2/Channels/5/Solo  [OcaBooleanActuator ono=6498] Setting=false Enabled=true
+Mixes/2/Channels/5/EffectiveMute  [OcaBooleanSensor ono=6499] Reading=false Enabled=true
+Mixes/2/Channels/6  [OcaBlock ono=6500] Enabled=true
+Mixes/2/Channels/6/Name  [OcaStringSensor ono=6501] String="Analogue 7" Reading="Analogue 7" Enabled=true
+Mixes/2/Channels/6/CustomName  [OcaStringActuator ono=6502] Setting="" Enabled=false
+Mixes/2/Channels/6/Group  [OcaStringSensor ono=6503] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/2/Channels/6/LinkMode  [OcaSwitch ono=6504] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/2/Channels/6/Level  [OcaLevelSensor ono=6505] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/2/Channels/6/Gain  [OcaGain ono=6506] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/2/Channels/6/Pan  [OcaPanBalance ono=6507] Position={"values":[0,-1,1]} Enabled=true
+Mixes/2/Channels/6/Mute  [OcaMute ono=6508] State={"value":2} Enabled=true
+Mixes/2/Channels/6/Solo  [OcaBooleanActuator ono=6509] Setting=false Enabled=true
+Mixes/2/Channels/6/EffectiveMute  [OcaBooleanSensor ono=6510] Reading=false Enabled=true
+Mixes/2/Channels/7  [OcaBlock ono=6511] Enabled=true
+Mixes/2/Channels/7/Name  [OcaStringSensor ono=6512] String="Analogue 8" Reading="Analogue 8" Enabled=true
+Mixes/2/Channels/7/CustomName  [OcaStringActuator ono=6513] Setting="" Enabled=false
+Mixes/2/Channels/7/Group  [OcaStringSensor ono=6514] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/2/Channels/7/LinkMode  [OcaSwitch ono=6515] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/2/Channels/7/Level  [OcaLevelSensor ono=6516] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/2/Channels/7/Gain  [OcaGain ono=6517] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/2/Channels/7/Pan  [OcaPanBalance ono=6518] Position={"values":[0,-1,1]} Enabled=true
+Mixes/2/Channels/7/Mute  [OcaMute ono=6519] State={"value":2} Enabled=true
+Mixes/2/Channels/7/Solo  [OcaBooleanActuator ono=6520] Setting=false Enabled=true
+Mixes/2/Channels/7/EffectiveMute  [OcaBooleanSensor ono=6521] Reading=false Enabled=true
+Mixes/2/Channels/8  [OcaBlock ono=6522] Enabled=true
+Mixes/2/Channels/8/Name  [OcaStringSensor ono=6523] String="Playback 1" Reading="Playback 1" Enabled=true
+Mixes/2/Channels/8/CustomName  [OcaStringActuator ono=6524] Setting="" Enabled=false
+Mixes/2/Channels/8/Group  [OcaStringSensor ono=6525] String="Playback" Reading="Playback" Enabled=true
+Mixes/2/Channels/8/LinkMode  [OcaSwitch ono=6526] PositionNames=["mono","stereo"] Position={"values":[1,0,1]} Enabled=true
+Mixes/2/Channels/8/Level  [OcaLevelSensor ono=6527] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/2/Channels/8/Gain  [OcaGain ono=6528] Gain={"values":[0,-128,6]} Enabled=true
+Mixes/2/Channels/8/Pan  [OcaPanBalance ono=6529] Position={"values":[0,-1,1]} Enabled=true
+Mixes/2/Channels/8/Mute  [OcaMute ono=6530] State={"value":2} Enabled=true
+Mixes/2/Channels/8/Solo  [OcaBooleanActuator ono=6531] Setting=false Enabled=true
+Mixes/2/Channels/8/EffectiveMute  [OcaBooleanSensor ono=6532] Reading=false Enabled=true
+Mixes/2/Channels/9  [OcaBlock ono=6533] Enabled=true
+Mixes/2/Channels/9/Name  [OcaStringSensor ono=6534] String="Playback 2" Reading="Playback 2" Enabled=true
+Mixes/2/Channels/9/CustomName  [OcaStringActuator ono=6535] Setting="" Enabled=false
+Mixes/2/Channels/9/Group  [OcaStringSensor ono=6536] String="Playback" Reading="Playback" Enabled=true
+Mixes/2/Channels/9/LinkMode  [OcaSwitch ono=6537] PositionNames=["mono","stereo"] Position={"values":[1,0,1]} Enabled=true
+Mixes/2/Channels/9/Level  [OcaLevelSensor ono=6538] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/2/Channels/9/Gain  [OcaGain ono=6539] Gain={"values":[0,-128,6]} Enabled=true
+Mixes/2/Channels/9/Pan  [OcaPanBalance ono=6540] Position={"values":[0,-1,1]} Enabled=true
+Mixes/2/Channels/9/Mute  [OcaMute ono=6541] State={"value":2} Enabled=true
+Mixes/2/Channels/9/Solo  [OcaBooleanActuator ono=6542] Setting=false Enabled=true
+Mixes/2/Channels/9/EffectiveMute  [OcaBooleanSensor ono=6543] Reading=false Enabled=true
+Mixes/2/Channels/18  [OcaBlock ono=6544] Enabled=true
+Mixes/2/Channels/18/Name  [OcaStringSensor ono=6545] String="ADAT 1" Reading="ADAT 1" Enabled=true
+Mixes/2/Channels/18/CustomName  [OcaStringActuator ono=6546] Setting="" Enabled=false
+Mixes/2/Channels/18/Group  [OcaStringSensor ono=6547] String="Digital" Reading="Digital" Enabled=true
+Mixes/2/Channels/18/LinkMode  [OcaSwitch ono=6548] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/2/Channels/18/Level  [OcaLevelSensor ono=6549] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/2/Channels/18/Gain  [OcaGain ono=6550] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/2/Channels/18/Pan  [OcaPanBalance ono=6551] Position={"values":[0,-1,1]} Enabled=true
+Mixes/2/Channels/18/Mute  [OcaMute ono=6552] State={"value":2} Enabled=true
+Mixes/2/Channels/18/Solo  [OcaBooleanActuator ono=6553] Setting=false Enabled=true
+Mixes/2/Channels/18/EffectiveMute  [OcaBooleanSensor ono=6554] Reading=false Enabled=true
+Mixes/2/Channels/19  [OcaBlock ono=6555] Enabled=true
+Mixes/2/Channels/19/Name  [OcaStringSensor ono=6556] String="ADAT 2" Reading="ADAT 2" Enabled=true
+Mixes/2/Channels/19/CustomName  [OcaStringActuator ono=6557] Setting="" Enabled=false
+Mixes/2/Channels/19/Group  [OcaStringSensor ono=6558] String="Digital" Reading="Digital" Enabled=true
+Mixes/2/Channels/19/LinkMode  [OcaSwitch ono=6559] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/2/Channels/19/Level  [OcaLevelSensor ono=6560] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/2/Channels/19/Gain  [OcaGain ono=6561] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/2/Channels/19/Pan  [OcaPanBalance ono=6562] Position={"values":[0,-1,1]} Enabled=true
+Mixes/2/Channels/19/Mute  [OcaMute ono=6563] State={"value":2} Enabled=true
+Mixes/2/Channels/19/Solo  [OcaBooleanActuator ono=6564] Setting=false Enabled=true
+Mixes/2/Channels/19/EffectiveMute  [OcaBooleanSensor ono=6565] Reading=false Enabled=true
+Mixes/2/Channels/20  [OcaBlock ono=6566] Enabled=true
+Mixes/2/Channels/20/Name  [OcaStringSensor ono=6567] String="ADAT 3" Reading="ADAT 3" Enabled=true
+Mixes/2/Channels/20/CustomName  [OcaStringActuator ono=6568] Setting="" Enabled=false
+Mixes/2/Channels/20/Group  [OcaStringSensor ono=6569] String="Digital" Reading="Digital" Enabled=true
+Mixes/2/Channels/20/LinkMode  [OcaSwitch ono=6570] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/2/Channels/20/Level  [OcaLevelSensor ono=6571] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/2/Channels/20/Gain  [OcaGain ono=6572] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/2/Channels/20/Pan  [OcaPanBalance ono=6573] Position={"values":[0,-1,1]} Enabled=true
+Mixes/2/Channels/20/Mute  [OcaMute ono=6574] State={"value":2} Enabled=true
+Mixes/2/Channels/20/Solo  [OcaBooleanActuator ono=6575] Setting=false Enabled=true
+Mixes/2/Channels/20/EffectiveMute  [OcaBooleanSensor ono=6576] Reading=false Enabled=true
+Mixes/2/Channels/21  [OcaBlock ono=6577] Enabled=true
+Mixes/2/Channels/21/Name  [OcaStringSensor ono=6578] String="ADAT 4" Reading="ADAT 4" Enabled=true
+Mixes/2/Channels/21/CustomName  [OcaStringActuator ono=6579] Setting="" Enabled=false
+Mixes/2/Channels/21/Group  [OcaStringSensor ono=6580] String="Digital" Reading="Digital" Enabled=true
+Mixes/2/Channels/21/LinkMode  [OcaSwitch ono=6581] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/2/Channels/21/Level  [OcaLevelSensor ono=6582] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/2/Channels/21/Gain  [OcaGain ono=6583] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/2/Channels/21/Pan  [OcaPanBalance ono=6584] Position={"values":[0,-1,1]} Enabled=true
+Mixes/2/Channels/21/Mute  [OcaMute ono=6585] State={"value":2} Enabled=true
+Mixes/2/Channels/21/Solo  [OcaBooleanActuator ono=6586] Setting=false Enabled=true
+Mixes/2/Channels/21/EffectiveMute  [OcaBooleanSensor ono=6587] Reading=false Enabled=true
+Mixes/2/Channels/22  [OcaBlock ono=6588] Enabled=true
+Mixes/2/Channels/22/Name  [OcaStringSensor ono=6589] String="ADAT 5" Reading="ADAT 5" Enabled=true
+Mixes/2/Channels/22/CustomName  [OcaStringActuator ono=6590] Setting="" Enabled=false
+Mixes/2/Channels/22/Group  [OcaStringSensor ono=6591] String="Digital" Reading="Digital" Enabled=true
+Mixes/2/Channels/22/LinkMode  [OcaSwitch ono=6592] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/2/Channels/22/Level  [OcaLevelSensor ono=6593] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/2/Channels/22/Gain  [OcaGain ono=6594] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/2/Channels/22/Pan  [OcaPanBalance ono=6595] Position={"values":[0,-1,1]} Enabled=true
+Mixes/2/Channels/22/Mute  [OcaMute ono=6596] State={"value":2} Enabled=true
+Mixes/2/Channels/22/Solo  [OcaBooleanActuator ono=6597] Setting=false Enabled=true
+Mixes/2/Channels/22/EffectiveMute  [OcaBooleanSensor ono=6598] Reading=false Enabled=true
+Mixes/2/Channels/23  [OcaBlock ono=6599] Enabled=true
+Mixes/2/Channels/23/Name  [OcaStringSensor ono=6600] String="ADAT 6" Reading="ADAT 6" Enabled=true
+Mixes/2/Channels/23/CustomName  [OcaStringActuator ono=6601] Setting="" Enabled=false
+Mixes/2/Channels/23/Group  [OcaStringSensor ono=6602] String="Digital" Reading="Digital" Enabled=true
+Mixes/2/Channels/23/LinkMode  [OcaSwitch ono=6603] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/2/Channels/23/Level  [OcaLevelSensor ono=6604] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/2/Channels/23/Gain  [OcaGain ono=6605] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/2/Channels/23/Pan  [OcaPanBalance ono=6606] Position={"values":[0,-1,1]} Enabled=true
+Mixes/2/Channels/23/Mute  [OcaMute ono=6607] State={"value":2} Enabled=true
+Mixes/2/Channels/23/Solo  [OcaBooleanActuator ono=6608] Setting=false Enabled=true
+Mixes/2/Channels/23/EffectiveMute  [OcaBooleanSensor ono=6609] Reading=false Enabled=true
+Mixes/2/Channels/24  [OcaBlock ono=6610] Enabled=true
+Mixes/2/Channels/24/Name  [OcaStringSensor ono=6611] String="ADAT 7" Reading="ADAT 7" Enabled=true
+Mixes/2/Channels/24/CustomName  [OcaStringActuator ono=6612] Setting="" Enabled=false
+Mixes/2/Channels/24/Group  [OcaStringSensor ono=6613] String="Digital" Reading="Digital" Enabled=true
+Mixes/2/Channels/24/LinkMode  [OcaSwitch ono=6614] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/2/Channels/24/Level  [OcaLevelSensor ono=6615] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/2/Channels/24/Gain  [OcaGain ono=6616] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/2/Channels/24/Pan  [OcaPanBalance ono=6617] Position={"values":[0,-1,1]} Enabled=true
+Mixes/2/Channels/24/Mute  [OcaMute ono=6618] State={"value":2} Enabled=true
+Mixes/2/Channels/24/Solo  [OcaBooleanActuator ono=6619] Setting=false Enabled=true
+Mixes/2/Channels/24/EffectiveMute  [OcaBooleanSensor ono=6620] Reading=false Enabled=true
+Mixes/2/Channels/25  [OcaBlock ono=6621] Enabled=true
+Mixes/2/Channels/25/Name  [OcaStringSensor ono=6622] String="ADAT 8" Reading="ADAT 8" Enabled=true
+Mixes/2/Channels/25/CustomName  [OcaStringActuator ono=6623] Setting="" Enabled=false
+Mixes/2/Channels/25/Group  [OcaStringSensor ono=6624] String="Digital" Reading="Digital" Enabled=true
+Mixes/2/Channels/25/LinkMode  [OcaSwitch ono=6625] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/2/Channels/25/Level  [OcaLevelSensor ono=6626] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/2/Channels/25/Gain  [OcaGain ono=6627] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/2/Channels/25/Pan  [OcaPanBalance ono=6628] Position={"values":[0,-1,1]} Enabled=true
+Mixes/2/Channels/25/Mute  [OcaMute ono=6629] State={"value":2} Enabled=true
+Mixes/2/Channels/25/Solo  [OcaBooleanActuator ono=6630] Setting=false Enabled=true
+Mixes/2/Channels/25/EffectiveMute  [OcaBooleanSensor ono=6631] Reading=false Enabled=true
+Mixes/3  [OcaBlock ono=6022] Enabled=true
+Mixes/3/Name  [OcaStringSensor ono=6023] String="Mix D" Reading="Mix D" Enabled=true
+Mixes/3/CustomName  [OcaStringActuator ono=6024] Setting="" Enabled=false
+Mixes/3/LeftMeter  [OcaLevelSensor ono=6025] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/3/RightMeter  [OcaLevelSensor ono=6026] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/3/Gain  [OcaGain ono=6027] Gain={"values":[0,-128,6]} Enabled=true
+Mixes/3/Mute  [OcaMute ono=6028] State={"value":2} Enabled=true
+Mixes/3/Channels  [OcaBlock ono=6029] Enabled=true
+Mixes/3/Channels/0  [OcaBlock ono=6632] Enabled=true
+Mixes/3/Channels/0/Name  [OcaStringSensor ono=6633] String="Analogue 1" Reading="Analogue 1" Enabled=true
+Mixes/3/Channels/0/CustomName  [OcaStringActuator ono=6634] Setting="" Enabled=false
+Mixes/3/Channels/0/Group  [OcaStringSensor ono=6635] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/3/Channels/0/LinkMode  [OcaSwitch ono=6636] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/3/Channels/0/Level  [OcaLevelSensor ono=6637] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/3/Channels/0/Gain  [OcaGain ono=6638] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/3/Channels/0/Pan  [OcaPanBalance ono=6639] Position={"values":[0,-1,1]} Enabled=true
+Mixes/3/Channels/0/Mute  [OcaMute ono=6640] State={"value":2} Enabled=true
+Mixes/3/Channels/0/Solo  [OcaBooleanActuator ono=6641] Setting=false Enabled=true
+Mixes/3/Channels/0/EffectiveMute  [OcaBooleanSensor ono=6642] Reading=false Enabled=true
+Mixes/3/Channels/1  [OcaBlock ono=6643] Enabled=true
+Mixes/3/Channels/1/Name  [OcaStringSensor ono=6644] String="Analogue 2" Reading="Analogue 2" Enabled=true
+Mixes/3/Channels/1/CustomName  [OcaStringActuator ono=6645] Setting="" Enabled=false
+Mixes/3/Channels/1/Group  [OcaStringSensor ono=6646] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/3/Channels/1/LinkMode  [OcaSwitch ono=6647] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/3/Channels/1/Level  [OcaLevelSensor ono=6648] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/3/Channels/1/Gain  [OcaGain ono=6649] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/3/Channels/1/Pan  [OcaPanBalance ono=6650] Position={"values":[0,-1,1]} Enabled=true
+Mixes/3/Channels/1/Mute  [OcaMute ono=6651] State={"value":2} Enabled=true
+Mixes/3/Channels/1/Solo  [OcaBooleanActuator ono=6652] Setting=false Enabled=true
+Mixes/3/Channels/1/EffectiveMute  [OcaBooleanSensor ono=6653] Reading=false Enabled=true
+Mixes/3/Channels/2  [OcaBlock ono=6654] Enabled=true
+Mixes/3/Channels/2/Name  [OcaStringSensor ono=6655] String="Analogue 3" Reading="Analogue 3" Enabled=true
+Mixes/3/Channels/2/CustomName  [OcaStringActuator ono=6656] Setting="" Enabled=false
+Mixes/3/Channels/2/Group  [OcaStringSensor ono=6657] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/3/Channels/2/LinkMode  [OcaSwitch ono=6658] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/3/Channels/2/Level  [OcaLevelSensor ono=6659] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/3/Channels/2/Gain  [OcaGain ono=6660] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/3/Channels/2/Pan  [OcaPanBalance ono=6661] Position={"values":[0,-1,1]} Enabled=true
+Mixes/3/Channels/2/Mute  [OcaMute ono=6662] State={"value":2} Enabled=true
+Mixes/3/Channels/2/Solo  [OcaBooleanActuator ono=6663] Setting=false Enabled=true
+Mixes/3/Channels/2/EffectiveMute  [OcaBooleanSensor ono=6664] Reading=false Enabled=true
+Mixes/3/Channels/3  [OcaBlock ono=6665] Enabled=true
+Mixes/3/Channels/3/Name  [OcaStringSensor ono=6666] String="Analogue 4" Reading="Analogue 4" Enabled=true
+Mixes/3/Channels/3/CustomName  [OcaStringActuator ono=6667] Setting="" Enabled=false
+Mixes/3/Channels/3/Group  [OcaStringSensor ono=6668] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/3/Channels/3/LinkMode  [OcaSwitch ono=6669] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/3/Channels/3/Level  [OcaLevelSensor ono=6670] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/3/Channels/3/Gain  [OcaGain ono=6671] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/3/Channels/3/Pan  [OcaPanBalance ono=6672] Position={"values":[0,-1,1]} Enabled=true
+Mixes/3/Channels/3/Mute  [OcaMute ono=6673] State={"value":2} Enabled=true
+Mixes/3/Channels/3/Solo  [OcaBooleanActuator ono=6674] Setting=false Enabled=true
+Mixes/3/Channels/3/EffectiveMute  [OcaBooleanSensor ono=6675] Reading=false Enabled=true
+Mixes/3/Channels/4  [OcaBlock ono=6676] Enabled=true
+Mixes/3/Channels/4/Name  [OcaStringSensor ono=6677] String="Analogue 5" Reading="Analogue 5" Enabled=true
+Mixes/3/Channels/4/CustomName  [OcaStringActuator ono=6678] Setting="" Enabled=false
+Mixes/3/Channels/4/Group  [OcaStringSensor ono=6679] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/3/Channels/4/LinkMode  [OcaSwitch ono=6680] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/3/Channels/4/Level  [OcaLevelSensor ono=6681] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/3/Channels/4/Gain  [OcaGain ono=6682] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/3/Channels/4/Pan  [OcaPanBalance ono=6683] Position={"values":[0,-1,1]} Enabled=true
+Mixes/3/Channels/4/Mute  [OcaMute ono=6684] State={"value":2} Enabled=true
+Mixes/3/Channels/4/Solo  [OcaBooleanActuator ono=6685] Setting=false Enabled=true
+Mixes/3/Channels/4/EffectiveMute  [OcaBooleanSensor ono=6686] Reading=false Enabled=true
+Mixes/3/Channels/5  [OcaBlock ono=6687] Enabled=true
+Mixes/3/Channels/5/Name  [OcaStringSensor ono=6688] String="Analogue 6" Reading="Analogue 6" Enabled=true
+Mixes/3/Channels/5/CustomName  [OcaStringActuator ono=6689] Setting="" Enabled=false
+Mixes/3/Channels/5/Group  [OcaStringSensor ono=6690] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/3/Channels/5/LinkMode  [OcaSwitch ono=6691] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/3/Channels/5/Level  [OcaLevelSensor ono=6692] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/3/Channels/5/Gain  [OcaGain ono=6693] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/3/Channels/5/Pan  [OcaPanBalance ono=6694] Position={"values":[0,-1,1]} Enabled=true
+Mixes/3/Channels/5/Mute  [OcaMute ono=6695] State={"value":2} Enabled=true
+Mixes/3/Channels/5/Solo  [OcaBooleanActuator ono=6696] Setting=false Enabled=true
+Mixes/3/Channels/5/EffectiveMute  [OcaBooleanSensor ono=6697] Reading=false Enabled=true
+Mixes/3/Channels/6  [OcaBlock ono=6698] Enabled=true
+Mixes/3/Channels/6/Name  [OcaStringSensor ono=6699] String="Analogue 7" Reading="Analogue 7" Enabled=true
+Mixes/3/Channels/6/CustomName  [OcaStringActuator ono=6700] Setting="" Enabled=false
+Mixes/3/Channels/6/Group  [OcaStringSensor ono=6701] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/3/Channels/6/LinkMode  [OcaSwitch ono=6702] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/3/Channels/6/Level  [OcaLevelSensor ono=6703] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/3/Channels/6/Gain  [OcaGain ono=6704] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/3/Channels/6/Pan  [OcaPanBalance ono=6705] Position={"values":[0,-1,1]} Enabled=true
+Mixes/3/Channels/6/Mute  [OcaMute ono=6706] State={"value":2} Enabled=true
+Mixes/3/Channels/6/Solo  [OcaBooleanActuator ono=6707] Setting=false Enabled=true
+Mixes/3/Channels/6/EffectiveMute  [OcaBooleanSensor ono=6708] Reading=false Enabled=true
+Mixes/3/Channels/7  [OcaBlock ono=6709] Enabled=true
+Mixes/3/Channels/7/Name  [OcaStringSensor ono=6710] String="Analogue 8" Reading="Analogue 8" Enabled=true
+Mixes/3/Channels/7/CustomName  [OcaStringActuator ono=6711] Setting="" Enabled=false
+Mixes/3/Channels/7/Group  [OcaStringSensor ono=6712] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/3/Channels/7/LinkMode  [OcaSwitch ono=6713] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/3/Channels/7/Level  [OcaLevelSensor ono=6714] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/3/Channels/7/Gain  [OcaGain ono=6715] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/3/Channels/7/Pan  [OcaPanBalance ono=6716] Position={"values":[0,-1,1]} Enabled=true
+Mixes/3/Channels/7/Mute  [OcaMute ono=6717] State={"value":2} Enabled=true
+Mixes/3/Channels/7/Solo  [OcaBooleanActuator ono=6718] Setting=false Enabled=true
+Mixes/3/Channels/7/EffectiveMute  [OcaBooleanSensor ono=6719] Reading=false Enabled=true
+Mixes/3/Channels/8  [OcaBlock ono=6720] Enabled=true
+Mixes/3/Channels/8/Name  [OcaStringSensor ono=6721] String="Playback 1" Reading="Playback 1" Enabled=true
+Mixes/3/Channels/8/CustomName  [OcaStringActuator ono=6722] Setting="" Enabled=false
+Mixes/3/Channels/8/Group  [OcaStringSensor ono=6723] String="Playback" Reading="Playback" Enabled=true
+Mixes/3/Channels/8/LinkMode  [OcaSwitch ono=6724] PositionNames=["mono","stereo"] Position={"values":[1,0,1]} Enabled=true
+Mixes/3/Channels/8/Level  [OcaLevelSensor ono=6725] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/3/Channels/8/Gain  [OcaGain ono=6726] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/3/Channels/8/Pan  [OcaPanBalance ono=6727] Position={"values":[0,-1,1]} Enabled=true
+Mixes/3/Channels/8/Mute  [OcaMute ono=6728] State={"value":2} Enabled=true
+Mixes/3/Channels/8/Solo  [OcaBooleanActuator ono=6729] Setting=false Enabled=true
+Mixes/3/Channels/8/EffectiveMute  [OcaBooleanSensor ono=6730] Reading=false Enabled=true
+Mixes/3/Channels/9  [OcaBlock ono=6731] Enabled=true
+Mixes/3/Channels/9/Name  [OcaStringSensor ono=6732] String="Playback 2" Reading="Playback 2" Enabled=true
+Mixes/3/Channels/9/CustomName  [OcaStringActuator ono=6733] Setting="" Enabled=false
+Mixes/3/Channels/9/Group  [OcaStringSensor ono=6734] String="Playback" Reading="Playback" Enabled=true
+Mixes/3/Channels/9/LinkMode  [OcaSwitch ono=6735] PositionNames=["mono","stereo"] Position={"values":[1,0,1]} Enabled=true
+Mixes/3/Channels/9/Level  [OcaLevelSensor ono=6736] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/3/Channels/9/Gain  [OcaGain ono=6737] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/3/Channels/9/Pan  [OcaPanBalance ono=6738] Position={"values":[0,-1,1]} Enabled=true
+Mixes/3/Channels/9/Mute  [OcaMute ono=6739] State={"value":2} Enabled=true
+Mixes/3/Channels/9/Solo  [OcaBooleanActuator ono=6740] Setting=false Enabled=true
+Mixes/3/Channels/9/EffectiveMute  [OcaBooleanSensor ono=6741] Reading=false Enabled=true
+Mixes/3/Channels/18  [OcaBlock ono=6742] Enabled=true
+Mixes/3/Channels/18/Name  [OcaStringSensor ono=6743] String="ADAT 1" Reading="ADAT 1" Enabled=true
+Mixes/3/Channels/18/CustomName  [OcaStringActuator ono=6744] Setting="" Enabled=false
+Mixes/3/Channels/18/Group  [OcaStringSensor ono=6745] String="Digital" Reading="Digital" Enabled=true
+Mixes/3/Channels/18/LinkMode  [OcaSwitch ono=6746] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/3/Channels/18/Level  [OcaLevelSensor ono=6747] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/3/Channels/18/Gain  [OcaGain ono=6748] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/3/Channels/18/Pan  [OcaPanBalance ono=6749] Position={"values":[0,-1,1]} Enabled=true
+Mixes/3/Channels/18/Mute  [OcaMute ono=6750] State={"value":2} Enabled=true
+Mixes/3/Channels/18/Solo  [OcaBooleanActuator ono=6751] Setting=false Enabled=true
+Mixes/3/Channels/18/EffectiveMute  [OcaBooleanSensor ono=6752] Reading=false Enabled=true
+Mixes/3/Channels/19  [OcaBlock ono=6753] Enabled=true
+Mixes/3/Channels/19/Name  [OcaStringSensor ono=6754] String="ADAT 2" Reading="ADAT 2" Enabled=true
+Mixes/3/Channels/19/CustomName  [OcaStringActuator ono=6755] Setting="" Enabled=false
+Mixes/3/Channels/19/Group  [OcaStringSensor ono=6756] String="Digital" Reading="Digital" Enabled=true
+Mixes/3/Channels/19/LinkMode  [OcaSwitch ono=6757] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/3/Channels/19/Level  [OcaLevelSensor ono=6758] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/3/Channels/19/Gain  [OcaGain ono=6759] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/3/Channels/19/Pan  [OcaPanBalance ono=6760] Position={"values":[0,-1,1]} Enabled=true
+Mixes/3/Channels/19/Mute  [OcaMute ono=6761] State={"value":2} Enabled=true
+Mixes/3/Channels/19/Solo  [OcaBooleanActuator ono=6762] Setting=false Enabled=true
+Mixes/3/Channels/19/EffectiveMute  [OcaBooleanSensor ono=6763] Reading=false Enabled=true
+Mixes/3/Channels/20  [OcaBlock ono=6764] Enabled=true
+Mixes/3/Channels/20/Name  [OcaStringSensor ono=6765] String="ADAT 3" Reading="ADAT 3" Enabled=true
+Mixes/3/Channels/20/CustomName  [OcaStringActuator ono=6766] Setting="" Enabled=false
+Mixes/3/Channels/20/Group  [OcaStringSensor ono=6767] String="Digital" Reading="Digital" Enabled=true
+Mixes/3/Channels/20/LinkMode  [OcaSwitch ono=6768] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/3/Channels/20/Level  [OcaLevelSensor ono=6769] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/3/Channels/20/Gain  [OcaGain ono=6770] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/3/Channels/20/Pan  [OcaPanBalance ono=6771] Position={"values":[0,-1,1]} Enabled=true
+Mixes/3/Channels/20/Mute  [OcaMute ono=6772] State={"value":2} Enabled=true
+Mixes/3/Channels/20/Solo  [OcaBooleanActuator ono=6773] Setting=false Enabled=true
+Mixes/3/Channels/20/EffectiveMute  [OcaBooleanSensor ono=6774] Reading=false Enabled=true
+Mixes/3/Channels/21  [OcaBlock ono=6775] Enabled=true
+Mixes/3/Channels/21/Name  [OcaStringSensor ono=6776] String="ADAT 4" Reading="ADAT 4" Enabled=true
+Mixes/3/Channels/21/CustomName  [OcaStringActuator ono=6777] Setting="" Enabled=false
+Mixes/3/Channels/21/Group  [OcaStringSensor ono=6778] String="Digital" Reading="Digital" Enabled=true
+Mixes/3/Channels/21/LinkMode  [OcaSwitch ono=6779] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/3/Channels/21/Level  [OcaLevelSensor ono=6780] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/3/Channels/21/Gain  [OcaGain ono=6781] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/3/Channels/21/Pan  [OcaPanBalance ono=6782] Position={"values":[0,-1,1]} Enabled=true
+Mixes/3/Channels/21/Mute  [OcaMute ono=6783] State={"value":2} Enabled=true
+Mixes/3/Channels/21/Solo  [OcaBooleanActuator ono=6784] Setting=false Enabled=true
+Mixes/3/Channels/21/EffectiveMute  [OcaBooleanSensor ono=6785] Reading=false Enabled=true
+Mixes/3/Channels/22  [OcaBlock ono=6786] Enabled=true
+Mixes/3/Channels/22/Name  [OcaStringSensor ono=6787] String="ADAT 5" Reading="ADAT 5" Enabled=true
+Mixes/3/Channels/22/CustomName  [OcaStringActuator ono=6788] Setting="" Enabled=false
+Mixes/3/Channels/22/Group  [OcaStringSensor ono=6789] String="Digital" Reading="Digital" Enabled=true
+Mixes/3/Channels/22/LinkMode  [OcaSwitch ono=6790] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/3/Channels/22/Level  [OcaLevelSensor ono=6791] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/3/Channels/22/Gain  [OcaGain ono=6792] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/3/Channels/22/Pan  [OcaPanBalance ono=6793] Position={"values":[0,-1,1]} Enabled=true
+Mixes/3/Channels/22/Mute  [OcaMute ono=6794] State={"value":2} Enabled=true
+Mixes/3/Channels/22/Solo  [OcaBooleanActuator ono=6795] Setting=false Enabled=true
+Mixes/3/Channels/22/EffectiveMute  [OcaBooleanSensor ono=6796] Reading=false Enabled=true
+Mixes/3/Channels/23  [OcaBlock ono=6797] Enabled=true
+Mixes/3/Channels/23/Name  [OcaStringSensor ono=6798] String="ADAT 6" Reading="ADAT 6" Enabled=true
+Mixes/3/Channels/23/CustomName  [OcaStringActuator ono=6799] Setting="" Enabled=false
+Mixes/3/Channels/23/Group  [OcaStringSensor ono=6800] String="Digital" Reading="Digital" Enabled=true
+Mixes/3/Channels/23/LinkMode  [OcaSwitch ono=6801] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/3/Channels/23/Level  [OcaLevelSensor ono=6802] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/3/Channels/23/Gain  [OcaGain ono=6803] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/3/Channels/23/Pan  [OcaPanBalance ono=6804] Position={"values":[0,-1,1]} Enabled=true
+Mixes/3/Channels/23/Mute  [OcaMute ono=6805] State={"value":2} Enabled=true
+Mixes/3/Channels/23/Solo  [OcaBooleanActuator ono=6806] Setting=false Enabled=true
+Mixes/3/Channels/23/EffectiveMute  [OcaBooleanSensor ono=6807] Reading=false Enabled=true
+Mixes/3/Channels/24  [OcaBlock ono=6808] Enabled=true
+Mixes/3/Channels/24/Name  [OcaStringSensor ono=6809] String="ADAT 7" Reading="ADAT 7" Enabled=true
+Mixes/3/Channels/24/CustomName  [OcaStringActuator ono=6810] Setting="" Enabled=false
+Mixes/3/Channels/24/Group  [OcaStringSensor ono=6811] String="Digital" Reading="Digital" Enabled=true
+Mixes/3/Channels/24/LinkMode  [OcaSwitch ono=6812] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/3/Channels/24/Level  [OcaLevelSensor ono=6813] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/3/Channels/24/Gain  [OcaGain ono=6814] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/3/Channels/24/Pan  [OcaPanBalance ono=6815] Position={"values":[0,-1,1]} Enabled=true
+Mixes/3/Channels/24/Mute  [OcaMute ono=6816] State={"value":2} Enabled=true
+Mixes/3/Channels/24/Solo  [OcaBooleanActuator ono=6817] Setting=false Enabled=true
+Mixes/3/Channels/24/EffectiveMute  [OcaBooleanSensor ono=6818] Reading=false Enabled=true
+Mixes/3/Channels/25  [OcaBlock ono=6819] Enabled=true
+Mixes/3/Channels/25/Name  [OcaStringSensor ono=6820] String="ADAT 8" Reading="ADAT 8" Enabled=true
+Mixes/3/Channels/25/CustomName  [OcaStringActuator ono=6821] Setting="" Enabled=false
+Mixes/3/Channels/25/Group  [OcaStringSensor ono=6822] String="Digital" Reading="Digital" Enabled=true
+Mixes/3/Channels/25/LinkMode  [OcaSwitch ono=6823] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/3/Channels/25/Level  [OcaLevelSensor ono=6824] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/3/Channels/25/Gain  [OcaGain ono=6825] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/3/Channels/25/Pan  [OcaPanBalance ono=6826] Position={"values":[0,-1,1]} Enabled=true
+Mixes/3/Channels/25/Mute  [OcaMute ono=6827] State={"value":2} Enabled=true
+Mixes/3/Channels/25/Solo  [OcaBooleanActuator ono=6828] Setting=false Enabled=true
+Mixes/3/Channels/25/EffectiveMute  [OcaBooleanSensor ono=6829] Reading=false Enabled=true
+Mixes/4  [OcaBlock ono=6030] Enabled=true
+Mixes/4/Name  [OcaStringSensor ono=6031] String="Mix E" Reading="Mix E" Enabled=true
+Mixes/4/CustomName  [OcaStringActuator ono=6032] Setting="" Enabled=false
+Mixes/4/LeftMeter  [OcaLevelSensor ono=6033] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/4/RightMeter  [OcaLevelSensor ono=6034] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/4/Gain  [OcaGain ono=6035] Gain={"values":[0,-128,6]} Enabled=true
+Mixes/4/Mute  [OcaMute ono=6036] State={"value":2} Enabled=true
+Mixes/4/Channels  [OcaBlock ono=6037] Enabled=true
+Mixes/4/Channels/0  [OcaBlock ono=6830] Enabled=true
+Mixes/4/Channels/0/Name  [OcaStringSensor ono=6831] String="Analogue 1" Reading="Analogue 1" Enabled=true
+Mixes/4/Channels/0/CustomName  [OcaStringActuator ono=6832] Setting="" Enabled=false
+Mixes/4/Channels/0/Group  [OcaStringSensor ono=6833] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/4/Channels/0/LinkMode  [OcaSwitch ono=6834] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/4/Channels/0/Level  [OcaLevelSensor ono=6835] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/4/Channels/0/Gain  [OcaGain ono=6836] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/4/Channels/0/Pan  [OcaPanBalance ono=6837] Position={"values":[0,-1,1]} Enabled=true
+Mixes/4/Channels/0/Mute  [OcaMute ono=6838] State={"value":2} Enabled=true
+Mixes/4/Channels/0/Solo  [OcaBooleanActuator ono=6839] Setting=false Enabled=true
+Mixes/4/Channels/0/EffectiveMute  [OcaBooleanSensor ono=6840] Reading=false Enabled=true
+Mixes/4/Channels/1  [OcaBlock ono=6841] Enabled=true
+Mixes/4/Channels/1/Name  [OcaStringSensor ono=6842] String="Analogue 2" Reading="Analogue 2" Enabled=true
+Mixes/4/Channels/1/CustomName  [OcaStringActuator ono=6843] Setting="" Enabled=false
+Mixes/4/Channels/1/Group  [OcaStringSensor ono=6844] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/4/Channels/1/LinkMode  [OcaSwitch ono=6845] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/4/Channels/1/Level  [OcaLevelSensor ono=6846] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/4/Channels/1/Gain  [OcaGain ono=6847] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/4/Channels/1/Pan  [OcaPanBalance ono=6848] Position={"values":[0,-1,1]} Enabled=true
+Mixes/4/Channels/1/Mute  [OcaMute ono=6849] State={"value":2} Enabled=true
+Mixes/4/Channels/1/Solo  [OcaBooleanActuator ono=6850] Setting=false Enabled=true
+Mixes/4/Channels/1/EffectiveMute  [OcaBooleanSensor ono=6851] Reading=false Enabled=true
+Mixes/4/Channels/2  [OcaBlock ono=6852] Enabled=true
+Mixes/4/Channels/2/Name  [OcaStringSensor ono=6853] String="Analogue 3" Reading="Analogue 3" Enabled=true
+Mixes/4/Channels/2/CustomName  [OcaStringActuator ono=6854] Setting="" Enabled=false
+Mixes/4/Channels/2/Group  [OcaStringSensor ono=6855] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/4/Channels/2/LinkMode  [OcaSwitch ono=6856] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/4/Channels/2/Level  [OcaLevelSensor ono=6857] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/4/Channels/2/Gain  [OcaGain ono=6858] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/4/Channels/2/Pan  [OcaPanBalance ono=6859] Position={"values":[0,-1,1]} Enabled=true
+Mixes/4/Channels/2/Mute  [OcaMute ono=6860] State={"value":2} Enabled=true
+Mixes/4/Channels/2/Solo  [OcaBooleanActuator ono=6861] Setting=false Enabled=true
+Mixes/4/Channels/2/EffectiveMute  [OcaBooleanSensor ono=6862] Reading=false Enabled=true
+Mixes/4/Channels/3  [OcaBlock ono=6863] Enabled=true
+Mixes/4/Channels/3/Name  [OcaStringSensor ono=6864] String="Analogue 4" Reading="Analogue 4" Enabled=true
+Mixes/4/Channels/3/CustomName  [OcaStringActuator ono=6865] Setting="" Enabled=false
+Mixes/4/Channels/3/Group  [OcaStringSensor ono=6866] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/4/Channels/3/LinkMode  [OcaSwitch ono=6867] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/4/Channels/3/Level  [OcaLevelSensor ono=6868] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/4/Channels/3/Gain  [OcaGain ono=6869] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/4/Channels/3/Pan  [OcaPanBalance ono=6870] Position={"values":[0,-1,1]} Enabled=true
+Mixes/4/Channels/3/Mute  [OcaMute ono=6871] State={"value":2} Enabled=true
+Mixes/4/Channels/3/Solo  [OcaBooleanActuator ono=6872] Setting=false Enabled=true
+Mixes/4/Channels/3/EffectiveMute  [OcaBooleanSensor ono=6873] Reading=false Enabled=true
+Mixes/4/Channels/4  [OcaBlock ono=6874] Enabled=true
+Mixes/4/Channels/4/Name  [OcaStringSensor ono=6875] String="Analogue 5" Reading="Analogue 5" Enabled=true
+Mixes/4/Channels/4/CustomName  [OcaStringActuator ono=6876] Setting="" Enabled=false
+Mixes/4/Channels/4/Group  [OcaStringSensor ono=6877] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/4/Channels/4/LinkMode  [OcaSwitch ono=6878] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/4/Channels/4/Level  [OcaLevelSensor ono=6879] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/4/Channels/4/Gain  [OcaGain ono=6880] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/4/Channels/4/Pan  [OcaPanBalance ono=6881] Position={"values":[0,-1,1]} Enabled=true
+Mixes/4/Channels/4/Mute  [OcaMute ono=6882] State={"value":2} Enabled=true
+Mixes/4/Channels/4/Solo  [OcaBooleanActuator ono=6883] Setting=false Enabled=true
+Mixes/4/Channels/4/EffectiveMute  [OcaBooleanSensor ono=6884] Reading=false Enabled=true
+Mixes/4/Channels/5  [OcaBlock ono=6885] Enabled=true
+Mixes/4/Channels/5/Name  [OcaStringSensor ono=6886] String="Analogue 6" Reading="Analogue 6" Enabled=true
+Mixes/4/Channels/5/CustomName  [OcaStringActuator ono=6887] Setting="" Enabled=false
+Mixes/4/Channels/5/Group  [OcaStringSensor ono=6888] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/4/Channels/5/LinkMode  [OcaSwitch ono=6889] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/4/Channels/5/Level  [OcaLevelSensor ono=6890] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/4/Channels/5/Gain  [OcaGain ono=6891] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/4/Channels/5/Pan  [OcaPanBalance ono=6892] Position={"values":[0,-1,1]} Enabled=true
+Mixes/4/Channels/5/Mute  [OcaMute ono=6893] State={"value":2} Enabled=true
+Mixes/4/Channels/5/Solo  [OcaBooleanActuator ono=6894] Setting=false Enabled=true
+Mixes/4/Channels/5/EffectiveMute  [OcaBooleanSensor ono=6895] Reading=false Enabled=true
+Mixes/4/Channels/6  [OcaBlock ono=6896] Enabled=true
+Mixes/4/Channels/6/Name  [OcaStringSensor ono=6897] String="Analogue 7" Reading="Analogue 7" Enabled=true
+Mixes/4/Channels/6/CustomName  [OcaStringActuator ono=6898] Setting="" Enabled=false
+Mixes/4/Channels/6/Group  [OcaStringSensor ono=6899] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/4/Channels/6/LinkMode  [OcaSwitch ono=6900] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/4/Channels/6/Level  [OcaLevelSensor ono=6901] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/4/Channels/6/Gain  [OcaGain ono=6902] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/4/Channels/6/Pan  [OcaPanBalance ono=6903] Position={"values":[0,-1,1]} Enabled=true
+Mixes/4/Channels/6/Mute  [OcaMute ono=6904] State={"value":2} Enabled=true
+Mixes/4/Channels/6/Solo  [OcaBooleanActuator ono=6905] Setting=false Enabled=true
+Mixes/4/Channels/6/EffectiveMute  [OcaBooleanSensor ono=6906] Reading=false Enabled=true
+Mixes/4/Channels/7  [OcaBlock ono=6907] Enabled=true
+Mixes/4/Channels/7/Name  [OcaStringSensor ono=6908] String="Analogue 8" Reading="Analogue 8" Enabled=true
+Mixes/4/Channels/7/CustomName  [OcaStringActuator ono=6909] Setting="" Enabled=false
+Mixes/4/Channels/7/Group  [OcaStringSensor ono=6910] String="Analogue" Reading="Analogue" Enabled=true
+Mixes/4/Channels/7/LinkMode  [OcaSwitch ono=6911] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/4/Channels/7/Level  [OcaLevelSensor ono=6912] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/4/Channels/7/Gain  [OcaGain ono=6913] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/4/Channels/7/Pan  [OcaPanBalance ono=6914] Position={"values":[0,-1,1]} Enabled=true
+Mixes/4/Channels/7/Mute  [OcaMute ono=6915] State={"value":2} Enabled=true
+Mixes/4/Channels/7/Solo  [OcaBooleanActuator ono=6916] Setting=false Enabled=true
+Mixes/4/Channels/7/EffectiveMute  [OcaBooleanSensor ono=6917] Reading=false Enabled=true
+Mixes/4/Channels/8  [OcaBlock ono=6918] Enabled=true
+Mixes/4/Channels/8/Name  [OcaStringSensor ono=6919] String="Playback 1" Reading="Playback 1" Enabled=true
+Mixes/4/Channels/8/CustomName  [OcaStringActuator ono=6920] Setting="" Enabled=false
+Mixes/4/Channels/8/Group  [OcaStringSensor ono=6921] String="Playback" Reading="Playback" Enabled=true
+Mixes/4/Channels/8/LinkMode  [OcaSwitch ono=6922] PositionNames=["mono","stereo"] Position={"values":[1,0,1]} Enabled=true
+Mixes/4/Channels/8/Level  [OcaLevelSensor ono=6923] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/4/Channels/8/Gain  [OcaGain ono=6924] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/4/Channels/8/Pan  [OcaPanBalance ono=6925] Position={"values":[0,-1,1]} Enabled=true
+Mixes/4/Channels/8/Mute  [OcaMute ono=6926] State={"value":2} Enabled=true
+Mixes/4/Channels/8/Solo  [OcaBooleanActuator ono=6927] Setting=false Enabled=true
+Mixes/4/Channels/8/EffectiveMute  [OcaBooleanSensor ono=6928] Reading=false Enabled=true
+Mixes/4/Channels/9  [OcaBlock ono=6929] Enabled=true
+Mixes/4/Channels/9/Name  [OcaStringSensor ono=6930] String="Playback 2" Reading="Playback 2" Enabled=true
+Mixes/4/Channels/9/CustomName  [OcaStringActuator ono=6931] Setting="" Enabled=false
+Mixes/4/Channels/9/Group  [OcaStringSensor ono=6932] String="Playback" Reading="Playback" Enabled=true
+Mixes/4/Channels/9/LinkMode  [OcaSwitch ono=6933] PositionNames=["mono","stereo"] Position={"values":[1,0,1]} Enabled=true
+Mixes/4/Channels/9/Level  [OcaLevelSensor ono=6934] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/4/Channels/9/Gain  [OcaGain ono=6935] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/4/Channels/9/Pan  [OcaPanBalance ono=6936] Position={"values":[0,-1,1]} Enabled=true
+Mixes/4/Channels/9/Mute  [OcaMute ono=6937] State={"value":2} Enabled=true
+Mixes/4/Channels/9/Solo  [OcaBooleanActuator ono=6938] Setting=false Enabled=true
+Mixes/4/Channels/9/EffectiveMute  [OcaBooleanSensor ono=6939] Reading=false Enabled=true
+Mixes/4/Channels/18  [OcaBlock ono=6940] Enabled=true
+Mixes/4/Channels/18/Name  [OcaStringSensor ono=6941] String="ADAT 1" Reading="ADAT 1" Enabled=true
+Mixes/4/Channels/18/CustomName  [OcaStringActuator ono=6942] Setting="" Enabled=false
+Mixes/4/Channels/18/Group  [OcaStringSensor ono=6943] String="Digital" Reading="Digital" Enabled=true
+Mixes/4/Channels/18/LinkMode  [OcaSwitch ono=6944] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/4/Channels/18/Level  [OcaLevelSensor ono=6945] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/4/Channels/18/Gain  [OcaGain ono=6946] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/4/Channels/18/Pan  [OcaPanBalance ono=6947] Position={"values":[0,-1,1]} Enabled=true
+Mixes/4/Channels/18/Mute  [OcaMute ono=6948] State={"value":2} Enabled=true
+Mixes/4/Channels/18/Solo  [OcaBooleanActuator ono=6949] Setting=false Enabled=true
+Mixes/4/Channels/18/EffectiveMute  [OcaBooleanSensor ono=6950] Reading=false Enabled=true
+Mixes/4/Channels/19  [OcaBlock ono=6951] Enabled=true
+Mixes/4/Channels/19/Name  [OcaStringSensor ono=6952] String="ADAT 2" Reading="ADAT 2" Enabled=true
+Mixes/4/Channels/19/CustomName  [OcaStringActuator ono=6953] Setting="" Enabled=false
+Mixes/4/Channels/19/Group  [OcaStringSensor ono=6954] String="Digital" Reading="Digital" Enabled=true
+Mixes/4/Channels/19/LinkMode  [OcaSwitch ono=6955] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/4/Channels/19/Level  [OcaLevelSensor ono=6956] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/4/Channels/19/Gain  [OcaGain ono=6957] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/4/Channels/19/Pan  [OcaPanBalance ono=6958] Position={"values":[0,-1,1]} Enabled=true
+Mixes/4/Channels/19/Mute  [OcaMute ono=6959] State={"value":2} Enabled=true
+Mixes/4/Channels/19/Solo  [OcaBooleanActuator ono=6960] Setting=false Enabled=true
+Mixes/4/Channels/19/EffectiveMute  [OcaBooleanSensor ono=6961] Reading=false Enabled=true
+Mixes/4/Channels/20  [OcaBlock ono=6962] Enabled=true
+Mixes/4/Channels/20/Name  [OcaStringSensor ono=6963] String="ADAT 3" Reading="ADAT 3" Enabled=true
+Mixes/4/Channels/20/CustomName  [OcaStringActuator ono=6964] Setting="" Enabled=false
+Mixes/4/Channels/20/Group  [OcaStringSensor ono=6965] String="Digital" Reading="Digital" Enabled=true
+Mixes/4/Channels/20/LinkMode  [OcaSwitch ono=6966] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/4/Channels/20/Level  [OcaLevelSensor ono=6967] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/4/Channels/20/Gain  [OcaGain ono=6968] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/4/Channels/20/Pan  [OcaPanBalance ono=6969] Position={"values":[0,-1,1]} Enabled=true
+Mixes/4/Channels/20/Mute  [OcaMute ono=6970] State={"value":2} Enabled=true
+Mixes/4/Channels/20/Solo  [OcaBooleanActuator ono=6971] Setting=false Enabled=true
+Mixes/4/Channels/20/EffectiveMute  [OcaBooleanSensor ono=6972] Reading=false Enabled=true
+Mixes/4/Channels/21  [OcaBlock ono=6973] Enabled=true
+Mixes/4/Channels/21/Name  [OcaStringSensor ono=6974] String="ADAT 4" Reading="ADAT 4" Enabled=true
+Mixes/4/Channels/21/CustomName  [OcaStringActuator ono=6975] Setting="" Enabled=false
+Mixes/4/Channels/21/Group  [OcaStringSensor ono=6976] String="Digital" Reading="Digital" Enabled=true
+Mixes/4/Channels/21/LinkMode  [OcaSwitch ono=6977] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/4/Channels/21/Level  [OcaLevelSensor ono=6978] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/4/Channels/21/Gain  [OcaGain ono=6979] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/4/Channels/21/Pan  [OcaPanBalance ono=6980] Position={"values":[0,-1,1]} Enabled=true
+Mixes/4/Channels/21/Mute  [OcaMute ono=6981] State={"value":2} Enabled=true
+Mixes/4/Channels/21/Solo  [OcaBooleanActuator ono=6982] Setting=false Enabled=true
+Mixes/4/Channels/21/EffectiveMute  [OcaBooleanSensor ono=6983] Reading=false Enabled=true
+Mixes/4/Channels/22  [OcaBlock ono=6984] Enabled=true
+Mixes/4/Channels/22/Name  [OcaStringSensor ono=6985] String="ADAT 5" Reading="ADAT 5" Enabled=true
+Mixes/4/Channels/22/CustomName  [OcaStringActuator ono=6986] Setting="" Enabled=false
+Mixes/4/Channels/22/Group  [OcaStringSensor ono=6987] String="Digital" Reading="Digital" Enabled=true
+Mixes/4/Channels/22/LinkMode  [OcaSwitch ono=6988] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/4/Channels/22/Level  [OcaLevelSensor ono=6989] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/4/Channels/22/Gain  [OcaGain ono=6990] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/4/Channels/22/Pan  [OcaPanBalance ono=6991] Position={"values":[0,-1,1]} Enabled=true
+Mixes/4/Channels/22/Mute  [OcaMute ono=6992] State={"value":2} Enabled=true
+Mixes/4/Channels/22/Solo  [OcaBooleanActuator ono=6993] Setting=false Enabled=true
+Mixes/4/Channels/22/EffectiveMute  [OcaBooleanSensor ono=6994] Reading=false Enabled=true
+Mixes/4/Channels/23  [OcaBlock ono=6995] Enabled=true
+Mixes/4/Channels/23/Name  [OcaStringSensor ono=6996] String="ADAT 6" Reading="ADAT 6" Enabled=true
+Mixes/4/Channels/23/CustomName  [OcaStringActuator ono=6997] Setting="" Enabled=false
+Mixes/4/Channels/23/Group  [OcaStringSensor ono=6998] String="Digital" Reading="Digital" Enabled=true
+Mixes/4/Channels/23/LinkMode  [OcaSwitch ono=6999] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/4/Channels/23/Level  [OcaLevelSensor ono=7000] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/4/Channels/23/Gain  [OcaGain ono=7001] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/4/Channels/23/Pan  [OcaPanBalance ono=7002] Position={"values":[0,-1,1]} Enabled=true
+Mixes/4/Channels/23/Mute  [OcaMute ono=7003] State={"value":2} Enabled=true
+Mixes/4/Channels/23/Solo  [OcaBooleanActuator ono=7004] Setting=false Enabled=true
+Mixes/4/Channels/23/EffectiveMute  [OcaBooleanSensor ono=7005] Reading=false Enabled=true
+Mixes/4/Channels/24  [OcaBlock ono=7006] Enabled=true
+Mixes/4/Channels/24/Name  [OcaStringSensor ono=7007] String="ADAT 7" Reading="ADAT 7" Enabled=true
+Mixes/4/Channels/24/CustomName  [OcaStringActuator ono=7008] Setting="" Enabled=false
+Mixes/4/Channels/24/Group  [OcaStringSensor ono=7009] String="Digital" Reading="Digital" Enabled=true
+Mixes/4/Channels/24/LinkMode  [OcaSwitch ono=7010] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/4/Channels/24/Level  [OcaLevelSensor ono=7011] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/4/Channels/24/Gain  [OcaGain ono=7012] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/4/Channels/24/Pan  [OcaPanBalance ono=7013] Position={"values":[0,-1,1]} Enabled=true
+Mixes/4/Channels/24/Mute  [OcaMute ono=7014] State={"value":2} Enabled=true
+Mixes/4/Channels/24/Solo  [OcaBooleanActuator ono=7015] Setting=false Enabled=true
+Mixes/4/Channels/24/EffectiveMute  [OcaBooleanSensor ono=7016] Reading=false Enabled=true
+Mixes/4/Channels/25  [OcaBlock ono=7017] Enabled=true
+Mixes/4/Channels/25/Name  [OcaStringSensor ono=7018] String="ADAT 8" Reading="ADAT 8" Enabled=true
+Mixes/4/Channels/25/CustomName  [OcaStringActuator ono=7019] Setting="" Enabled=false
+Mixes/4/Channels/25/Group  [OcaStringSensor ono=7020] String="Digital" Reading="Digital" Enabled=true
+Mixes/4/Channels/25/LinkMode  [OcaSwitch ono=7021] PositionNames=["mono","stereo"] Position={"values":[0,0,1]} Enabled=true
+Mixes/4/Channels/25/Level  [OcaLevelSensor ono=7022] Reading={"values":[-63,-63,0]} Enabled=true
+Mixes/4/Channels/25/Gain  [OcaGain ono=7023] Gain={"values":[-128,-128,6]} Enabled=true
+Mixes/4/Channels/25/Pan  [OcaPanBalance ono=7024] Position={"values":[0,-1,1]} Enabled=true
+Mixes/4/Channels/25/Mute  [OcaMute ono=7025] State={"value":2} Enabled=true
+Mixes/4/Channels/25/Solo  [OcaBooleanActuator ono=7026] Setting=false Enabled=true
+Mixes/4/Channels/25/EffectiveMute  [OcaBooleanSensor ono=7027] Reading=false Enabled=true
+Settings  [OcaBlock ono=5790] Enabled=true
+AutoGain  [OcaBlock ono=5791] Enabled=true
+AutoGain/DurationMs  [OcaUint32Sensor ono=5792] Reading={"values":[10000,0,4294967295]} Enabled=true
+AutoGain/MultiChannelAutoGain  [OcaBlock ono=5793] Enabled=true
+AutoGain/MultiChannelAutoGain/AutoGainStage  [OcaStringSensor ono=5794] String="idle" Reading="idle" Enabled=true
+AutoGain/MultiChannelAutoGain/StartAutoGainCommand  [OcaBooleanActuator ono=5795] Setting=false Enabled=true
+AutoGain/MultiChannelAutoGain/CancelAutoGainCommand  [OcaBooleanActuator ono=5796] Setting=false Enabled=true
+AutoGain/MultiChannelAutoGain/BeginChannelSelectionCommand  [OcaBooleanActuator ono=5797] Setting=false Enabled=true
