@@ -31,6 +31,13 @@ top (switcher, installer, config, client identity, docs) are shared.
 - [x] For FC2 start the app at logon and hide its window (FC2 headless launcher).
 - [x] Release `2.0.0` (2026-12-25).
 
+## Open Issues (2.x)
+
+- [ ] Profile `standalone` on shutdown via the Start menu: Focusrite Control 2 quits before the SYSTEM task can
+  connect; the resident launcher is asked first but cannot start the switcher exe during logoff (`0xC000026B`).
+  Next: switch the profile in-process in the launcher (load config/profiles at start, connect to 127.0.0.1).
+- [ ] Launcher: do not wait 60 s for a window when Focusrite Control 2 is already running hidden.
+
 ## Future Enhancements
 - Add more tools (e.g., gain control, monitor control) to the `tools/` suite.
 - Support for other Focusrite Gen 2/3 interfaces.
