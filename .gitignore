@@ -3,3 +3,4 @@
 /build/
 /tools/*/config.yml
 *.log
+__pycache__/
