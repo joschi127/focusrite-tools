@@ -8,12 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
-- FC2 headless launcher stays resident as a shutdown helper (work in progress): it is asked first at logoff/
-  shutdown (`SetProcessShutdownParameters` 0x3FF, verified on audioboy), because Focusrite Control 2 quits at the
-  first `WM_QUERYENDSESSION` and the SYSTEM shutdown task comes too late when shutting down via the Start menu.
-  Open: starting `focusrite_switcher_noconsole.exe` from the helper fails during logoff (exit code `0xC000026B`,
-  STATUS_DLL_INIT_FAILED_LOGOFF); next step is to switch the profile in-process. Shutdown via `shutdown /r /t 5`
-  works with the SYSTEM task.
+- FC2 headless launcher stays resident as a shutdown helper: it is asked first at logoff/shutdown
+  (`SetProcessShutdownParameters` 0x3FF) and switches to `standalone` in-process (config, profile and identity loaded
+  at start; starting another process fails during logoff with `0xC000026B`). Verified on audioboy with a shutdown
+  via the Start menu, where Focusrite Control 2 quits too early for the SYSTEM shutdown task. Logon task without
+  time limit; the launcher bundles the switcher modules. Open: profile `computer` at logon right after FC2 starts
+  (see ROADMAP).
 
 ## [2.0.0] - 2026-12-25
 

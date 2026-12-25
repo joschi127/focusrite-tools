@@ -33,10 +33,13 @@ top (switcher, installer, config, client identity, docs) are shared.
 
 ## Open Issues (2.x)
 
-- [ ] Profile `standalone` on shutdown via the Start menu: Focusrite Control 2 quits before the SYSTEM task can
-  connect; the resident launcher is asked first but cannot start the switcher exe during logoff (`0xC000026B`).
-  Next: switch the profile in-process in the launcher (load config/profiles at start, connect to 127.0.0.1).
-- [ ] Launcher: do not wait 60 s for a window when Focusrite Control 2 is already running hidden.
+- [x] Profile `standalone` on shutdown via the Start menu: done in-process by the resident launcher (verified on
+  audioboy 2026-12-25, `d98a228`: set and verified in 0.1 s before Focusrite Control 2 quit).
+- [ ] Profile `computer` at logon right after a `standalone` shutdown: the logon task set it 2 s after Focusrite
+  Control 2 started and FC2 reported it as set and verified, but the interface still passed the inputs through
+  (heard on the headphones). Suspected: FC2 accepts values before its connection to the device is complete. Next:
+  check whether setting it again later helps, then wait for FC2 to be ready (or re-apply after a delay).
+- [x] Launcher: do not wait 60 s for a window when Focusrite Control 2 is already running hidden.
 
 ## Future Enhancements
 - Add more tools (e.g., gain control, monitor control) to the `tools/` suite.
