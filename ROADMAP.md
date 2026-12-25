@@ -35,10 +35,11 @@ top (switcher, installer, config, client identity, docs) are shared.
 
 - [x] Profile `standalone` on shutdown via the Start menu: done in-process by the resident launcher (verified on
   audioboy 2026-12-25, `d98a228`: set and verified in 0.1 s before Focusrite Control 2 quit).
-- [ ] Profile `computer` at logon right after a `standalone` shutdown: the logon task set it 2 s after Focusrite
-  Control 2 started and FC2 reported it as set and verified, but the interface still passed the inputs through
-  (heard on the headphones). Suspected: FC2 accepts values before its connection to the device is complete. Next:
-  check whether setting it again later helps, then wait for FC2 to be ready (or re-apply after a delay).
+- [ ] Profile `computer` at logon after a `standalone` shutdown by the launcher: FC2 reported it as set while the
+  interface still passed the inputs through. Cause (verified 2026-12-25): FC2 does not read the mixer back from a
+  Scarlett 2nd Gen and only sends changes against the state it believes (after a reboot without any switch it still
+  reported `computer` while the interface was in `standalone`). Fix in `26d0a58`: forced writes (nearby value first,
+  then the target). Reboot cycle logs are fine; the audible check is still open.
 - [x] Launcher: do not wait 60 s for a window when Focusrite Control 2 is already running hidden.
 
 ## Future Enhancements

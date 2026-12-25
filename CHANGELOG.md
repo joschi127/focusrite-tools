@@ -12,8 +12,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`SetProcessShutdownParameters` 0x3FF) and switches to `standalone` in-process (config, profile and identity loaded
   at start; starting another process fails during logoff with `0xC000026B`). Verified on audioboy with a shutdown
   via the Start menu, where Focusrite Control 2 quits too early for the SYSTEM shutdown task. Logon task without
-  time limit; the launcher bundles the switcher modules. Open: profile `computer` at logon right after FC2 starts
-  (see ROADMAP).
+  time limit; the launcher bundles the switcher modules.
+- Switcher (fc2): forced writes by default: each value is first set to a nearby value, then to the target. FC2 only
+  sends changes against the state it believes the device has, and for a Scarlett 2nd Gen that state can be stale
+  (it does not read the mixer back), e.g. after a switch while FC2 was quitting at logoff.
+- Launcher `show` starts Focusrite Control 2 if it is not running (the logon task cannot be started again while
+  the resident helper runs).
 
 ## [2.0.0] - 2026-12-25
 
