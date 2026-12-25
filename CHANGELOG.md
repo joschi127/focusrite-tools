@@ -8,6 +8,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Switcher backend selection (`backend: legacy | fc2` in `config.yml`, default `legacy`, existing `config.yml` files
+  keep working). With `fc2` the switcher talks to Focusrite Control 2: profiles in `profiles_fc2` as maps of role
+  path -> value (defaults `computer` / `standalone` equivalent to the legacy presets "System Playback" / "8 Channel
+  Analogue" on Mix A), set in one batch and read back (mismatches logged to `error.log`); discovery and connection
+  are retried for `fc2.wait_seconds` (default 60). The key pair is stored in `fc2_identity.json` next to
+  `config.yml`/the exe (shared by the logon task as user and the shutdown task as SYSTEM) and is only created by
+  `focusrite_switcher pair` (approval in FC2, then QR code content via `--qr <hex>`, prompt or optional screenshot
+  reading with Pillow + zxing-cpp); if it is missing or FC2 answers HTTP 404 the switcher shows a warning to pair.
+  New options `--dry-run` / `DRY_RUN=1`, `--config`, `--backend`, `--identity`, `--host`. Dry run of both profiles
+  verified against FC2 1.1250 (Scarlett 18i8 2nd Gen); writing with the switcher, pairing, QR screen reading and the
+  Windows parts (exe build with the FC2 dependencies, tasks, message boxes) are not tested yet.
+- Unit tests for the switcher configuration, the FC2 backend logic (fake client) and the client identity rule.
 - Python client for Focusrite Control 2 (`tools/lib/fc2_client.py`): mDNS discovery (zeroconf), pairing, encrypted
   AES70 session (PyNaCl, websockets), own OCP.1 encoding, objects by role path with lazy loading, batched reads and
   writes (`get_many` / `set_many`, switch positions by name). Client name `focusrite-tools-<computer name>`, key pair
@@ -20,6 +32,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   encrypted AES70 session, object tree dump and write test. Verified with FC2 1.1250 and a Scarlett 18i8 (2nd Gen):
   mixes (gain, pan, mute, solo), output routing (`None` / `Mix A–E`), input pad and instrument are readable and
   writable. Documented in `docs/focusrite_control_2_api/` incl. the full object tree.
+
+### Changed
+- `focusrite_client.py` moved from `tools/switcher/` to `tools/lib/`; the client name rule and the legacy key
+  generator are shared in `tools/lib/client_identity.py` (behaviour unchanged). The switcher imports from `tools/lib`;
+  `install.py` passes `--paths ../lib` to PyInstaller and collects PyNaCl, websockets and zeroconf if installed.
+- `fc2_client`: `Fc2Identity.load()` / `create()`, `Fc2NotPairedError` for HTTP 404.
 
 ## [1.0.0] - 2026-12-25
 

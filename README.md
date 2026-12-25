@@ -17,6 +17,68 @@ seamlessly handle transitions between active PC usage and standalone operations.
 All profile changes are automatically persisted to the hardware at all times by the Focusrite Control Server —
 there is no separate "save to hardware" step required.
 
+#### Backends
+
+The switcher talks either to the legacy Focusrite Control 3.x or to Focusrite Control 2. Choose the backend in
+`config.yml` next to `focusrite_switcher.py` / the exe (only the keys you change; defaults in `config.default.yml`):
+
+- `backend: legacy` (default, unchanged from 1.0.0): Focusrite Control Server, XML API. Profiles in `profiles` as XML
+  `<set>` commands (routing presets).
+- `backend: fc2`: Focusrite Control 2 (AES70, `tools/lib/fc2_client.py`). FC2 has no presets, so the profiles in
+  `profiles_fc2` are maps of object role path -> value, set in one batch and read back to verify (mismatches go to
+  `error.log`). The defaults mirror the legacy presets for the Scarlett 18i8 (2nd Gen):
+  - `computer` ("System Playback"): outputs 1–6 (monitor, headphones 1 and 2) on Mix A, Mix A plays Playback 1/2 at
+    0 dB, Analogue 1–8 at -128 dB (off).
+  - `standalone` ("8 Channel Analogue"): outputs 1–6 on Mix A, Mix A plays Analogue 1–8 and Playback 1/2 at 0 dB.
+
+Example `config.yml` for Focusrite Control 2:
+
+    backend: fc2
+    fc2:
+        identity_file: null   # null = fc2_identity.json next to config.yml (the folder of the exe)
+        host: null            # null = any FC2 found via mDNS; an IPv4 address picks that computer (e.g. 127.0.0.1)
+        wait_seconds: 60      # retry discovery and connection this long (FC2 may still be starting at logon)
+    profiles_fc2:
+        computer:             # replaces the default profile "computer" completely
+            Outputs/1/RoutedSource: Mix A       # switch by position name (None, Mix A ... Mix E) or number
+            Mixes/0/Channels/8/Gain: 0          # gain in dB, -128 = off
+            Mixes/0/Channels/8/Mute: false      # true = muted
+
+Object paths: `docs/focusrite_control_2_api/scarlett-18i8-2nd-gen-tree.txt`, or list them with
+`tools/inspect/fc2_inspect.py tree`. FC2 only runs while its app is open in the user session (no service); `host`
+only filters the servers found via mDNS, which also carries the ports and FC2's public key.
+
+#### Pairing with Focusrite Control 2
+
+With `backend: fc2` the switcher has to be paired once, with Focusrite Control 2 open:
+
+        focusrite_switcher.exe pair              (or: python focusrite_switcher.py pair)
+
+1. The switcher creates its key pair in `fc2_identity.json` (if missing) and sends an approval request with the
+   client name `focusrite-tools-<computer name>`. Approve it in Focusrite Control 2.
+2. Focusrite Control 2 then shows a QR code. If Pillow and zxing-cpp are installed (optional,
+   `pip install pillow zxing-cpp`), the switcher reads it from a screenshot; otherwise it asks for the content (hex
+   string; decode the QR code e.g. with a phone). The last step can be repeated with `pair --qr <hex>`.
+
+The key pair is stored next to `config.yml` (the folder of the exe), not per user: the logon task runs as the user,
+the shutdown task as SYSTEM, and both need the same identity. In `%ProgramFiles%` this means pairing needs an
+administrator prompt and every local user can read the key pair. Without the identity file, or if Focusrite Control
+2 answers HTTP 404 (not paired), the switcher logs a warning to `error.log`, shows a message box on Windows and exits
+without creating a key pair.
+
+#### Command line
+
+        focusrite_switcher.py [profile] [--dry-run] [--config FILE] [--backend legacy|fc2] [--identity FILE] [--host IP]
+        focusrite_switcher.py pair [--qr HEX]
+
+`--dry-run` (or `DRY_RUN=1`) changes nothing: with `fc2` it connects, validates all paths and switch positions, reads
+the current values and prints `current -> profile` per value; with `legacy` it only lists the commands.
+
+Tested on Linux against Focusrite Control 2 1.1250 (Scarlett 18i8 2nd Gen, FC2 on another computer): dry run of both
+default profiles, error paths (missing identity file, FC2 not reachable, unknown position, read-only object). **Not
+tested yet:** writing a profile with the switcher, pairing with the switcher, QR code reading from the screen, the
+exe build with the FC2 dependencies, the scheduled tasks and message boxes with the `fc2` backend (Windows).
+
 ## Compatibility
 
 The tools talk to the **Focusrite Control Server** (Windows service `Focusrite Control Server`, `ControlServer.exe`)
@@ -51,12 +113,15 @@ identify themselves the same way:
 
 - **Name** (shown in Focusrite Control): `focusrite-tools-<computer name>`, e.g. `focusrite-tools-audioboy`. The
   computer name is lowercased, reduced to `a-z` and `0-9` (no spaces, hyphens or other characters) and cut to 15
-  characters. The switcher accepts an override in `config.yml` (`network.client_name`).
+  characters. The switcher accepts an override in `config.yml` (`network.client_name`). The rule lives in
+  `tools/lib/client_identity.py`.
 - **Key** (`client-key`, the approval is bound to it): random 8 digits, generated on first use and stored by the
   tool. The switcher stores it in `config.yml` (`network.client_key`), `send_test` uses the environment variable
   `FOCUSRITE_CLIENT_KEY` or `tools/send_test/client_key.txt`. The key is never derived from the name, as anyone on
   the network could compute it and pose as an approved client. If the stored key is lost, a new one is generated
   and the client has to be approved again.
+- **Focusrite Control 2** identifies a client by an X25519 key pair instead of the key (see "Pairing with Focusrite
+  Control 2" above for the switcher; `fc2_inspect.py` stores its key pair per user).
 
 ---
 
@@ -65,14 +130,18 @@ identify themselves the same way:
 - `docs/` - Project documentation.
   - `focusrite_control_api/` - Documentation of the Focusrite Control Server XML API.
 - `tools/` - Contains individual Focusrite utilities.
-  - `lib/fc2_client.py` - Client for Focusrite Control 2 (AES70): discovery, pairing, read/write by role path.
+  - `lib/` - Modules shared by the tools.
+    - `fc2_client.py` - Client for Focusrite Control 2 (AES70): discovery, pairing, read/write by role path.
+    - `focusrite_client.py` - Client for the Focusrite Control Server (legacy Focusrite Control 3.x, XML API).
+    - `client_identity.py` - Client name `focusrite-tools-<computer name>` and legacy client key.
   - `inspect/fc2_inspect.py` - Command line tool for Focusrite Control 2: `discover`, `pair`, `tree`, `get`, `set`.
   - `fc2_prototype/` - Node.js prototype the Python client was derived from.
   - `send_test/` - Tool for testing communication with Focusrite Control Server.
     - `focusrite_send_test.py` - Minimal script to send XML commands to the server.
   - `switcher/` - The Focusrite Switcher tool.
-    - `focusrite_switcher.py` - Core automation script.
-    - `focusrite_client.py` - Focusrite Control Server API communication module.
+    - `focusrite_switcher.py` - Core automation script (command line, legacy backend).
+    - `switcher_config.py`, `fc2_backend.py`, `fc2_pairing.py` - Configuration, Focusrite Control 2 backend, pairing.
+    - `config.default.yml` - Default configuration and profiles.
     - `install.py` - Automated installer script for Windows deployment.
 - `requirements.txt` - Project dependencies.
 - `tests/` - Hardware-free unit tests (`python -m unittest discover tests`).
