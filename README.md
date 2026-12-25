@@ -38,8 +38,9 @@ Control" download). They do **not** work with the successor **Focusrite Control 
 - Do not start Focusrite Control 2 while the legacy software is in use: on start it offers to uninstall Focusrite
   Control and to reset the interface to default settings ("Let's get your device ready for Focusrite Control 2").
 - Verified on 2026-12-25 with a Scarlett 18i8 (2nd Gen) on Windows 11: Focusrite Control 2 1.1250 → no response;
-  after installing Focusrite Control 3.27.0 the server listened on TCP 49670 again and handshake, subscription and
-  state dump worked unchanged.
+  after installing Focusrite Control 3.27.0 the server listened on TCP 49670 again and handshake, subscription,
+  state dump and `<set>` (routing presets "8 Channel Analogue" and "System Playback", from another computer on the
+  local network) worked unchanged; changes show up in the Focusrite Control UI immediately.
 - The server listens on all interfaces (`0.0.0.0`), so clients on the local network work too, if the Windows firewall
   rule "Focusrite Control" (created by the installer, profiles Domain and Private) covers the network profile.
 

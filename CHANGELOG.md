@@ -7,11 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-25
+
 ### Documentation
 - Added a "Compatibility" section to `README.md`: the tools require the legacy Focusrite Control 3.x (Focusrite
   Control Server); Focusrite Control 2 (1.x) has no Control Server and no XML API. Verified on 2026-12-25 with a
   Scarlett 18i8 (2nd Gen): no response from Focusrite Control 2 1.1250, everything working again after installing
-  Focusrite Control 3.27.0 (server on TCP 49670, also reachable from the local network).
+  Focusrite Control 3.27.0 (server on TCP 49670, also reachable from the local network); read and write (routing
+  presets) verified from another computer.
   Notes on the Focusrite Control 2 protocol (AES70/OCA) and links to unofficial projects for it.
 - API documentation: note that it applies to Focusrite Control 3.x only, the server replies with lowercase hex
   length prefixes, new clients get `<approval … type="request" authorised="false"/>`, and some values contain raw
