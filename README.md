@@ -134,6 +134,8 @@ identify themselves the same way:
     - `fc2_client.py` - Client for Focusrite Control 2 (AES70): discovery, pairing, read/write by role path.
     - `focusrite_client.py` - Client for the Focusrite Control Server (legacy Focusrite Control 3.x, XML API).
     - `client_identity.py` - Client name `focusrite-tools-<computer name>` and legacy client key.
+  - `installer_windows/installer_windows.py` - Installer for all Windows components (GUI and command line).
+  - `fc2_launcher/fc2_headless_launcher.py` - Starts Focusrite Control 2 without a visible window (logon).
   - `inspect/fc2_inspect.py` - Command line tool for Focusrite Control 2: `discover`, `pair`, `tree`, `get`, `set`.
   - `fc2_prototype/` - Node.js prototype the Python client was derived from.
   - `send_test/` - Tool for testing communication with Focusrite Control Server.
@@ -142,57 +144,48 @@ identify themselves the same way:
     - `focusrite_switcher.py` - Core automation script (command line, legacy backend).
     - `switcher_config.py`, `fc2_backend.py`, `fc2_pairing.py` - Configuration, Focusrite Control 2 backend, pairing.
     - `config.default.yml` - Default configuration and profiles.
-    - `install.py` - Automated installer script for Windows deployment.
 - `requirements.txt` - Project dependencies.
 - `tests/` - Hardware-free unit tests (`python -m unittest discover tests`).
 - `README.md` - This instruction file.
 
 ---
 
-## ?? Installation & Deployment
-(For Switcher tool)
+## Installation on Windows
 
-Because Windows safeguards system directories (`C:\Program Files`) and requires elevated permissions for the Task
-Scheduler API, you must run the installation locally via an Administrator terminal.
+One installer for all Windows components: `tools/installer_windows/installer_windows.py`. It builds the executables
+on the target computer (PyInstaller), so Python and the packages from `requirements.txt` are needed there. Clone or
+copy the repository to a **local** drive (not a network share).
 
-### 1. Move Files to a Local Directory
-If you downloaded or cloned this repository onto a network share or network drive, **copy the entire folder to a local
-hard drive first** (e.g. into `C:\Users\username\Downloads\focusrite-tools`). Windows security parameters prevent
-execution directly from UNC network locations.
-
-### 2. Open an Elevated Command Prompt
-1. Press the **Windows Key** on your keyboard.
-2. Type `cmd` into the search bar.
-3. Right-click on **Command Prompt** and select **"Run as Administrator"**.
-
-### 3. Install Prerequisites & Run Installer
-Navigate to your local folder inside the terminal window, set up a virtual environment, install the required packages,
-and execute the setup script (replace the path in the first command with your actual local directory path):
-
-        cd /d "C:\Program Files\Focusrite\Focusrite Control\Server"
-        AddFirewallException.cmd
-        AddFirewallException.cmd
-        :: restart might be needed
-        
-        cd /d "C:\Users\username\Downloads\focusrite-tools\tools\switcher"
+        cd /d %USERPROFILE%\Work\privat\focusrite-tools
         python -m venv .venv
-        .venv\Scripts\activate
-        pip install -r ../../requirements.txt
-        python install.py
+        .venv\Scripts\pip install -r requirements.txt
+        .venv\Scripts\python tools\installer_windows\installer_windows.py
 
-### 4. Post-Installation Verification
-Open a standard Command Prompt window and execute the following command to manually trigger your new startup task:
+Without parameters a small window opens with one checkbox per component (pre-selected: what is installed); checked
+components are installed or updated, unchecked ones uninstalled. It asks for administrator rights itself.
 
-        schtasks /run /tn "Focusrite_Switcher_Startup"
+| Component | What it sets up |
+|---|---|
+| `launcher` | `fc2_headless_launcher.exe` in `%ProgramFiles%\Focusrite Tools` |
+| `launcher-autostart` | logon task: start Focusrite Control 2 without a visible window |
+| `launcher-shortcuts` | shortcuts "Focusrite Control 2 - Show Window / Hide Window" |
+| `switcher` | `focusrite_switcher.exe`, `focusrite_switcher_noconsole.exe`, `config.default.yml` |
+| `switcher-autostart` | logon task: profile `computer` (waits for Focusrite Control 2) |
+| `switcher-shutdown` | task on shutdown (System event 1074, as SYSTEM): profile `standalone`, best effort |
+| `switcher-shortcuts` | shortcuts "Focusrite - Switch to Computer Mode / Standalone Mode" |
 
-The installer also creates:
+Command line (for scripts and remote use, `--yes` skips the final "Press Enter"):
 
-- **Desktop & Start Menu shortcuts** — "Focusrite - Switch to Computer Mode" and
-  "Focusrite - Switch to Standalone Mode" for quick manual profile switching at any time.
-- **Shutdown task** (`Focusrite_Switcher_Shutdown`) — automatically switches to the standalone profile
-  when Windows shuts down or restarts (triggered by System Event 1074). This task is best-effort: if the
-  Focusrite Control Server stops before the task completes, use the desktop shortcut to switch manually
-  before shutting down.
+        installer_windows.py --list
+        installer_windows.py --install all --switcher-backend fc2 --yes
+        installer_windows.py --uninstall switcher-shutdown --yes
+        installer_windows.py --uninstall-all --yes
+        installer_windows.py --pair [--qr <hex>]
+
+The installer also removes what the version-1 installer created (`%ProgramFiles%\Focusrite Switcher`, tasks
+`Focusrite_Switcher_Startup` / `_Shutdown`) and takes over its `config.yml`. `config.yml`, `fc2_identity.json` and
+`error.log` stay in place on uninstall. With the legacy backend, the Focusrite Control Server needs a firewall
+exception for clients on the network (`AddFirewallException.cmd` in its `Server` folder).
 
 ---
 

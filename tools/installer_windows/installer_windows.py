@@ -78,8 +78,10 @@ SHUTDOWN_EVENT_QUERY = (
     "*[System[Provider[@Name='USER32'] and EventID=1074]]</Select></Query></QueryList>")
 
 # PyInstaller options for the switcher (imports from tools/lib; FC2 backend needs websockets, zeroconf, nacl).
-SWITCHER_HIDDEN_IMPORTS = ["fc2_client", "focusrite_client", "client_identity"]
-SWITCHER_COLLECT = ["websockets", "zeroconf", "nacl"]
+SWITCHER_HIDDEN_IMPORTS = ["fc2_client", "focusrite_client", "client_identity", "switcher_config", "fc2_backend",
+                           "fc2_pairing"]
+SWITCHER_COLLECT = ["websockets", "zeroconf"]
+SWITCHER_COLLECT_ALL = ["nacl"]  # includes the libsodium binary
 
 
 def log(message):
@@ -202,7 +204,7 @@ def remove_empty_dir(path):
         pass
 
 
-def build_exe(script, name, noconsole, paths=(), hidden_imports=(), collect=()):
+def build_exe(script, name, noconsole, paths=(), hidden_imports=(), collect=(), collect_all=()):
     """Build a one-file executable with PyInstaller into BUILD_DIR/dist and return its path."""
     cmd = [sys.executable, "-m", "PyInstaller", "--onefile", "--noconfirm", "--name", name,
            "--distpath", os.path.join(BUILD_DIR, "dist"), "--workpath", os.path.join(BUILD_DIR, "work"),
@@ -215,6 +217,8 @@ def build_exe(script, name, noconsole, paths=(), hidden_imports=(), collect=()):
         cmd += ["--hidden-import", module]
     for package in collect:
         cmd += ["--collect-submodules", package]
+    for package in collect_all:
+        cmd += ["--collect-all", package]
     log(" -> building {}.exe ...".format(name))
     subprocess.run(cmd + [script], check=True, stdout=subprocess.DEVNULL)
     return os.path.join(BUILD_DIR, "dist", name + ".exe")
@@ -250,7 +254,8 @@ def install_launcher_autostart():
 def install_switcher():
     script = os.path.join(TOOLS_DIR, "switcher", "focusrite_switcher.py")
     for name, noconsole in (("focusrite_switcher", False), ("focusrite_switcher_noconsole", True)):
-        copy_to_target(build_exe(script, name, noconsole, [LIB_DIR], SWITCHER_HIDDEN_IMPORTS, SWITCHER_COLLECT))
+        copy_to_target(build_exe(script, name, noconsole, [LIB_DIR, os.path.dirname(script)],
+                                SWITCHER_HIDDEN_IMPORTS, SWITCHER_COLLECT, SWITCHER_COLLECT_ALL))
     copy_to_target(os.path.join(TOOLS_DIR, "switcher", "config.default.yml"))
     cleanup_old_switcher()
 

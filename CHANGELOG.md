@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Windows installer for all components (`tools/installer_windows/installer_windows.py`): FC2 headless launcher and
+  switcher with their logon/shutdown tasks and shortcuts as separate components; install, update and uninstall
+  single components or all; small window with checkboxes or command line (`--list`, `--install`, `--uninstall`,
+  `--uninstall-all`, `--switcher-backend`, `--pair`). Installs to `%ProgramFiles%\Focusrite Tools` and removes the
+  version-1 installation. Replaces `tools/switcher/install.py` (untested on Windows yet).
+- FC2 headless launcher (`tools/fc2_launcher/fc2_headless_launcher.py`): starts Focusrite Control 2 at logon and
+  hides its window (FC2 has no service or tray mode), `show` / `hide` commands (untested on Windows yet).
 - Switcher backend selection (`backend: legacy | fc2` in `config.yml`, default `legacy`, existing `config.yml` files
   keep working). With `fc2` the switcher talks to Focusrite Control 2: profiles in `profiles_fc2` as maps of role
   path -> value (defaults `computer` / `standalone` equivalent to the legacy presets "System Playback" / "8 Channel
