@@ -15,12 +15,21 @@ Options:
     --timeout <sec>    how long to wait for the FC2 window after starting (default 60)
 
 Note: closing the shown window with X quits FC2 (and its AES70 server); use "hide" instead.
-Changes nothing on the device. Uses only the Python standard library (ctypes, winreg).
+
+Shutdown helper: after "start" the launcher stays running invisibly in the session (one instance, see --no-resident).
+When Windows logs off or shuts down, FC2 (a JUCE app) quits at the first WM_QUERYENDSESSION, too early for the
+switcher's shutdown task (seen on audioboy 2026-12-25: FC2 gone 1 s after event 1074). The helper registers a higher
+shutdown priority (SetProcessShutdownParameters), so Windows asks it before FC2, and then runs the shutdown command
+(default: focusrite_switcher_noconsole.exe standalone next to this exe) while it blocks the shutdown briefly
+(ShutdownBlockReasonCreate). Options: --on-shutdown "<command>", --no-resident.
+
+The launcher itself changes nothing on the device; the shutdown command does. Standard library only (ctypes, winreg).
 """
 
 import argparse
 import csv
 import ctypes
+import ctypes.wintypes as wintypes
 import io
 import os
 import subprocess
@@ -149,15 +158,107 @@ def launch_detached(command, cwd):
     ("Failed to remove temporary directory" warning that blocks until OK is clicked, seen on audioboy 2026-12-25).
     Therefore reset the DLL directory and remove the bootloader's environment entries before starting FC2.
     """
+    if getattr(sys, "_MEIPASS", None):
+        ctypes.windll.kernel32.SetDllDirectoryW(None)
+    env = clean_child_environment()
+    flags = getattr(subprocess, "DETACHED_PROCESS", 0x8) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0x200)
+    subprocess.Popen(command, cwd=cwd, env=env, close_fds=True, creationflags=flags)
+
+
+def clean_child_environment():
+    """Environment for child processes without the one-file bootloader's entries (see launch_detached())."""
     env = dict(os.environ)
     meipass = getattr(sys, "_MEIPASS", None)
     if meipass:
-        ctypes.windll.kernel32.SetDllDirectoryW(None)
         env = {k: v for k, v in env.items() if not k.upper().startswith(("_MEI", "_PYI"))}
         env["PATH"] = os.pathsep.join(p for p in env.get("PATH", "").split(os.pathsep)
                                       if p and not os.path.normcase(p).startswith(os.path.normcase(meipass)))
-    flags = getattr(subprocess, "DETACHED_PROCESS", 0x8) | getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0x200)
-    subprocess.Popen(command, cwd=cwd, env=env, close_fds=True, creationflags=flags)
+    return env
+
+
+# -- Shutdown helper ----------------------------------------------------------------------------------------
+
+WM_DESTROY, WM_CLOSE, WM_QUERYENDSESSION, WM_ENDSESSION = 0x0002, 0x0010, 0x0011, 0x0016
+SHUTDOWN_PRIORITY = 0x3FF  # highest level for applications (0x100-0x3FF): asked first at logoff/shutdown
+SHUTDOWN_COMMAND_TIMEOUT = 15
+MUTEX_NAME = "Local\\FocusriteTools_FC2_Launcher"
+DEFAULT_SHUTDOWN_COMMAND = [os.path.join(APP_DIR, "focusrite_switcher_noconsole.exe"), "standalone"]
+
+LRESULT = ctypes.c_ssize_t
+WNDPROC = ctypes.WINFUNCTYPE(LRESULT, wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM)
+
+
+class WNDCLASSW(ctypes.Structure):
+    _fields_ = [("style", wintypes.UINT), ("lpfnWndProc", WNDPROC), ("cbClsExtra", ctypes.c_int),
+                ("cbWndExtra", ctypes.c_int), ("hInstance", wintypes.HINSTANCE), ("hIcon", wintypes.HICON),
+                ("hCursor", wintypes.HANDLE), ("hbrBackground", wintypes.HBRUSH), ("lpszMenuName", wintypes.LPCWSTR),
+                ("lpszClassName", wintypes.LPCWSTR)]
+
+
+def run_shutdown_helper(command):
+    """Stay invisible in the session; on logoff/shutdown run ``command`` before FC2 quits. Blocks until logoff."""
+    user32, kernel32 = ctypes.windll.user32, ctypes.windll.kernel32
+    user32.DefWindowProcW.argtypes = [wintypes.HWND, wintypes.UINT, wintypes.WPARAM, wintypes.LPARAM]
+    user32.DefWindowProcW.restype = LRESULT
+    user32.CreateWindowExW.restype = wintypes.HWND
+    user32.ShutdownBlockReasonCreate.argtypes = [wintypes.HWND, wintypes.LPCWSTR]
+    if not kernel32.SetProcessShutdownParameters(SHUTDOWN_PRIORITY, 0):
+        log("WARNING: SetProcessShutdownParameters failed ({}).".format(ctypes.GetLastError()))
+    state = {"done": False}
+
+    def on_end_session():
+        if state["done"]:
+            return
+        state["done"] = True
+        log("Session ends: running {}".format(subprocess.list2cmdline(command)))
+        user32.ShutdownBlockReasonCreate(hwnd, "Switching the Focusrite interface to standalone ...")
+        started = time.monotonic()
+        try:
+            result = subprocess.run(command, cwd=os.path.dirname(command[0]) or None, env=clean_child_environment(),
+                                    timeout=SHUTDOWN_COMMAND_TIMEOUT,
+                                    creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0x08000000))
+            log("Shutdown command finished with exit code {} after {:.1f} s.".format(
+                result.returncode, time.monotonic() - started))
+        except Exception as e:  # never keep Windows from shutting down
+            log("ERROR: shutdown command failed: {}".format(e))
+        finally:
+            user32.ShutdownBlockReasonDestroy(hwnd)
+
+    def window_proc(hwnd_, message, wparam, lparam):
+        if message == WM_QUERYENDSESSION:
+            on_end_session()
+            return 1  # allow the logoff/shutdown
+        if message == WM_ENDSESSION:
+            if wparam:
+                on_end_session()
+                user32.PostQuitMessage(0)
+            else:
+                state["done"] = False  # cancelled: switch again next time
+            return 0
+        if message == WM_CLOSE:
+            return 0  # ignore close requests (e.g. task manager "end task" uses a different path)
+        if message == WM_DESTROY:
+            user32.PostQuitMessage(0)
+            return 0
+        return user32.DefWindowProcW(hwnd_, message, wparam, lparam)
+
+    proc = WNDPROC(window_proc)  # keep a reference
+    instance = kernel32.GetModuleHandleW(None)
+    window_class = WNDCLASSW(lpfnWndProc=proc, hInstance=instance, lpszClassName="FocusriteToolsShutdownHelper")
+    user32.RegisterClassW(ctypes.byref(window_class))
+    # A hidden top-level window (message-only windows do not get WM_QUERYENDSESSION).
+    hwnd = user32.CreateWindowExW(0, window_class.lpszClassName, "focusrite-tools shutdown helper", 0,
+                                  0, 0, 0, 0, None, None, instance, None)
+    if not hwnd:
+        log("ERROR: could not create the helper window ({}).".format(ctypes.GetLastError()))
+        return 1
+    log("Shutdown helper active (priority 0x{:X}), command: {}".format(SHUTDOWN_PRIORITY,
+                                                                      subprocess.list2cmdline(command)))
+    message = wintypes.MSG()
+    while user32.GetMessageW(ctypes.byref(message), None, 0, 0) > 0:
+        user32.TranslateMessage(ctypes.byref(message))
+        user32.DispatchMessageW(ctypes.byref(message))
+    return 0
 
 
 def start(exe, timeout):
@@ -194,12 +295,33 @@ def main(argv=None):
     parser.add_argument("command", nargs="?", default="start", choices=["start", "show", "hide"])
     parser.add_argument("--exe", help="path to Focusrite Control 2.exe")
     parser.add_argument("--timeout", type=int, default=60)
+    parser.add_argument("--on-shutdown", help="command to run at logoff/shutdown (default: switcher standalone)")
+    parser.add_argument("--no-resident", action="store_true", help="exit after hiding the window (no shutdown helper)")
     args = parser.parse_args(argv)
     if os.name != "nt":
         print("This tool only works on Windows.")
         return 1
     if args.command == "start":
-        return start(args.exe, args.timeout)
+        status = start(args.exe, args.timeout)
+        if args.no_resident:
+            return status
+        import shlex
+        command = shlex.split(args.on_shutdown, posix=False) if args.on_shutdown else DEFAULT_SHUTDOWN_COMMAND
+        command = [c.strip('"') for c in command]
+        if not os.path.exists(command[0]):
+            log("No shutdown helper: {} not found.".format(command[0]))
+            return status
+        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        mutex = kernel32.CreateMutexW(None, False, MUTEX_NAME)
+        if ctypes.get_last_error() == 183:  # ERROR_ALREADY_EXISTS: another launcher is the helper already
+            log("Shutdown helper already running in this session.")
+            return status
+        if getattr(sys, "_MEIPASS", None):
+            ctypes.windll.kernel32.SetDllDirectoryW(None)  # children must not load DLLs from our _MEI folder
+        try:
+            return run_shutdown_helper(command)
+        finally:
+            ctypes.windll.kernel32.CloseHandle(mutex)
     pids = fc2_process_ids()
     if not pids:
         log("Focusrite Control 2 is not running.")

@@ -255,8 +255,9 @@ def uninstall_launcher():
 
 
 def install_launcher_autostart():
-    register_task(TASK_LAUNCHER, "focusrite-tools: start Focusrite Control 2 at logon without a visible window.",
-                  LAUNCHER_EXE, "start", 9, time_limit="PT5M")
+    register_task(TASK_LAUNCHER, "focusrite-tools: start Focusrite Control 2 at logon without a visible window and "
+                  "switch the Scarlett to 'standalone' at logoff/shutdown (shutdown helper).",
+                  LAUNCHER_EXE, "start", 9, time_limit="PT0S")  # stays running as shutdown helper: no time limit
 
 
 def install_switcher():
