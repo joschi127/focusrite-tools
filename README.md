@@ -17,6 +17,73 @@ seamlessly handle transitions between active PC usage and standalone operations.
 All profile changes are automatically persisted to the hardware at all times by the Focusrite Control Server —
 there is no separate "save to hardware" step required.
 
+#### Backends
+
+The switcher talks either to the legacy Focusrite Control 3.x or to Focusrite Control 2. Choose the backend in
+`config.yml` next to `focusrite_switcher.py` / the exe (only the keys you change; defaults in `config.default.yml`):
+
+- `backend: legacy` (default, unchanged from 1.0.0): Focusrite Control Server, XML API. Profiles in `profiles` as XML
+  `<set>` commands (routing presets).
+- `backend: fc2`: Focusrite Control 2 (AES70, `tools/lib/fc2_client.py`). FC2 has no presets, so the profiles in
+  `profiles_fc2` are maps of object role path -> value, set in one batch and read back to verify (mismatches go to
+  `error.log`). The defaults mirror the legacy presets for the Scarlett 18i8 (2nd Gen):
+  - `computer` ("System Playback"): outputs 1–6 (monitor, headphones 1 and 2) on Mix A, Mix A plays Playback 1/2 at
+    0 dB, Analogue 1–8 at -128 dB (off).
+  - `standalone` ("8 Channel Analogue"): outputs 1–6 on Mix A, Mix A plays Analogue 1–8 and Playback 1/2 at 0 dB.
+
+Example `config.yml` for Focusrite Control 2:
+
+    backend: fc2
+    fc2:
+        identity_file: null   # null = fc2_identity.json next to config.yml (the folder of the exe)
+        host: null            # null = mDNS; IP or host name = direct (e.g. 127.0.0.1), see below
+        wait_seconds: 60      # retry discovery and connection this long (FC2 may still be starting at logon)
+    profiles_fc2:
+        computer:             # replaces the default profile "computer" completely
+            Outputs/1/RoutedSource: Mix A       # switch by position name (None, Mix A ... Mix E) or number
+            Mixes/0/Channels/8/Gain: 0          # gain in dB, -128 = off
+            Mixes/0/Channels/8/Mute: false      # true = muted
+
+Object paths: `docs/focusrite_control_2_api/scarlett-18i8-2nd-gen-tree.txt`, or list them with
+`tools/inspect/fc2_inspect.py tree`. FC2 only runs while its app is open in the user session (no service).
+
+FC2 announces its ports and public key only via mDNS (it does not answer unicast queries). After pairing or any
+successful mDNS discovery they are stored in the identity file (`server`). With `host` set (IP or host name, e.g.
+`127.0.0.1` on the same computer or a fixed IP for remote use) the switcher then connects directly without mDNS;
+if the stored secure port is closed (FC2 picked other ports after a restart) it falls back to mDNS. Using
+`127.0.0.1` locally also avoids the Windows firewall prompt caused by the mDNS socket.
+
+#### Pairing with Focusrite Control 2
+
+With `backend: fc2` the switcher has to be paired once, with Focusrite Control 2 open:
+
+        focusrite_switcher.exe pair              (or: python focusrite_switcher.py pair)
+
+1. The switcher creates its key pair in `fc2_identity.json` (if missing) and sends an approval request with the
+   client name `focusrite-tools-<computer name>`. Approve it in Focusrite Control 2.
+2. Focusrite Control 2 then shows a QR code. If Pillow and zxing-cpp are installed (optional,
+   `pip install pillow zxing-cpp`), the switcher reads it from a screenshot; otherwise it asks for the content (hex
+   string; decode the QR code e.g. with a phone). The last step can be repeated with `pair --qr <hex>`.
+
+The key pair is stored next to `config.yml` (the folder of the exe), not per user: the logon task runs as the user,
+the shutdown task as SYSTEM, and both need the same identity. In `%ProgramFiles%` this means pairing needs an
+administrator prompt and every local user can read the key pair. Without the identity file, or if Focusrite Control
+2 answers HTTP 404 (not paired), the switcher logs a warning to `error.log`, shows a message box on Windows and exits
+without creating a key pair.
+
+#### Command line
+
+        focusrite_switcher.py [profile] [--dry-run] [--config FILE] [--backend legacy|fc2] [--identity FILE] [--host IP]
+        focusrite_switcher.py pair [--qr HEX]
+
+`--dry-run` (or `DRY_RUN=1`) changes nothing: with `fc2` it connects, validates all paths and switch positions, reads
+the current values and prints `current -> profile` per value; with `legacy` it only lists the commands.
+
+Tested on Linux against Focusrite Control 2 1.1250 (Scarlett 18i8 2nd Gen, FC2 on another computer): dry run of both
+default profiles, error paths (missing identity file, FC2 not reachable, unknown position, read-only object).
+Verified on Windows (2026-12-25): writing profiles, pairing, the exe build, the scheduled tasks incl. a reboot test.
+Not tested: reading the QR code from the screen (optional Pillow/zxing-cpp).
+
 ## Compatibility
 
 The tools talk to the **Focusrite Control Server** (Windows service `Focusrite Control Server`, `ControlServer.exe`)
@@ -51,12 +118,15 @@ identify themselves the same way:
 
 - **Name** (shown in Focusrite Control): `focusrite-tools-<computer name>`, e.g. `focusrite-tools-audioboy`. The
   computer name is lowercased, reduced to `a-z` and `0-9` (no spaces, hyphens or other characters) and cut to 15
-  characters. The switcher accepts an override in `config.yml` (`network.client_name`).
+  characters. The switcher accepts an override in `config.yml` (`network.client_name`). The rule lives in
+  `tools/lib/client_identity.py`.
 - **Key** (`client-key`, the approval is bound to it): random 8 digits, generated on first use and stored by the
   tool. The switcher stores it in `config.yml` (`network.client_key`), `send_test` uses the environment variable
   `FOCUSRITE_CLIENT_KEY` or `tools/send_test/client_key.txt`. The key is never derived from the name, as anyone on
   the network could compute it and pose as an approved client. If the stored key is lost, a new one is generated
   and the client has to be approved again.
+- **Focusrite Control 2** identifies a client by an X25519 key pair instead of the key (see "Pairing with Focusrite
+  Control 2" above for the switcher; `fc2_inspect.py` stores its key pair per user).
 
 ---
 
@@ -65,61 +135,63 @@ identify themselves the same way:
 - `docs/` - Project documentation.
   - `focusrite_control_api/` - Documentation of the Focusrite Control Server XML API.
 - `tools/` - Contains individual Focusrite utilities.
+  - `lib/` - Modules shared by the tools.
+    - `fc2_client.py` - Client for Focusrite Control 2 (AES70): discovery, pairing, read/write by role path.
+    - `focusrite_client.py` - Client for the Focusrite Control Server (legacy Focusrite Control 3.x, XML API).
+    - `client_identity.py` - Client name `focusrite-tools-<computer name>` and legacy client key.
+  - `installer_windows/installer_windows.py` - Installer for all Windows components (GUI and command line).
+  - `fc2_launcher/fc2_headless_launcher.py` - Starts Focusrite Control 2 without a visible window (logon).
+  - `inspect/fc2_inspect.py` - Command line tool for Focusrite Control 2: `discover`, `pair`, `tree`, `get`, `set`.
+  - `fc2_prototype/` - Node.js prototype the Python client was derived from.
   - `send_test/` - Tool for testing communication with Focusrite Control Server.
     - `focusrite_send_test.py` - Minimal script to send XML commands to the server.
   - `switcher/` - The Focusrite Switcher tool.
-    - `focusrite_switcher.py` - Core automation script.
-    - `focusrite_client.py` - Focusrite Control Server API communication module.
-    - `install.py` - Automated installer script for Windows deployment.
+    - `focusrite_switcher.py` - Core automation script (command line, legacy backend).
+    - `switcher_config.py`, `fc2_backend.py`, `fc2_pairing.py` - Configuration, Focusrite Control 2 backend, pairing.
+    - `config.default.yml` - Default configuration and profiles.
 - `requirements.txt` - Project dependencies.
+- `tests/` - Hardware-free unit tests (`python -m unittest discover tests`).
 - `README.md` - This instruction file.
 
 ---
 
-## ?? Installation & Deployment
-(For Switcher tool)
+## Installation on Windows
 
-Because Windows safeguards system directories (`C:\Program Files`) and requires elevated permissions for the Task
-Scheduler API, you must run the installation locally via an Administrator terminal.
+One installer for all Windows components: `tools/installer_windows/installer_windows.py`. It builds the executables
+on the target computer (PyInstaller), so Python and the packages from `requirements.txt` are needed there. Clone or
+copy the repository to a **local** drive (not a network share).
 
-### 1. Move Files to a Local Directory
-If you downloaded or cloned this repository onto a network share or network drive, **copy the entire folder to a local
-hard drive first** (e.g. into `C:\Users\username\Downloads\focusrite-tools`). Windows security parameters prevent
-execution directly from UNC network locations.
-
-### 2. Open an Elevated Command Prompt
-1. Press the **Windows Key** on your keyboard.
-2. Type `cmd` into the search bar.
-3. Right-click on **Command Prompt** and select **"Run as Administrator"**.
-
-### 3. Install Prerequisites & Run Installer
-Navigate to your local folder inside the terminal window, set up a virtual environment, install the required packages,
-and execute the setup script (replace the path in the first command with your actual local directory path):
-
-        cd /d "C:\Program Files\Focusrite\Focusrite Control\Server"
-        AddFirewallException.cmd
-        AddFirewallException.cmd
-        :: restart might be needed
-        
-        cd /d "C:\Users\username\Downloads\focusrite-tools\tools\switcher"
+        cd /d %USERPROFILE%\Work\privat\focusrite-tools
         python -m venv .venv
-        .venv\Scripts\activate
-        pip install -r ../../requirements.txt
-        python install.py
+        .venv\Scripts\pip install -r requirements.txt
+        .venv\Scripts\python tools\installer_windows\installer_windows.py
 
-### 4. Post-Installation Verification
-Open a standard Command Prompt window and execute the following command to manually trigger your new startup task:
+Without parameters a small window opens with one checkbox per component (pre-selected: what is installed); checked
+components are installed or updated, unchecked ones uninstalled. It asks for administrator rights itself.
 
-        schtasks /run /tn "Focusrite_Switcher_Startup"
+| Component | What it sets up |
+|---|---|
+| `launcher` | `fc2_headless_launcher.exe` in `%ProgramFiles%\Focusrite Tools` |
+| `launcher-autostart` | logon task: start Focusrite Control 2 without a visible window |
+| `launcher-shortcuts` | shortcuts "Focusrite Control 2 - Show Window / Hide Window" |
+| `switcher` | `focusrite_switcher.exe`, `focusrite_switcher_noconsole.exe`, `config.default.yml` |
+| `switcher-autostart` | logon task: profile `computer` (waits for Focusrite Control 2) |
+| `switcher-shutdown` | task on shutdown (System event 1074, as SYSTEM): profile `standalone`, best effort |
+| `switcher-shortcuts` | shortcuts "Focusrite - Switch to Computer Mode / Standalone Mode" |
+| `notifier-off` | optional: removes the autostart of the Focusrite Notifier (tray icon of the driver package, not needed for audio); uninstall restores it from a backup |
 
-The installer also creates:
+Command line (for scripts and remote use, `--yes` skips the final "Press Enter"):
 
-- **Desktop & Start Menu shortcuts** — "Focusrite - Switch to Computer Mode" and
-  "Focusrite - Switch to Standalone Mode" for quick manual profile switching at any time.
-- **Shutdown task** (`Focusrite_Switcher_Shutdown`) — automatically switches to the standalone profile
-  when Windows shuts down or restarts (triggered by System Event 1074). This task is best-effort: if the
-  Focusrite Control Server stops before the task completes, use the desktop shortcut to switch manually
-  before shutting down.
+        installer_windows.py --list
+        installer_windows.py --install all --switcher-backend fc2 --yes
+        installer_windows.py --uninstall switcher-shutdown --yes
+        installer_windows.py --uninstall-all --yes
+        installer_windows.py --pair [--qr <hex>]
+
+The installer also removes what the version-1 installer created (`%ProgramFiles%\Focusrite Switcher`, tasks
+`Focusrite_Switcher_Startup` / `_Shutdown`) and takes over its `config.yml`. `config.yml`, `fc2_identity.json` and
+`error.log` stay in place on uninstall. With the legacy backend, the Focusrite Control Server needs a firewall
+exception for clients on the network (`AddFirewallException.cmd` in its `Server` folder).
 
 ---
 

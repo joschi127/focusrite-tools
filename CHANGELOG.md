@@ -7,6 +7,60 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-25
+
+Support for Focusrite Control 2 (AES70) next to the legacy Focusrite Control 3.x, one Windows installer for all
+components. Verified on Windows 11 with Focusrite Control 2 1.1250, driver 4.150 and a Scarlett 18i8 (2nd Gen):
+pairing, profiles via exe and shortcuts, logon tasks, and a reboot test (shutdown task set `standalone`, logged by
+SYSTEM, the interface kept it over the reboot; logon set `computer` with Focusrite Control 2 started hidden).
+
+### Added
+- Switcher activity log `%ProgramData%\focusrite-tools\switcher.log` (every switch with user, e.g. `AUDIOBOY$`
+  for the shutdown task); the installer creates the folder writable for users.
+- Installer component `notifier-off` (optional): disables the autostart of the Focusrite Notifier (tray icon of the
+  Focusrite driver package) and stops it; uninstalling the component restores the autostart entry from a backup
+  (`focusrite_notifier_autostart.txt`). Not applied in the reference setup. The notifier opens no network port, so it cannot
+  replace Focusrite Control 2 for the client (checked with driver 4.150).
+- FC2 client and switcher: direct connection by IP or host name without mDNS (`find_server()`, `fc2.host`,
+  `--host`). Ports and public key of FC2 are stored in the identity file after pairing or any mDNS discovery;
+  falls back to mDNS if the stored port is closed. Verified: direct connection by IP in 0.03 s.
+- Windows installer for all components (`tools/installer_windows/installer_windows.py`): FC2 headless launcher and
+  switcher with their logon/shutdown tasks and shortcuts as separate components; install, update and uninstall
+  single components or all; small window with checkboxes or command line (`--list`, `--install`, `--uninstall`,
+  `--uninstall-all`, `--switcher-backend`, `--pair`). Installs to `%ProgramFiles%\Focusrite Tools` and removes the
+  version-1 installation. Replaces `tools/switcher/install.py`.
+- FC2 headless launcher (`tools/fc2_launcher/fc2_headless_launcher.py`): starts Focusrite Control 2 at logon and
+  hides its window (FC2 has no service or tray mode), `show` / `hide` commands.
+- Switcher backend selection (`backend: legacy | fc2` in `config.yml`, default `legacy`, existing `config.yml` files
+  keep working). With `fc2` the switcher talks to Focusrite Control 2: profiles in `profiles_fc2` as maps of role
+  path -> value (defaults `computer` / `standalone` equivalent to the legacy presets "System Playback" / "8 Channel
+  Analogue" on Mix A), set in one batch and read back (mismatches logged to `error.log`); discovery and connection
+  are retried for `fc2.wait_seconds` (default 60). The key pair is stored in `fc2_identity.json` next to
+  `config.yml`/the exe (shared by the logon task as user and the shutdown task as SYSTEM) and is only created by
+  `focusrite_switcher pair` (approval in FC2, then QR code content via `--qr <hex>`, prompt or optional screenshot
+  reading with Pillow + zxing-cpp); if it is missing or FC2 answers HTTP 404 the switcher shows a warning to pair.
+  New options `--dry-run` / `DRY_RUN=1`, `--config`, `--backend`, `--identity`, `--host`. Dry run of both profiles
+  verified against FC2 1.1250 (Scarlett 18i8 2nd Gen); later verified on Windows (see
+  2.0.0 above); reading the QR code from the screen is not tested.
+- Unit tests for the switcher configuration, the FC2 backend logic (fake client) and the client identity rule.
+- Python client for Focusrite Control 2 (`tools/lib/fc2_client.py`): mDNS discovery (zeroconf), pairing, encrypted
+  AES70 session (PyNaCl, websockets), own OCP.1 encoding, objects by role path with lazy loading, batched reads and
+  writes (`get_many` / `set_many`, switch positions by name). Client name `focusrite-tools-<computer name>`, key pair
+  stored per user (`%APPDATA%` or `~/.config/focusrite-tools/fc2_identity.json`).
+- Command line tool `tools/inspect/fc2_inspect.py` (`discover`, `pair`, `tree`, `get`, `set`) and hardware-free unit
+  tests in `tests/`. Verified against FC2 1.1250 with a Scarlett 18i8 (2nd Gen): full tree with values in 1.4 s,
+  gain, pan, mute, instrument and output routing written and restored.
+- Focusrite Control 2 prototype (`tools/fc2_prototype/`, Node.js): mDNS discovery, pairing (approval + QR code),
+  encrypted AES70 session, object tree dump and write test. Verified with FC2 1.1250 and a Scarlett 18i8 (2nd Gen):
+  mixes (gain, pan, mute, solo), output routing (`None` / `Mix A–E`), input pad and instrument are readable and
+  writable. Documented in `docs/focusrite_control_2_api/` incl. the full object tree.
+
+### Changed
+- `focusrite_client.py` moved from `tools/switcher/` to `tools/lib/`; the client name rule and the legacy key
+  generator are shared in `tools/lib/client_identity.py` (behaviour unchanged). The switcher imports from `tools/lib`;
+  `install.py` passes `--paths ../lib` to PyInstaller and collects PyNaCl, websockets and zeroconf if installed.
+- `fc2_client`: `Fc2Identity.load()` / `create()`, `Fc2NotPairedError` for HTTP 404.
+
 ## [1.0.0] - 2026-12-25
 
 ### Documentation
@@ -60,6 +114,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   flash or save step exists or is needed.
 
 ### Fixed
+- FC2 headless launcher: start Focusrite Control 2 detached, without the one-file bootloader's DLL directory and
+  environment; before, FC2 locked the launcher's temporary `_MEI` folder and the launcher hung on a "Failed to
+  remove temporary directory" warning. Verified on audioboy, including a reboot: shutdown task (profile
+  `standalone`) ran 1 s after event 1074 with result 0, at logon FC2 started hidden and profile `computer` was set.
+- Windows installer: bundle `_cffi_backend` (needed by PyNaCl, the switcher exe failed to start without it), quieter
+  PyInstaller output, and keep the new desktop shortcuts when cleaning up the version-1 installation.
 - Fixed `focusrite_switcher.py` failing with `[Errno 32] Broken pipe` on the second `<set>` command whenever
   the first command triggers a routing-profile change (e.g. `<item id="6" value="8 Channel Analogue"/>`).
   Root cause: `FocusriteClient.subscribe()` called `_drain()` after sending `<device-subscribe>`, which read the

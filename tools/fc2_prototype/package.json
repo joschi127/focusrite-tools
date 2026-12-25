@@ -1,0 +1,14 @@
+{
+  "name": "focusrite-tools-fc2-prototype",
+  "private": true,
+  "description": "Prototype for Focusrite Control 2 (AES70) access, basis for the Python fc2_client",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "aes70": "^2.0.23",
+    "libsodium-wrappers": "^0.8.4",
+    "multicast-dns": "^7.2.5",
+    "ws": "^8.23.4"
+  }
+}
