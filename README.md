@@ -65,6 +65,9 @@ identify themselves the same way:
 - `docs/` - Project documentation.
   - `focusrite_control_api/` - Documentation of the Focusrite Control Server XML API.
 - `tools/` - Contains individual Focusrite utilities.
+  - `lib/fc2_client.py` - Client for Focusrite Control 2 (AES70): discovery, pairing, read/write by role path.
+  - `inspect/fc2_inspect.py` - Command line tool for Focusrite Control 2: `discover`, `pair`, `tree`, `get`, `set`.
+  - `fc2_prototype/` - Node.js prototype the Python client was derived from.
   - `send_test/` - Tool for testing communication with Focusrite Control Server.
     - `focusrite_send_test.py` - Minimal script to send XML commands to the server.
   - `switcher/` - The Focusrite Switcher tool.
@@ -72,6 +75,7 @@ identify themselves the same way:
     - `focusrite_client.py` - Focusrite Control Server API communication module.
     - `install.py` - Automated installer script for Windows deployment.
 - `requirements.txt` - Project dependencies.
+- `tests/` - Hardware-free unit tests (`python -m unittest discover tests`).
 - `README.md` - This instruction file.
 
 ---

@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- Python client for Focusrite Control 2 (`tools/lib/fc2_client.py`): mDNS discovery (zeroconf), pairing, encrypted
+  AES70 session (PyNaCl, websockets), own OCP.1 encoding, objects by role path with lazy loading, batched reads and
+  writes (`get_many` / `set_many`, switch positions by name). Client name `focusrite-tools-<computer name>`, key pair
+  stored per user (`%APPDATA%` or `~/.config/focusrite-tools/fc2_identity.json`).
+- Command line tool `tools/inspect/fc2_inspect.py` (`discover`, `pair`, `tree`, `get`, `set`) and hardware-free unit
+  tests in `tests/`. Verified against FC2 1.1250 with a Scarlett 18i8 (2nd Gen): full tree with values in 1.4 s,
+  gain, pan, mute, instrument and output routing written and restored. Pairing with the Python client is not tested
+  yet (the test client was paired with the prototype).
 - Focusrite Control 2 prototype (`tools/fc2_prototype/`, Node.js): mDNS discovery, pairing (approval + QR code),
   encrypted AES70 session, object tree dump and write test. Verified with FC2 1.1250 and a Scarlett 18i8 (2nd Gen):
   mixes (gain, pan, mute, solo), output routing (`None` / `Mix A–E`), input pad and instrument are readable and

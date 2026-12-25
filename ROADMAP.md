@@ -18,12 +18,14 @@
 Decision (2026-12-25): stays in this repository. A new `fc2_client` is added next to the legacy client, the tools on
 top (switcher, installer, config, client identity, docs) are shared.
 
-- [x] Prototype on a branch `feature/fc2-client` (Node.js, `tools/fc2_prototype/`): mDNS discovery (`_ocaws._tcp`), pairing (X25519 key
+- [x] Prototype on a branch `feature/fc2-client` (Node.js, `tools/fc2_prototype/`): mDNS discovery (`_ocaws._tcp`),
+  pairing (X25519 key
   pair, approval in FC2, QR payload), encrypted WebSocket (libsodium secretstream), AES70 object tree listing.
 - [x] Check with a Scarlett 18i8 (2nd Gen) which controls FC2 exposes (mixes, routing, input mode, presets). If they
   are not sufficient, stay with version 1 and document the result. Result (2026-12-25): sufficient, mixes, routing
   (`None` / `Mix A–E`) and input pad/instrument are writable; no presets. See `docs/focusrite_control_2_api/`.
-- [ ] Shared `tools/lib/` (`focusrite_client.py`, `fc2_client.py`, client identity), new read-only `tools/inspect/`.
+- [x] Python `tools/lib/fc2_client.py` and `tools/inspect/fc2_inspect.py` (2026-12-25).
+- [ ] Move `focusrite_client.py` and the client identity helpers to `tools/lib/` (shared by switcher and tools).
 - [ ] Switcher with selectable backend (`legacy` / `fc2`), profiles as named values instead of item ids; for FC2
   start the app at logon and hide its window (no service, no tray mode in FC2).
 - [ ] Release `2.0.0` (config format change).

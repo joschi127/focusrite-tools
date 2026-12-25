@@ -106,6 +106,23 @@ Set, read back on the same session and restored, visible in the FC2 UI at once:
 | `Outputs/7/RoutedSource` (S/PDIF 1) | 0 (`None`) | 1 (`Mix A`) | 0 |
 
 
+## Python client
+
+`tools/lib/fc2_client.py` implements this document (PyNaCl, websockets, zeroconf, own OCP.1 encoding). Objects are
+addressed by role path and loaded lazily along the path; reads and writes of several objects go out in one message.
+
+        python tools/inspect/fc2_inspect.py discover
+        python tools/inspect/fc2_inspect.py pair                 # then: pair --qr <hex content of the QR code>
+        python tools/inspect/fc2_inspect.py tree --values --out tree.txt
+        python tools/inspect/fc2_inspect.py get Outputs/1/RoutedSource Mixes/0/Channels/8/Gain
+        python tools/inspect/fc2_inspect.py set Outputs/7/RoutedSource "Mix A" Mixes/0/Channels/2/Gain -10
+
+Values: gain and pan as numbers, mute `true` = muted, switches as position number or name. The key pair is stored per
+user in `%APPDATA%\focusrite-tools\fc2_identity.json` or `~/.config/focusrite-tools/fc2_identity.json`
+(override with `--identity` or `FOCUSRITE_FC2_IDENTITY`); the JSON format is the same as the prototype's
+`identity.json`.
+
+
 ## Prototype
 
 `tools/fc2_prototype/` (Node.js ≥ 20, `npm install` in that folder):
@@ -116,5 +133,3 @@ Set, read back on the same session and restored, visible in the FC2 UI at once:
 - `node tree.mjs`: dump the object tree to `tree.txt` (read-only)
 - `node writetest.mjs`: the write test above (changes values and restores them)
 
-The planned Python `fc2_client` follows this document (PyNaCl for libsodium, `zeroconf` for mDNS, own OCP.1
-encoding), see [ROADMAP](../../ROADMAP.md).
