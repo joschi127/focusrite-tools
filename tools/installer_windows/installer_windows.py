@@ -13,6 +13,8 @@ Components:
     switcher-autostart   logon task: switch to profile "computer"
     switcher-shutdown    shutdown task (System event 1074, runs as SYSTEM): switch to profile "standalone"
     switcher-shortcuts   Start Menu + Desktop shortcuts "Focusrite - Switch to Computer / Standalone Mode"
+    switcher-shutdown-shortcut  Desktop + Start Menu shortcut "Focusrite - Shut Down (Standalone Mode)" with a red
+                         power icon: switch to 'standalone', wait 3 s, shut Windows down (reliable at power-off)
     notifier-off         disable the autostart of the Focusrite Notifier (tray icon of the Focusrite driver package;
                          not needed for audio, its menu only knows the legacy Focusrite Control); uninstall restores it
 
@@ -69,6 +71,9 @@ LAUNCHER_SHORTCUTS = [
     ("Focusrite Control 2 - Show Window", LAUNCHER_EXE, "show", "Show the hidden Focusrite Control 2 window."),
     ("Focusrite Control 2 - Hide Window", LAUNCHER_EXE, "hide", "Hide the Focusrite Control 2 window (keeps running)."),
 ]
+POWER_ICON = os.path.join(TARGET_DIR, "power.ico")
+SHUTDOWN_SHORTCUT = ("Focusrite - Shut Down (Standalone Mode)", SWITCHER_EXE_NOCONSOLE, "shutdown",
+                     "Switch the Focusrite Scarlett to 'standalone' and shut Windows down.")
 SWITCHER_SHORTCUTS = [
     ("Focusrite - Switch to Computer Mode", SWITCHER_EXE_NOCONSOLE, "computer",
      "Switch the Focusrite Scarlett to the 'computer' profile."),
@@ -176,7 +181,7 @@ def shortcut_folders():
     return [START_MENU_DIR, desktop]
 
 
-def create_shortcuts(shortcuts):
+def create_shortcuts(shortcuts, icon=None):
     import win32com.client
     shell = win32com.client.Dispatch("WScript.Shell")
     os.makedirs(START_MENU_DIR, exist_ok=True)
@@ -187,6 +192,8 @@ def create_shortcuts(shortcuts):
             link.Arguments = arguments
             link.WorkingDirectory = os.path.dirname(exe)
             link.Description = description
+            if icon:
+                link.IconLocation = icon + ",0"
             link.Save()
     log(" -> shortcuts created: {}".format(", ".join(s[0] for s in shortcuts)))
 
@@ -281,7 +288,7 @@ def create_log_dir():
 
 
 def uninstall_switcher():
-    for name in SWITCHER_FILES:
+    for name in SWITCHER_FILES + ["power.ico"]:
         path = os.path.join(TARGET_DIR, name)
         if os.path.exists(path):
             os.remove(path)
@@ -380,6 +387,11 @@ def uninstall_notifier_off():
         os.remove(NOTIFIER_BACKUP)
 
 
+def install_shutdown_shortcut():
+    copy_to_target(os.path.join(TOOLS_DIR, "installer_windows", "icons", "power.ico"))
+    create_shortcuts([SHUTDOWN_SHORTCUT], icon=POWER_ICON)
+
+
 COMPONENTS = {
     # name: (label, base component, is_installed, install, uninstall)
     "launcher": ("FC2 headless launcher", None,
@@ -401,6 +413,9 @@ COMPONENTS = {
     "switcher-shortcuts": ("  shortcuts: computer / standalone profile", "switcher",
                            lambda: shortcuts_exist(SWITCHER_SHORTCUTS), lambda: create_shortcuts(SWITCHER_SHORTCUTS),
                            lambda: remove_shortcuts([s[0] for s in SWITCHER_SHORTCUTS])),
+    "switcher-shutdown-shortcut": ("  shortcut: shut down (standalone mode), red power icon", "switcher",
+                                   lambda: shortcuts_exist([SHUTDOWN_SHORTCUT]), install_shutdown_shortcut,
+                                   lambda: remove_shortcuts([SHUTDOWN_SHORTCUT[0]])),
     "notifier-off": ("Disable Focusrite Notifier autostart (driver tray icon)", None,
                      notifier_off_installed, install_notifier_off, uninstall_notifier_off),
 }

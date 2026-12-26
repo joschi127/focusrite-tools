@@ -314,7 +314,8 @@ def env_flag(name):
 def parse_args(argv):
     parser = argparse.ArgumentParser(description="Switch Focusrite Scarlett routing profiles.")
     parser.add_argument("profile", nargs="?", default="computer",
-                        help="profile name (default: computer), or 'pair' to pair with Focusrite Control 2")
+                        help="profile name (default: computer), 'pair' to pair with Focusrite Control 2, or 'shutdown' to "
+                             "switch to 'standalone', wait and shut Windows down")
     parser.add_argument("--dry-run", action="store_true", default=env_flag("DRY_RUN"),
                         help="print what would be set, change nothing (also: DRY_RUN=1)")
     parser.add_argument("--config", default=CONFIG_FILE_PATH, help="config.yml (default: next to the script/exe)")
@@ -324,6 +325,34 @@ def parse_args(argv):
     parser.add_argument("--host", help="fc2: IPv4 address of the computer running Focusrite Control 2")
     parser.add_argument("--qr", help="pair: hex content of the QR code shown by Focusrite Control 2")
     return parser.parse_args(argv)
+
+
+def shutdown_with_standalone(config, loaded_config, config_path, config_dir, backend, args):
+    """Shortcut "Shut Down (Standalone Mode)": switch to 'standalone' while everything still runs normally, wait a few
+    seconds so Focusrite Control sends the values to the interface, then shut Windows down.
+
+    Needed because at power-off Windows removes the Scarlett about 1 s after the shutdown starts, and Focusrite
+    Control 2 does not always get the values to the device in that time (audioboy 2026-12-26: values confirmed by FC2,
+    interface stayed silent). Shuts down in any case; a failed switch is logged (and shown as a message box).
+    """
+    delay = float((config.get("shutdown") or {}).get("delay_seconds", 3))
+    write_activity("INFO", f"Shutdown shortcut: switching to 'standalone', then shutting down after {delay:g} s.")
+    try:
+        if backend == "fc2":
+            switch_to_profile_fc2(config, config_dir, "standalone", False, args.identity, args.host)
+        else:
+            switch_to_profile_legacy(config, loaded_config, config_path, "standalone", False)
+    except SystemExit:
+        pass  # error already logged by the switch functions
+    except Exception as e:
+        write_log("ERROR", f"Shutdown shortcut: switching failed: {e}")
+    time.sleep(delay)
+    if args.dry_run:
+        print("DRY RUN: would run 'shutdown /s /t 0' now.")
+        return 0
+    import subprocess
+    subprocess.run(["shutdown", "/s", "/t", "0"], creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    return 0
 
 
 def main(argv=None):
@@ -336,6 +365,8 @@ def main(argv=None):
     except ConfigError as e:
         log_error_and_exit(str(e))
 
+    if args.profile == "shutdown":
+        return shutdown_with_standalone(config, loaded_config, config_path, config_dir, backend, args)
     if args.profile == "pair":
         if backend != "fc2":
             print("Note: pairing is only needed for the fc2 backend (config.yml: backend: fc2).")

@@ -20,6 +20,10 @@ profiles:
         - '<set devid="{{devid}}"><item id="6" value="System Playback"/></set>'
     standalone:
         - '<set devid="{{devid}}"><item id="6" value="8 Channel Analogue"/></set>'
+shutdown:
+    # Shortcut "Shut Down (Standalone Mode)" (focusrite_switcher.exe shutdown): wait this long after switching to
+    # 'standalone' before Windows shuts down, so Focusrite Control sends the values to the interface
+    delay_seconds: 3
 fc2:
     # Key pair of the switcher; null = fc2_identity.json next to config.yml (the folder of the exe). Shared by the
     # logon task (runs as the user) and the shutdown task (runs as SYSTEM), so it is not stored per user.

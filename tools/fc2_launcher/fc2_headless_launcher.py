@@ -181,6 +181,7 @@ def clean_child_environment():
 WM_DESTROY, WM_CLOSE, WM_QUERYENDSESSION, WM_ENDSESSION = 0x0002, 0x0010, 0x0011, 0x0016
 SHUTDOWN_PRIORITY = 0x3FF  # highest level for applications (0x100-0x3FF): asked first at logoff/shutdown
 SHUTDOWN_COMMAND_TIMEOUT = 15
+LOGOFF_FLUSH_SECONDS = 1.5  # give FC2 time to send the values to the interface before it is asked to end
 MUTEX_NAME = "Local\\FocusriteTools_FC2_Launcher"
 DEFAULT_SHUTDOWN_COMMAND = [os.path.join(APP_DIR, "focusrite_switcher_noconsole.exe"), "standalone"]
 
@@ -237,7 +238,9 @@ def make_inprocess_switch(app_dir, profile_name="standalone"):
         started = time.monotonic()
         client = fc2_backend.connect(identity, host or "127.0.0.1", 3, log=log)
         try:
-            mismatches = fc2_backend.apply_profile(client, profile, log=log)
+            # Not forced at logoff: FC2 knows the device state here (set by us at logon), and fewer device writes have
+            # a better chance before Windows removes the interface (audioboy 2026-12-25 18:20 worked unforced).
+            mismatches = fc2_backend.apply_profile(client, profile, log=log, force=False)
         finally:
             client.close()
         result = "set and verified" if not mismatches else "set with {} mismatches".format(len(mismatches))
@@ -272,6 +275,9 @@ def run_shutdown_helper(command, inprocess_switch=None):
             log("Session ends: switching in-process.")
             try:
                 inprocess_switch()
+                # Windows asks the applications one after the other (this helper first): while we wait, FC2 does not
+                # get its end-session message yet and can send the values to the interface.
+                time.sleep(LOGOFF_FLUSH_SECONDS)
             except Exception as e:  # never keep Windows from shutting down
                 log("ERROR: in-process switch failed: {}".format(e))
             finally:

@@ -7,7 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Shortcut "Focusrite - Shut Down (Standalone Mode)" (installer component `switcher-shutdown-shortcut`, red power
+  icon from `tools/installer_windows/icons/make_power_icon.py`): `focusrite_switcher.exe shutdown` switches to
+  `standalone`, waits `shutdown.delay_seconds` (3 s) and shuts Windows down. Reason: at power-off Windows removes the
+  Scarlett about 1 s after the shutdown starts; via the Start menu the values were confirmed by Focusrite Control 2
+  but did not reach the interface (audioboy 2026-12-26).
+
 ### Changed
+- Shutdown helper: at logoff not forced (fewer device writes) and waits 1.5 s after switching before Windows asks
+  Focusrite Control 2 to end, so it can send the values to the interface (to be verified with a Start-menu shutdown).
 - FC2 headless launcher stays resident as a shutdown helper: it is asked first at logoff/shutdown
   (`SetProcessShutdownParameters` 0x3FF) and switches to `standalone` in-process (config, profile and identity loaded
   at start; starting another process fails during logoff with `0xC000026B`). Verified on audioboy with a shutdown
