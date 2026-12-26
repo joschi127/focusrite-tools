@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-26
+
+Reliable `standalone` when the computer is switched off, verified on audioboy (Scarlett 18i8 2nd Gen, Focusrite
+Control 2 1.1250, Windows 11) by listening: shutdown via the Start menu and via the new shortcut both left the
+inputs on the headphones; at logon `computer` again; three reboot cycles without errors. During a Start-menu
+shutdown Windows shows for a few seconds that it is waiting for applications to close (the helper's wait).
+
 ### Added
 - Shortcut "Focusrite - Shut Down (Standalone Mode)" (installer component `switcher-shutdown-shortcut`, red power
   icon from `tools/installer_windows/icons/make_power_icon.py`): `focusrite_switcher.exe shutdown` switches to
