@@ -371,19 +371,26 @@ def main(argv=None):
         print("This tool only works on Windows.")
         return 1
     if args.command == "start":
-        status = start(args.exe, args.timeout)
         if args.no_resident:
-            return status
+            return start(args.exe, args.timeout)
+        # Become the shutdown helper right away and start/hide FC2 in a background thread: a shutdown shortly after
+        # logon must already be caught (seen on audioboy 2026-12-26: shutdown 14 s after logon, helper not yet active).
+        import threading
+        status = 0
+        starter = threading.Thread(target=start, args=(args.exe, args.timeout), daemon=True)
+        starter.start()
         import shlex
         command = shlex.split(args.on_shutdown, posix=False) if args.on_shutdown else DEFAULT_SHUTDOWN_COMMAND
         command = [c.strip('"') for c in command]
         if not os.path.exists(command[0]) and not os.path.exists(os.path.join(APP_DIR, "config.yml")):
             log("No shutdown helper: neither {} nor a switcher config found.".format(command[0]))
+            starter.join()
             return status
         kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
         mutex = kernel32.CreateMutexW(None, False, MUTEX_NAME)
         if ctypes.get_last_error() == 183:  # ERROR_ALREADY_EXISTS: another launcher is the helper already
             log("Shutdown helper already running in this session.")
+            starter.join()
             return status
         if getattr(sys, "_MEIPASS", None):
             ctypes.windll.kernel32.SetDllDirectoryW(None)  # children must not load DLLs from our _MEI folder
